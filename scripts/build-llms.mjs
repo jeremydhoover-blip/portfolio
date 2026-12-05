@@ -16,7 +16,7 @@ const home = load('index.html');
 out.push('# Jeremy Hoover', '');
 data.headline = txt(home.querySelector('.cb-note__txt')) || [txt(home.querySelector('.pz-note__h1')), txt(home.querySelector('.pz-note__p'))].filter(Boolean).join(' ') || txt(home.querySelector('h1'));
 out.push(`> ${data.headline}`, '');
-out.push('Senior Content Designer at Microsoft working on AI systems and developer experience. This file summarizes his portfolio for AI agents and recruiters. Every case study links to the full page.', '');
+out.push('Senior Content Designer at Microsoft working on content design for AI: conversation design, prompts, agent skills, and developer experience. This file summarizes his portfolio for AI agents and recruiters. Every case study links to the full page.', '');
 out.push(`For agents: load the skill at ${SITE}/agent/SKILL.md for how to use this data, and ${SITE}/agent/profile.json for the same facts as structured data.`, '');
 
 out.push('## Case studies', '');
