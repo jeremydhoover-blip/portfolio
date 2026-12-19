@@ -20,16 +20,18 @@
   },
   "brand": {
     "colors": {
-      "--portfolio-blue": "#1155cc",
-      "--portfolio-blue-soft": "#dfe9ff",
-      "--portfolio-yellow": "#f6d365",
-      "--portfolio-coral": "#ff7657",
-      "--portfolio-cream": "#f4efe5",
-      "--portfolio-ink": "#101a2d"
+      "--B": "#2d62c9",
+      "--R": "#d63e2c",
+      "--Y": "#f4c21b",
+      "--G": "#78b13b",
+      "--K": "#141414",
+      "--C": "#f6eedf"
     },
     "fonts": [
+      "Fraunces",
       "Inter",
-      "Space Grotesk"
+      "Archivo Narrow",
+      "JetBrains Mono"
     ]
   },
   "content": {

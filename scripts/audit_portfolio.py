@@ -222,21 +222,29 @@ def audit_document(
 
 def audit_source(config: dict, issues: list[dict[str, str]]) -> None:
     css_path = ROOT / "src" / "styles" / "global.css"
+    theme_css_path = ROOT / "src" / "styles" / "colorblock.css"
     layout_path = ROOT / "src" / "layouts" / "Base.astro"
     astro_config_path = ROOT / "astro.config.mjs"
     css = css_path.read_text(encoding="utf-8")
+    theme_css = theme_css_path.read_text(encoding="utf-8")
     layout = layout_path.read_text(encoding="utf-8")
     astro_config = astro_config_path.read_text(encoding="utf-8")
 
     for token, expected in config["brand"]["colors"].items():
-        match = re.search(rf"{re.escape(token)}\s*:\s*(#[0-9a-fA-F]{{6}})", css)
+        # The live palette is the color-block theme; global.css is the base layer under it.
+        token_pattern = rf"{re.escape(token)}\s*:\s*(#[0-9a-fA-F]{{6}})"
+        match = re.search(token_pattern, theme_css)
+        source = theme_css_path
         if not match:
-            add_issue(issues, "error", "brand-token", css_path.relative_to(ROOT).as_posix(), f"Missing color token {token}.")
+            match = re.search(token_pattern, css)
+            source = css_path
+        if not match:
+            add_issue(issues, "error", "brand-token", theme_css_path.relative_to(ROOT).as_posix(), f"Missing color token {token}.")
         elif match.group(1).lower() != expected.lower():
-            add_issue(issues, "error", "brand-token", css_path.relative_to(ROOT).as_posix(), f"{token} is {match.group(1)}, expected {expected}.")
+            add_issue(issues, "error", "brand-token", source.relative_to(ROOT).as_posix(), f"{token} is {match.group(1)}, expected {expected}.")
 
     for font in config["brand"]["fonts"]:
-        if font not in css or font.replace(" ", "+") not in layout:
+        if (font not in css and font not in theme_css) or font.replace(" ", "+") not in layout:
             add_issue(issues, "error", "brand-font", "src", f"Font {font!r} is not declared in CSS and loaded by the base layout.")
 
     base_path = config["site"]["basePath"]
