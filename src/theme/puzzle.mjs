@@ -83,7 +83,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
 // Browser side: measure each piece, move every shared corner once so neighbors stay locked,
 // then cut each piece into a few panes of its color family with lines that stay off the words.
 export const PUZZLE_JS = `(() => {
-const COL = { B: '#2d62c9', R: '#e1412e', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
+const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
 const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'] };
 const rng = (s) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 const area = (P) => Math.abs(P.reduce((s, q, i) => { const n = P[(i + 1) % P.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0)) / 2;

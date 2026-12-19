@@ -17,7 +17,7 @@ export function shard(el, { main = 'C', seed = 1 } = {}) {
 }
 
 export const SHARD_JS = `(() => {
-  const COL = { B: '#2d62c9', R: '#e1412e', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
+  const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
   const PAL = ['B', 'R', 'Y', 'G'];
   const rng = (s) => { s = s >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; };
   const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];

@@ -1,7 +1,7 @@
 /* Color-block theme. Pairs with src/theme/colorblock.mjs, which adds the classes used here. */
 html body.cb .cb-chips { display: none; }
 @media (min-width: 901px) { html body.cb .cb-keep[open] > summary { display: none; } }
-:root { --B:#2d62c9; --R:#e1412e; --Y:#f4c21b; --G:#78b13b; --K:#141414; --C:#f6eedf; --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --gap:16px; --max:1240px; }
+:root { --B:#2d62c9; --R:#d63e2c; --Y:#f4c21b; --G:#78b13b; --K:#141414; --C:#f6eedf; --serif:'Fraunces',Georgia,serif; --sans:'Inter',system-ui,sans-serif; --gap:16px; --max:1240px; }
 html body.cb { background: var(--K) !important; color: var(--K); font-family: var(--sans) !important; }
 html body.cb h1, html body.cb h2, html body.cb h3 { font-family: var(--serif) !important; letter-spacing: -.02em; color: var(--K); }
 html body.cb main { max-width: var(--max); margin: 0 auto; padding: 0 var(--gap) var(--gap); display: flex; flex-direction: column; gap: var(--gap); }
