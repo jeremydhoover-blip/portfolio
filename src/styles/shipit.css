@@ -327,9 +327,8 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 @media (max-width: 760px) { .lt-views { grid-template-columns: minmax(0, 1fr); } .lt-views__two { grid-column: auto; } .lt-views__two .lt-views__img { aspect-ratio: 16 / 9; height: auto; } }
 
 /* home: the two columns end on the same line */
-.lt-split { align-items: stretch; }
+.lt-split { align-items: start; }
 .lt-split > .lt-stack { display: flex; flex-direction: column; gap: 28px; }
-.lt-split > .lt-stack > :last-child { flex: 1; }
 /* standings: the full table needs the whole width until the screen is wide enough for a sidebar */
 .lt-grid2--wide { grid-template-columns: minmax(0, 1fr); }
 .lt-grid2--wide > .lt-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
