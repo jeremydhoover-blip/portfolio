@@ -5,7 +5,7 @@ import Ad from '../../../components/shipit/Ad.astro';
 import { ASSET, BASE, DRIVERS, STANDINGS } from '../../../data/shipit';
 const ranked = [...STANDINGS.map((s) => s.id), 'murk'];
 ---
-<ShipIt title="Drivers | The Ship-It 500" description="Every racer in The Ship-It 500, with their car, role, season rank and points." section="drivers">
+<ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="Drivers | The Ship-It 500" description="Every racer in The Ship-It 500, with their car, role, season rank and points." section="drivers">
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Drivers</h1>

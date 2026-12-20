@@ -5,8 +5,10 @@
 import '../styles/shipit.css';
 import { BASE, ASSET, BY, LAST, NEXT, SEASON } from '../data/shipit';
 
-interface Props { title: string; description: string; section?: string }
-const { title, description, section = '' } = Astro.props;
+// share: which card in public/ship-it-500/share/ (made by scripts/shipit-share.mjs) the page shows when shared.
+interface Props { title: string; description: string; section?: string; share?: string; shareAlt?: string }
+const { title, description, section = '', share = 'home', shareAlt = 'The Ship-It 500 on Lap Tops Racing' } = Astro.props;
+const shareImg = `https://jeremyhoover.ai${ASSET}/share/${share}.jpg`;
 const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
 const nav = [
   ['home', 'Home', `${BASE}/`], ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`],
@@ -25,7 +27,18 @@ const nav = [
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={pageUrl} />
-    <meta property="og:image" content={`https://jeremyhoover.ai${ASSET}/video/poster.jpg`} />
+    <meta property="og:site_name" content="Lap Tops Racing" />
+    <meta property="og:image" content={shareImg} />
+    <meta property="og:image:secure_url" content={shareImg} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="627" />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImg} />
+    <meta name="twitter:image:alt" content={shareAlt} />
     <link rel="canonical" href={pageUrl} />
     <link rel="icon" href="/ship-it-500/brand/lap-tops-mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

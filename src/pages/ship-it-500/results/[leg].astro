@@ -11,7 +11,7 @@ const w = BY[l.order![0]];
 const story = NEWS.find((s) => s.leg === l.n);
 const prev = DONE.find((x) => x.n === l.n - 1), next = DONE.find((x) => x.n === l.n + 1);
 ---
-<ShipIt title={`Leg ${l.n} results: ${l.title} | The Ship-It 500`} description={`Full finishing order, laps led and points from Leg ${l.n} of The Ship-It 500 at ${l.cp}.`} section="schedule">
+<ShipIt share={`results-leg-${l.n}`} shareAlt={`Leg ${l.n} results: ${w.name} wins`} title={`Leg ${l.n} results: ${l.title} | The Ship-It 500`} description={`Full finishing order, laps led and points from Leg ${l.n} of The Ship-It 500 at ${l.cp}.`} section="schedule">
   <section class="lt-story-head" style={`--c:${w.color};--ink:${w.ink}`}>
     <div class="lt-wrap lt-story-head__in">
       <div class="lt-story-head__txt">

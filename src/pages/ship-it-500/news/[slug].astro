@@ -19,7 +19,7 @@ const SCENES: Record<string, [string, string]> = {
 const scene = SCENES[s.slug];
 const more = NEWS.filter((n) => n !== s).slice(0, 3);
 ---
-<ShipIt title={`${s.title} | The Ship-It 500`} description={s.dek} section="news">
+<ShipIt share={`news-${s.slug}`} shareAlt={s.title} title={`${s.title} | The Ship-It 500`} description={s.dek} section="news">
   <section class="lt-story-head" style={`--c:${d.color};--ink:${d.ink}`}>
     <div class="lt-wrap lt-story-head__in">
       <div class="lt-story-head__txt">

@@ -4,13 +4,13 @@ import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import NewsCard from '../../../../components/shipit/NewsCard.astro';
 import Poll from '../../../../components/shipit/Poll.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver } from '../../../../data/shipit';
+import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver, carNo } from '../../../../data/shipit';
 export function getStaticPaths() { return DRIVERS.map((d) => ({ params: { id: d.id }, props: { d } })); }
 const { d } = Astro.props as { d: Driver };
 const s = SEASON[d.id];
 const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
 ---
-<ShipIt title={`${d.name} | The Ship-It 500`} description={`${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`} section="drivers">
+<ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name} | The Ship-It 500`} description={`${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`} section="drivers">
   <DriverHeader id={d.id} tab="" />
   <div class="lt-wrap lt-panel">
     <div class="lt-grid2">
