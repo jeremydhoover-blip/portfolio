@@ -2,6 +2,7 @@
 import ShipIt from '../../layouts/ShipIt.astro';
 import Standings from '../../components/shipit/Standings.astro';
 import Poll from '../../components/shipit/Poll.astro';
+import FullScreen from '../../components/shipit/FullScreen.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import Card from '../../components/shipit/Card.astro';
@@ -74,7 +75,8 @@ const crash = LAST.crash!;
       <div class="lt-stack">
         <section class="lt-vid" aria-labelledby="h-watch">
           <h2 id="h-watch">Watch: Start Your Engines</h2>
-          <video controls playsinline preload="none" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
+          <video id="trailer-home" controls playsinline preload="none" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
+          <FullScreen target="trailer-home" />
           <a class="lt-btn lt-btn--y" href={`${BASE}/watch/`}>More video</a>
         </section>
         <section class="lt-box" aria-labelledby="h-crash">

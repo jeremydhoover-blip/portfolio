@@ -1,0 +1,22 @@
+---
+// A big, easy "Watch full screen" button for a trailer. The browser's own control is small on phones,
+// and its menu can open off screen. iPhone Safari only allows full screen on the video element itself.
+interface Props { target: string }
+const { target } = Astro.props;
+---
+<button class="lt-btn lt-btn--y lt-fs" type="button" data-fs={target}>
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+  Watch full screen
+</button>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-fs]').forEach((b) => {
+    if (b.dataset.ready) return; b.dataset.ready = '1';
+    b.addEventListener('click', () => {
+      const v = document.getElementById(b.dataset.fs!) as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+      if (!v) return;
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+      else v.webkitEnterFullscreen?.();
+      v.play().catch(() => {});
+    });
+  });
+</script>
