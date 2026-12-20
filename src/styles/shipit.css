@@ -73,7 +73,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-sub__next { text-decoration: none; }
 .lt-sub__next:hover { text-decoration: underline; }
 .lt-sub__pres { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
-.lt-sub__pres .lt-can { width: 16px; height: 26px; }
+.lt-sub__pres .lt-mark { width: 22px; height: 22px; flex: none; }
 @media (max-width: 700px) { .lt-sub__pres { margin-left: 0; } }
 
 /* building blocks */
