@@ -28,7 +28,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
               <tr><th scope="row" class="l">Wins</th><td class="n">{s.w}</td><td class="n">{field('w')}</td></tr>
               <tr><th scope="row" class="l">Top 5 finishes</th><td class="n">{s.t5}</td><td class="n">{field('t5')}</td></tr>
               <tr><th scope="row" class="l">Laps led</th><td class="n">{s.led}</td><td class="n">{field('led')}</td></tr>
-              <tr><th scope="row" class="l">Average finish</th><td class="n">{s.avg}</td><td class="n">{field('avg', true)}</td></tr>
+              <tr><th scope="row" class="l">Average finish</th><td class="n">{s.avg.toFixed(1)}</td><td class="n">{field('avg', true)}</td></tr>
               <tr><th scope="row" class="l">Best finish</th><td class="n">{ord(s.best)}</td><td></td></tr>
               <tr><th scope="row" class="l">Did not finish</th><td class="n">{s.dnf}</td><td></td></tr>
             </tbody>
