@@ -64,7 +64,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-nav li { flex: none; }
 .lt-nav a { display: block; position: relative; font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 18px; padding: 22px 10px; text-decoration: none; white-space: nowrap; }
 .lt-nav a:hover { color: var(--Y); }
-.lt-nav a[aria-current]::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 7px; background: var(--Y); transform: skewX(-20deg); }
+.lt-nav a[aria-current]::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 7px; background: var(--Y); }
 @media (max-width: 1100px) { .lt-head { position: static; } .lt-head__in { flex-wrap: wrap; gap: 0; padding-top: 10px; } .lt-nav { flex-basis: 100%; } .lt-nav a { padding: 14px 10px; font-size: 17px; } }
 
 .lt-sub { background: var(--Y); border-bottom: var(--rule); font-size: 15px; }
@@ -84,7 +84,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-boxh h2, .lt-boxh h3 { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 22px; line-height: 1.1; }
 .lt-boxh a { color: var(--Y); font-weight: 700; font-size: 15px; }
 .lt-boxb { padding: 18px; }
-.lt-chip { display: inline-block; background: var(--K); color: var(--W); font: 800 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px 6px; transform: rotate(-2deg); }
+.lt-chip { display: inline-block; background: var(--K); color: var(--W); font: 800 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; padding: 7px 11px 6px; }
 .lt-chip--y { background: var(--Y); color: var(--K); outline: 2px solid var(--K); }
 .lt-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 700 15px var(--sans); padding: 8px 16px; border: var(--rule); box-shadow: 4px 4px 0 var(--K); background: var(--K); color: var(--W); text-decoration: none; white-space: nowrap; transition: transform .12s, box-shadow .12s; }
 .lt-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--K); }
@@ -122,7 +122,6 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 /* home hero */
 .lt-hero { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 28px; padding-block: 32px; }
 .lt-lead { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); background: var(--c); color: var(--ink); border: var(--rule); box-shadow: var(--shadow); text-decoration: none; overflow: hidden; min-height: 460px; }
-.lt-lead::before { content: ''; position: absolute; right: -10%; top: 0; bottom: 0; width: 55%; background: var(--K); clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%); opacity: .14; }
 .lt-lead__txt { position: relative; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; }
 .lt-lead h1, .lt-lead h2 { font-family: var(--serif); font-style: italic; font-weight: 900; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.04; }
 .lt-lead p { font-size: 17px; max-width: 46ch; }
@@ -151,7 +150,6 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-card { display: flex; flex-direction: column; height: 100%; background: var(--W); border: var(--rule); box-shadow: var(--shadow); text-decoration: none; transition: transform .15s; }
 .lt-card:hover { transform: translate(-3px, -3px); }
 .lt-card__top { position: relative; flex: none; height: 190px; background: var(--c); border-bottom: var(--rule); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
-.lt-card__top::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-70deg, transparent 0 34px, rgba(255,255,255,.12) 34px 46px); }
 .lt-card__n { position: absolute; left: 12px; top: 6px; font-family: var(--serif); font-style: italic; font-weight: 900; font-size: 64px; line-height: 1; color: var(--W); -webkit-text-stroke: 3px var(--K); paint-order: stroke; z-index: 2; text-shadow: 3px 3px 0 var(--K); }
 .lt-card__top img { position: relative; height: 180px; width: auto; }
 .lt-card__b { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 12px 14px; }
@@ -190,8 +188,10 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 
 /* driver header (NASCAR-style) */
 .lt-dh { position: relative; background: var(--K); color: var(--W); overflow: hidden; border-bottom: 8px solid var(--c); }
-.lt-dh::before { content: ''; position: absolute; inset: 0; background: var(--c); clip-path: polygon(0 0, 34% 0, 26% 100%, 0 100%); }
-.lt-dh::after { content: ''; position: absolute; inset: 0; background: var(--Y); clip-path: polygon(34% 0, 35.4% 0, 27.4% 100%, 26% 100%); }
+/* the racer's color fills everything left of the art column, edged by a straight yellow rule */
+.lt-dh__art { position: relative; align-self: stretch; display: flex; align-items: flex-end; }
+.lt-dh__art::before { content: ''; position: absolute; top: -24px; bottom: 0; right: -18px; width: 100vw; background: var(--c); z-index: -1; }
+.lt-dh__art::after { content: ''; position: absolute; top: -24px; bottom: 0; right: -30px; width: 12px; background: var(--Y); z-index: -1; }
 .lt-dh__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 36px; align-items: end; padding-top: 24px; }
 .lt-dh__art img { width: 100%; max-width: 360px; margin: 0 auto; filter: drop-shadow(10px 0 0 rgba(0,0,0,.3)); }
 .lt-dh__info { padding-bottom: 28px; }
@@ -208,8 +208,9 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 @media (max-width: 800px) {
   .lt-dh__in { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .lt-dh__art img { max-width: 250px; }
-  .lt-dh::before { clip-path: polygon(0 0, 100% 0, 100% 280px, 0 330px); }
-  .lt-dh::after { clip-path: polygon(0 330px, 100% 280px, 100% 292px, 0 342px); }
+  .lt-dh__art::before { right: -50vw; width: 200vw; }
+  .lt-dh__art::after { top: auto; bottom: -12px; right: -50vw; width: 200vw; height: 12px; }
+  .lt-dh__info { padding-top: 28px; }
 }
 .lt-season { background: var(--W); border-bottom: var(--rule); }
 .lt-season dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 0; }
@@ -254,10 +255,10 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-ad__w { font-family: var(--serif); font-style: italic; font-weight: 900; color: var(--syn); line-height: .95; }
 .lt-ad--lead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 14px 26px; background: linear-gradient(100deg, #ffe1c4, var(--W) 55%); }
 .lt-ad--lead .lt-ad__w { font-size: clamp(30px, 4vw, 46px); }
-.lt-ad--lead .lt-can { width: 54px; height: 89px; transform: rotate(-8deg); }
+.lt-ad--lead .lt-can { width: 54px; height: 89px; }
 .lt-ad__cta { background: var(--syn); color: var(--W); border: var(--rule); box-shadow: 4px 4px 0 var(--K); font-weight: 700; padding: 10px 16px; white-space: nowrap; }
 .lt-ad--box { padding: 30px 20px 24px; text-align: center; background: linear-gradient(#ffe1c4, var(--W) 60%); }
-.lt-ad--box .lt-can { width: 84px; height: 138px; margin: 0 auto 10px; display: block; transform: rotate(-8deg); }
+.lt-ad--box .lt-can { width: 84px; height: 138px; margin: 0 auto 10px; display: block; }
 .lt-ad--box .lt-ad__w { font-size: 40px; }
 .lt-ad--box p { font-weight: 700; font-size: 19px; line-height: 1.25; margin-top: 8px; }
 .lt-ad--box small { display: block; margin-top: 8px; font-size: 14px; }
@@ -304,7 +305,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 @media (max-width: 520px) { .lt-logo__img { height: 40px; } }
 @media (max-width: 1320px) and (min-width: 1101px) { .lt-port__long { display: none; } .lt-head__in { gap: 16px; } .lt-nav a { font-size: 17px; padding-inline: 8px; } }
 
-.lt-sec .lt-box > .lt-can { width: 110px; height: 180px; margin: 0 auto 10px; display: block; transform: rotate(-8deg); }
+.lt-sec .lt-box > .lt-can { width: 110px; height: 180px; margin: 0 auto 10px; display: block; }
 
 /* car views in the design tab */
 .lt-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
