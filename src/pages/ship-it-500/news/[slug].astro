@@ -1,0 +1,42 @@
+---
+import ShipIt from '../../../layouts/ShipIt.astro';
+import NewsCard from '../../../components/shipit/NewsCard.astro';
+import Who from '../../../components/shipit/Who.astro';
+import Ad from '../../../components/shipit/Ad.astro';
+import { BASE, BY, NEWS, img, type Story } from '../../../data/shipit';
+export function getStaticPaths() { return NEWS.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
+const { s } = Astro.props as { s: Story };
+const d = BY[s.art[0]];
+const more = NEWS.filter((n) => n !== s).slice(0, 3);
+---
+<ShipIt title={`${s.title} | The Ship-It 500`} description={s.dek} section="news">
+  <section class="lt-story-head" style={`--c:${d.color};--ink:${d.ink}`}>
+    <div class="lt-wrap lt-story-head__in">
+      <div class="lt-story-head__txt">
+        <span class="lt-chip">{s.kind}</span>
+        <h1 class="lt-h1">{s.title}</h1>
+        <p class="lt-lede">{s.dek}</p>
+        <p class="lt-byline">By Lap Tops Racing staff</p>
+      </div>
+      <img src={img(s.art[0], s.art[1])} alt={`${d.name}`} width="285" height="380" />
+    </div>
+  </section>
+  <div class="lt-wrap lt-sec">
+    <div class="lt-grid2">
+      <article class="lt-prose" aria-label={s.title}>{s.body.map((p) => <p>{p}</p>)}
+        {s.leg && <p><a class="lt-link" href={`${BASE}/${s.kind.includes('preview') ? 'schedule/#leg-' + s.leg : 'results/leg-' + s.leg + '/'}`}>{s.kind.includes('preview') ? 'See the schedule' : `Full Leg ${s.leg} results`}</a></p>}
+      </article>
+      <div class="lt-stack">
+        <section class="lt-box" aria-labelledby="h-in">
+          <div class="lt-boxh"><h2 id="h-in">In this story</h2></div>
+          <ul class="lt-boxb" style="display:grid;gap:12px">{s.drivers.map((id) => <li><Who id={id} sub={BY[id].role} /></li>)}</ul>
+        </section>
+        <Ad line={2} />
+      </div>
+    </div>
+  </div>
+  <section class="lt-wrap lt-sec" aria-labelledby="h-more">
+    <h2 id="h-more" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:18px">More news</h2>
+    <div class="lt-newsgrid">{more.map((n) => <NewsCard s={n} />)}</div>
+  </section>
+</ShipIt>

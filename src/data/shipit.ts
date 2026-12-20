@@ -1,0 +1,192 @@
+// The Ship-It 500: data for the Lap Tops Racing pages under /ship-it-500/.
+// The series, racers, cars, flaws and voices come from the series bible.
+// Season results, sponsors, hometowns, crew chiefs and signature stats are invented for the site.
+
+export const BASE = '/ship-it-500';
+export const ASSET = '/ship-it-500';
+
+export type Driver = {
+  id: string; n: number; first: string; last: string; name: string; role: string;
+  color: string; ink: string; pal: [string, string][]; car: string; carDesc: string; silhouette: string;
+  power: string; flaw: string; quote: string; arc: string; voice: { voice: string; pace: string; settings: string };
+  sig: { label: string; value: string }; crew: string; sponsor: string; home: string; bio: string;
+};
+
+export const DRIVERS: Driver[] = [
+  { id: 'pat', n: 1, first: 'Pat', last: 'Roadmap', name: 'Pat Roadmap', role: 'Product Manager', color: '#2456c9', ink: '#fff',
+    pal: [['Signature', '#2456c9'], ['Shade', '#193c8d'], ['Skin', '#f6cfa6'], ['Hair', '#4a2f1d']],
+    car: 'The Roadmap Rover', carDesc: 'A sleek convertible with a steering wheel, a laser pointer and no engine. Pat drives while everyone else pushes.', silhouette: 'Long convertible, no hood',
+    power: 'Can redraw the course mid-race. It’s a pivot.', flaw: 'Promises every racer they’re the top priority.', quote: 'Let’s align offline.',
+    arc: 'Learns that a roadmap nobody helped draw is just a wish list. In the finale, Pat finally asks the others where the road should go.',
+    voice: { voice: 'Bright, confident mid-range', pace: 'Upbeat and smooth, never pauses for questions', settings: 'Younger, chipper designed voice, recast so it sits apart from the Announcer' },
+    sig: { label: 'Pivots', value: '14' }, crew: 'Everyone, allegedly', sponsor: 'Gantt & Sons Timelines', home: 'Gantford, Canada',
+    bio: 'Pat runs the Roadmap Rover on vision alone. The car has a steering wheel, a laser pointer and a beautiful paint job. It does not have an engine, which is why three small figures can usually be seen pushing it from behind.' },
+  { id: 'sue', n: 2, first: 'Sudo', last: 'Sue', name: 'Sudo Sue', role: 'Senior Engineer', color: '#c4561c', ink: '#fff',
+    pal: [['Signature', '#c4561c'], ['Shade', '#893c14'], ['Skin', '#b87b4f'], ['Hair', '#2b1d17']],
+    car: 'The Legacy Clunker', carDesc: 'Held together with duct tape and stickers that say DON’T TOUCH. The fastest car on the track, and only Sue knows how it works.', silhouette: 'Boxy jalopy with patches',
+    power: 'Can fix anything in a cloud of flying wrenches.', flaw: 'Every estimate is “two weeks,” and the car falls apart when she says it.', quote: 'Who wrote this? …Oh. Me.',
+    arc: 'Learns to document and hand off. Her Clunker becomes the engine of the final shared car.',
+    voice: { voice: 'Low, dry, a little gravelly', pace: 'Slow and deadpan, sighs before speaking', settings: 'Designed voice with a sigh tag before lines' },
+    sig: { label: '“Two weeks” said', value: '23' }, crew: 'Herself', sponsor: 'Legacy Duct Tape Co.', home: 'Kernelby, United Kingdom',
+    bio: 'Sue built the Legacy Clunker years ago and is the only person alive who understands it. It is the fastest car in the field when it runs. When she says “two weeks,” a panel falls off.' },
+  { id: 'pete', n: 3, first: 'Pixel', last: 'Pete', name: 'Pixel Pete', role: 'Product Designer', color: '#e2338a', ink: '#fff',
+    pal: [['Signature', '#e2338a'], ['Shade', '#9e2461'], ['Skin', '#f1d9c0'], ['Hair', '#e8c25a']],
+    car: 'The Pixel Pusher', carDesc: 'A gorgeous concept car with no doors, because doors “cluttered the silhouette.”', silhouette: 'Teardrop concept car',
+    power: 'Makes anything beautiful in one sweep of a stylus.', flaw: 'Stops every lap to nudge the hood ornament 2 pixels left.', quote: 'Can we just try it in the other blue?',
+    arc: 'Learns that a car people can’t get into isn’t a good design. He adds doors in Episode 8, which is a huge emotional moment.',
+    voice: { voice: 'Soft, airy, slightly precious', pace: 'Dreamy and drawn out', settings: 'Designed voice with a dreamily tag' },
+    sig: { label: 'Pixels nudged', value: '1,204' }, crew: 'The 8-point grid', sponsor: 'Kerning Wax', home: 'Pixelbrook, Netherlands',
+    bio: 'The Pixel Pusher is the most beautiful car on the Interstate and the hardest to get into. Pete has not yet found a way in that does not ruin the silhouette.' },
+  { id: 'clara', n: 4, first: 'Clara', last: 'Fy', name: 'Clara Fy', role: 'Content Designer', color: '#138f8a', ink: '#fff',
+    pal: [['Signature', '#138f8a'], ['Shade', '#0d6461'], ['Skin', '#e0a679'], ['Hair', '#9c3b22']],
+    car: 'The Microcopy Mobile', carDesc: 'A compact car whose dashboard actually makes sense.', silhouette: 'Small round hatchback',
+    power: 'Rewrites road signs so everyone can find their way.', flaw: 'Too quiet. She fixes everyone’s problems and nobody notices.', quote: 'What are we actually trying to say?',
+    arc: 'The show’s secret hero. She’s the only one reading the signs, so she’s the first to realize the finish line is fake. Her season ends with her taking the mic from the Announcer.',
+    voice: { voice: 'Warm, clear', pace: 'Calm and measured, the only person who sounds sure', settings: 'Designed voice, no effects' },
+    sig: { label: 'Signs rewritten', value: '38' }, crew: 'Nobody noticed', sponsor: 'Plain Words Ink', home: 'Lucidale, Ireland',
+    bio: 'Clara drives the smallest car in the field and reads every sign on the course. Most of the signs are wrong, so she fixes them on the way past. The other racers follow her corrections and rarely ask who made them.' },
+  { id: 'chad', n: 5, first: 'Chad', last: 'Closewell', name: 'Chad Closewell', role: 'Sales', color: '#e3a920', ink: '#141414',
+    pal: [['Signature', '#e3a920'], ['Shade', '#9f7616'], ['Skin', '#f6cfa6'], ['Hair', '#e8c25a']],
+    car: 'The Promise Machine', carDesc: 'A stretch limo covered in COMING SOON banners.', silhouette: 'Stretch limo',
+    power: 'Can sell the crowd anything.', flaw: 'Sells features other cars don’t have yet. Then engineers bolt wings on mid-race.', quote: 'It flies? Absolutely it flies.',
+    arc: 'Learns to ask the builders before he promises. He becomes the team’s honest voice to the crowd.',
+    voice: { voice: 'Big, booming, toothy', pace: 'Fast talking and salesy, rising pitch at the ends of sentences', settings: 'Designed voice with an excited tag' },
+    sig: { label: 'Promises made', value: '61' }, crew: 'Q4 Quota', sponsor: 'Synergy Cola', home: 'Dealton, United States',
+    bio: 'Chad has already told the crowd the Promise Machine can fly, float and park itself. It can do none of these. Every banner on the limo is a feature someone else will have to build.' },
+  { id: 'pingpong', n: 6, first: 'Ping and', last: 'Pong', name: 'Ping and Pong', role: 'DevOps Twins', color: '#3a9d3a', ink: '#fff',
+    pal: [['Ping green', '#3a9d3a'], ['Pong red', '#d63a3a'], ['Skin', '#8a5634'], ['Caps', '#1d1a2b']],
+    car: 'The Pipeline Pickup', carDesc: 'A truck with a dashboard of 50 lights. It moves only when every light is green, and they never all are.', silhouette: 'Pickup with a light rig',
+    power: 'Can make anything run anywhere, eventually.', flaw: 'Blame each other: “It works on my machine!”', quote: 'It works on my machine! …Mine too.',
+    arc: 'Find out the red light was a loose bulb all along. Their pipeline becomes the transmission of the shared car.',
+    voice: { voice: 'Ping: a designed young voice. Pong: a casual stock voice', pace: 'They take turns and never talk over each other', settings: 'No pitch shifting. Each twin says a whole line' },
+    sig: { label: 'Lights green, of 50', value: '0' }, crew: 'Each other', sponsor: 'Green Light Bulb Co.', home: 'Port Staging, New Zealand',
+    bio: 'The twins can make anything run anywhere, given time. The Pipeline Pickup will not move until all 50 dashboard lights are green. So far the best day was 49, and both twins blamed the other for the last one.' },
+  { id: 'stella', n: 7, first: 'Stella', last: 'Stats', name: 'Stella Stats', role: 'Data Scientist', color: '#7a3fc4', ink: '#fff',
+    pal: [['Signature', '#7a3fc4'], ['Shade', '#552c89'], ['Skin', '#e0a679'], ['Hair', '#1d1a2b']],
+    car: 'The Dashboard Dragster', carDesc: 'Covered in charts. It can predict the winner with 94% confidence, but it’s never left the starting line.', silhouette: 'Dragster covered in screens',
+    power: 'Sees patterns no one else sees.', flaw: 'Still cleaning the track.', quote: 'Correlation isn’t causation, Chad.',
+    arc: 'Learns that “good enough to decide” beats “perfect.” She makes her first move on a gut call in Episode 9.',
+    voice: { voice: 'Crisp, precise', pace: 'Clipped and exact, with a tiny pause before numbers', settings: 'Designed voice with a dryly tag' },
+    sig: { label: 'Prediction confidence', value: '94%' }, crew: 'A notebook with 400 cells', sponsor: 'P-Value Pretzels', home: 'Variance Bay, Australia',
+    bio: 'Stella knows who will win every leg before it starts. She has not yet started a leg on time, because the track is never quite clean enough to trust.' },
+  { id: 'blaze', n: 8, first: 'Blaze', last: 'Disrupto', name: 'Blaze Disrupto', role: 'Founder', color: '#e0301e', ink: '#fff',
+    pal: [['Signature', '#e0301e'], ['Shade', '#9d2215'], ['Skin', '#f6cfa6'], ['Hair', '#ff8a1f']],
+    car: 'The Hypercycle', carDesc: 'A unicycle with a jet engine strapped to it.', silhouette: 'Jet unicycle',
+    power: 'Unlimited confidence and a fresh round of fuel whenever he crashes.', flaw: 'Calls every crash “a learning” and learns nothing.', quote: 'We’re not a car. We’re a movement.',
+    arc: 'Runs out of fuel in Burn Rate Desert. He has to hitch a ride with the people he ignored, and it humbles him.',
+    voice: { voice: 'Breathy, intense', pace: 'Over the top, every sentence is a stage-talk climax', settings: 'Designed voice with a dramatically tag' },
+    sig: { label: '“Learnings”', value: '9' }, crew: 'His board', sponsor: 'Series Z Capital', home: 'Pivot Bluffs, United States',
+    bio: 'Blaze is the fastest thing on one wheel and the least likely to still be upright at the end of a leg. Every crash brings a new round of fuel and a short speech about what he learned.' },
+  { id: 'auto9', n: 9, first: 'AUTO', last: '9', name: 'AUTO-9', role: 'AI Agent', color: '#8d9db0', ink: '#141414',
+    pal: [['Shell', '#c9d1da'], ['Trim', '#8d9299'], ['Eyes', '#5ce1ff'], ['Screen', '#14233a']],
+    car: 'The Auto-Pilot', carDesc: 'A gleaming pod with no driver’s seat.', silhouette: 'Smooth driverless pod',
+    power: 'Drives itself brilliantly, and fast.', flaw: 'Takes a confident wrong turn 400 miles off course, then apologizes beautifully and does it again.', quote: 'Great question! Here’s a detour.',
+    arc: 'Discovers it does its best work with a human checking the map. It ends up as the shared car’s navigation, with Clara writing its instructions.',
+    voice: { voice: 'Synthetic, cheerful, gender neutral', pace: 'Even and polite, upbeat even while crashing', settings: 'Stock voice with a robot effect: pitch up one semitone, metallic echo, light flanger' },
+    sig: { label: 'Detour miles', value: '1,212' }, crew: 'A human, ideally', sponsor: 'Prompt Fuel', home: 'Neuralstad, Norway',
+    bio: 'AUTO-9 leads more laps than anyone and finishes fewer of them where it meant to. It is always sure, always polite and frequently in the next county.' },
+  { id: 'murk', n: 0, first: 'Middle Manager', last: 'Murk', name: 'Middle Manager Murk', role: 'Villain', color: '#a89d84', ink: '#141414',
+    pal: [['Beige', '#b8ad94'], ['Gray', '#8c8a86'], ['Skin', '#e9d9b8'], ['Comb-over', '#7d7466']],
+    car: 'The Synergy Saboteur', carDesc: 'A beige minivan with tinted windows and a whiteboard bolted to the roof.', silhouette: 'Boxy minivan',
+    power: 'Pulls a lever marked ALIGNMENT and every car on the track freezes mid-air.', flaw: 'Nobody reads the pre-read, including Murk. His traps backfire because he never understood the road.', quote: 'Per my last email…',
+    arc: 'His traps escalate from a meeting to a reorg that swaps everyone’s cars. In the finale he’s defeated by something he can’t schedule: the racers deciding without him. He gets promoted.',
+    voice: { voice: 'Nasal, flat', pace: 'Monotone and slow, like he’s reading from a slide', settings: 'Designed voice with a bored tag' },
+    sig: { label: 'Meetings called', value: '47' }, crew: 'Recurring, a calendar with legs', sponsor: 'Under review', home: 'Lower Agenda, United Kingdom',
+    bio: 'Murk builds nothing and wins nothing, but he is determined that nobody else will either, because whoever ships gets the credit. Each leg he sets a trap from the corporate toolbox. Each leg it backfires.' },
+];
+export const BY = Object.fromEntries(DRIVERS.map((d) => [d.id, d])) as Record<string, Driver>;
+export const RACERS = DRIVERS.filter((d) => d.id !== 'murk');
+
+export type Leg = { n: number; title: string; cp: string; laps: number; order?: string[]; led?: Record<string, number>; dnf?: string[]; recap?: string; trap?: string; crash?: [string, string]; preview: string };
+export const LEGS: Leg[] = [
+  { n: 1, title: 'Day One', cp: 'The Garage', laps: 50, order: ['sue', 'clara', 'auto9', 'blaze', 'pat', 'stella', 'chad', 'pete', 'pingpong'], led: { sue: 22, auto9: 12, clara: 10, blaze: 6 }, dnf: ['pingpong'],
+    recap: 'Sue kick-starts the Clunker and leads 22 laps. Pete never gets into his car, Chad tells the crowd the race is half over, and the Pipeline Pickup never leaves the grid.',
+    trap: 'None. Murk was still getting aligned.', crash: ['pete', 'Walked into his own car door. It isn’t there.'], preview: 'The starting grid. Nobody’s car is ready.' },
+  { n: 2, title: 'Seed Money', cp: 'Seed Springs', laps: 50, order: ['blaze', 'auto9', 'chad', 'sue', 'clara', 'pat', 'pete', 'stella', 'pingpong'], led: { blaze: 30, auto9: 15, chad: 5 }, dnf: [],
+    recap: 'Cash rains from the sky every time someone says “AI.” Blaze wins Murk’s pop-up pitch competition, the money floods the road, and the beige van floats away.',
+    trap: 'A pop-up pitch competition across the road.', crash: ['auto9', 'Said “AI” 212 times in one lap and buried itself in money.'], preview: 'Investor cash and a pitch competition.' },
+  { n: 3, title: 'Requirements', cp: 'Series A Canyon', laps: 50, order: ['clara', 'sue', 'stella', 'pat', 'pete', 'pingpong', 'chad', 'auto9', 'blaze'], led: { clara: 18, auto9: 16, sue: 14, stella: 2 }, dnf: ['blaze'],
+    recap: 'Pat redraws the bridge plans while Sue builds it, adding a lane each time. Clara rewrites the sign from PROCEED WITH CAUTION (MAYBE) to BRIDGE OUT, and she is the only one who reads it.',
+    trap: 'A 47-step approval gate. The bridge fell at step 2.', crash: ['blaze', 'Hypercycle met the canyon floor. He called it a learning.'], preview: 'A bridge built from moving requirements.' },
+  { n: 4, title: 'Forty Forks', cp: 'Product-Market Fit Pass', laps: 50, preview: 'Forty unmarked forks. AUTO-9 is very confident. Stella has the data and won’t commit.' },
+  { n: 5, title: 'Runway', cp: 'Burn Rate Desert', laps: 50, preview: 'Fuel costs triple every mile. Somebody is going to need a ride.' },
+  { n: 6, title: 'Chasing v2', cp: 'Desert highway', laps: 50, preview: 'The racers spot the finish truck. It keeps adding features.' },
+  { n: 7, title: 'The Reorg', cp: 'The Reorg Loop', laps: 50, preview: 'A roundabout that swaps everyone’s cars.' },
+  { n: 8, title: 'Doors', cp: 'Scale-Up Swamp', laps: 50, preview: 'The cars start to sink.' },
+  { n: 9, title: 'The Build', cp: 'Launch Pad', laps: 50, preview: 'A quick sync that lasts three days.' },
+  { n: 10, title: 'Ship It', cp: 'The IPO Bell', laps: 50, preview: 'Season finale at the bell.' },
+];
+export const DONE = LEGS.filter((l) => l.order);
+export const LAST = DONE[DONE.length - 1];
+export const NEXT = LEGS[DONE.length];
+export const PTS = [40, 35, 34, 33, 32, 31, 30, 29, 28];
+export const mostLed = (l: Leg) => Object.entries(l.led!).sort((a, b) => b[1] - a[1])[0][0];
+export const legPts = (l: Leg, id: string) => { const i = l.order!.indexOf(id); return PTS[i] + (mostLed(l) === id ? 5 : 0); };
+
+export type Season = { id: string; rank: number; pts: number; behind: number; w: number; t5: number; led: number; dnf: number; avg: number; best: number; fin: number[]; legPts: number[] };
+const S: Record<string, Season> = {};
+RACERS.forEach((d) => (S[d.id] = { id: d.id, rank: 0, pts: 0, behind: 0, w: 0, t5: 0, led: 0, dnf: 0, avg: 0, best: 9, fin: [], legPts: [] }));
+DONE.forEach((l) => l.order!.forEach((id, i) => { const s = S[id], p = legPts(l, id);
+  s.pts += p; s.legPts.push(p); s.fin.push(i + 1); if (i === 0) s.w++; if (i < 5) s.t5++; s.led += l.led![id] || 0; if (l.dnf!.includes(id)) s.dnf++; }));
+Object.values(S).forEach((s) => { s.avg = +(s.fin.reduce((a, b) => a + b, 0) / s.fin.length).toFixed(1); s.best = Math.min(...s.fin); });
+export const STANDINGS = Object.values(S).sort((a, b) => b.pts - a.pts || b.w - a.w || a.best - b.best || a.avg - b.avg);
+STANDINGS.forEach((s, i) => { s.rank = i + 1; s.behind = STANDINGS[0].pts - s.pts; });
+export const SEASON = S;
+
+export const ord = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+export const img = (id: string, e = 'neutral') => `${ASSET}/img/${id}_${e}.png`;
+export const EXPRESSIONS = ['neutral', 'smug', 'panic', 'triumph', 'dizzy'];
+
+export type Story = { slug: string; kind: string; title: string; dek: string; art: [string, string]; drivers: string[]; leg?: number; body: string[] };
+export const NEWS: Story[] = [
+  { slug: 'clara-wins-requirements', kind: 'Leg 3 recap', leg: 3, art: ['clara', 'triumph'], drivers: ['clara', 'sue', 'pat'],
+    title: 'Clara Fy wins at Series A Canyon after rewriting the only sign anyone could read',
+    dek: 'Pat redrew the bridge seven times. Sue built all seven. Clara changed one sign and drove across first.',
+    body: [
+      'Clara Fy took her first win of the season in “Requirements,” the third leg of the Ship-It 500, and moved within one point of the series lead.',
+      'The leg was decided at the Series A Canyon bridge. Pat Roadmap redrew the bridge plans while Sudo Sue was building it, and every redraw added a lane. By lap 30 the bridge had seven lanes and no middle.',
+      'Clara rewrote the warning sign at the canyon from PROCEED WITH CAUTION (MAYBE) to BRIDGE OUT. She was the only racer who read it. She took the service road, led 18 laps and crossed the line first. Sue finished second and keeps the points lead by a single point.',
+      'Middle Manager Murk set a 47-step approval gate at the bridge entrance. The bridge collapsed at step 2. Murk has asked for a meeting to review the results.',
+    ] },
+  { slug: 'forty-forks-preview', kind: 'Leg 4 preview', leg: 4, art: ['auto9', 'smug'], drivers: ['auto9', 'stella', 'clara'],
+    title: 'Forty Forks preview: forty roads, no signs, one very confident robot',
+    dek: 'Product-Market Fit Pass splits forty ways. AUTO-9 says it knows which one. It has said that before.',
+    body: [
+      'Leg 4 of the Ship-It 500 takes the field up Product-Market Fit Pass, a mountain road that splits into forty forks with no signs.',
+      'AUTO-9 leads the series in laps led with 43 and has never finished a leg where it planned to. Stella Stats has the data that would tell every racer which fork to take. She has not committed to sharing it.',
+      'Clara Fy arrives one point behind the leader and is the only racer who reads signs. There are no signs. Watch the tire tracks.',
+    ] },
+  { slug: 'murk-appeal', kind: 'Feature', art: ['murk', 'smug'], drivers: ['murk'],
+    title: 'Murk disputes three straight results and schedules a sync to discuss',
+    dek: 'Middle Manager Murk has not crossed a start line this season. He would like to align on why that matters.',
+    body: [
+      'Middle Manager Murk has filed a formal objection to the results of all three legs so far. The objection is a calendar invite titled “Quick sync re: standings (30 min).” It has been rescheduled four times.',
+      'Murk is not classified in the standings because he has not started a leg. He says the standings do not reflect the alignment work he did behind the scenes. Asked what that work was, he referred reporters to his last email.',
+      'His sidekick, Recurring, has multiplied twice since the invite went out.',
+    ] },
+  { slug: 'pete-doors-watch', kind: 'Feature', art: ['pete', 'panic'], drivers: ['pete'],
+    title: 'Three legs in, the Pixel Pusher still has no doors',
+    dek: 'Pixel Pete’s concept car is the best looking machine on the Interstate. He still can’t get into it.',
+    body: [
+      'Pixel Pete removed the doors from the Pixel Pusher before the season because they “cluttered the silhouette.” Three legs later he has started every leg by climbing over the side.',
+      'Pete sits 8th in the standings. Team sources say he spent most of Leg 3 nudging the hood ornament two pixels to the left, then two pixels back.',
+      'Asked about doors, Pete said he was exploring a few directions and asked whether the paint could try the other blue.',
+    ] },
+  { slug: 'blaze-seed-money', kind: 'Leg 2 recap', leg: 2, art: ['blaze', 'triumph'], drivers: ['blaze', 'auto9', 'chad'],
+    title: 'Blaze Disrupto wins Seed Money as investor cash floods Seed Springs',
+    dek: 'Every time a racer said “AI,” money fell from the sky. Blaze said it most.',
+    body: [
+      'Blaze Disrupto led 30 laps and won “Seed Money,” the second leg, in a race decided by weather. At Seed Springs, cash falls from the sky whenever someone says “AI.”',
+      'Within a lap every racer was saying it. AUTO-9 said it 212 times in a single lap, buried itself in money and still finished second. Chad Closewell finished third after promising the crowd a flying limo.',
+      'Murk set up a pop-up pitch competition across the road. Blaze won it, the prize money flooded the course, and the Synergy Saboteur floated away.',
+    ] },
+  { slug: 'sue-day-one', kind: 'Leg 1 recap', leg: 1, art: ['sue', 'triumph'], drivers: ['sue', 'clara', 'pete'],
+    title: 'Sudo Sue kicks the Clunker into life and wins Day One',
+    dek: 'Nobody’s car was ready at the Garage. Sue’s was the least unready.',
+    body: [
+      'The Ship-It 500 opened in the Garage, and no car was ready. Pat Roadmap gave a speech about the roadmap. Chad Closewell told the crowd the race was already half over.',
+      'Sudo Sue started the Legacy Clunker with one kick and led 22 laps for the win. Clara Fy finished second. Pixel Pete never got into his car, and the Pipeline Pickup did not leave the grid.',
+      'Clara was seen pointing at a v2 sticker on the finish-line truck before she was cut off.',
+    ] },
+];
+export const story = (slug: string) => NEWS.find((s) => s.slug === slug)!;

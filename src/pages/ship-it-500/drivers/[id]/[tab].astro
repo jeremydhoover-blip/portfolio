@@ -1,0 +1,128 @@
+---
+import ShipIt from '../../../../layouts/ShipIt.astro';
+import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
+import Ad from '../../../../components/shipit/Ad.astro';
+import { ASSET, BASE, BY, DONE, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver } from '../../../../data/shipit';
+const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system' } as const;
+export function getStaticPaths() { return DRIVERS.flatMap((d) => Object.keys({ stats: 1, results: 1, car: 1, design: 1 }).map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
+const { d, tab } = Astro.props as { d: Driver; tab: keyof typeof TABS };
+const s = SEASON[d.id];
+const field = (k: 'pts' | 'led' | 'w' | 't5' | 'avg', low = false) => { const v = s ? (s as any)[k] : 0; const better = STANDINGS.filter((x) => (low ? (x as any)[k] < v : (x as any)[k] > v)).length; return ord(better + 1); };
+const max = STANDINGS[0].pts;
+const sheet = d.id;
+const cap = d.first === 'Ping and' ? 'The twins' : d.name;
+---
+<ShipIt title={`${d.name}: ${TABS[tab]} | The Ship-It 500`} description={`${TABS[tab]} for ${d.name}, ${d.role}, in The Ship-It 500.`} section="drivers">
+  <DriverHeader id={d.id} tab={tab} />
+  <div class="lt-wrap lt-panel">
+  {tab === 'stats' && (s ? (
+    <div class="lt-grid2">
+      <div class="lt-stack">
+        <section class="lt-box" aria-labelledby="h-st">
+          <div class="lt-boxh"><h2 id="h-st">Season 1 stats</h2><span>Rank in field</span></div>
+          <div class="lt-scroll"><table class="lt-table">
+            <caption class="lt-sr">Season stats for {d.name} and rank in the field</caption>
+            <thead><tr><th scope="col" class="l">Stat</th><th scope="col">Value</th><th scope="col">Field rank</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="l">Points</th><td class="n">{s.pts}</td><td class="n">{field('pts')}</td></tr>
+              <tr><th scope="row" class="l">Wins</th><td class="n">{s.w}</td><td class="n">{field('w')}</td></tr>
+              <tr><th scope="row" class="l">Top 5 finishes</th><td class="n">{s.t5}</td><td class="n">{field('t5')}</td></tr>
+              <tr><th scope="row" class="l">Laps led</th><td class="n">{s.led}</td><td class="n">{field('led')}</td></tr>
+              <tr><th scope="row" class="l">Average finish</th><td class="n">{s.avg}</td><td class="n">{field('avg', true)}</td></tr>
+              <tr><th scope="row" class="l">Best finish</th><td class="n">{ord(s.best)}</td><td></td></tr>
+              <tr><th scope="row" class="l">Did not finish</th><td class="n">{s.dnf}</td><td></td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="lt-box" aria-labelledby="h-field">
+          <div class="lt-boxh"><h2 id="h-field">Points against the field</h2></div>
+          <div class="lt-boxb lt-bars">{STANDINGS.map((x) => <div class={`lt-bar ${x.id === d.id ? 'lt-bar--me' : ''}`} style={`--c:${x.id === d.id ? d.color : '#cfc6b3'}`}><span>{BY[x.id].name}</span><span class="lt-bar__t"><i style={`width:${(x.pts / max) * 100}%`}></i></span><span class="lt-bar__v">{x.pts}</span></div>)}</div>
+        </section>
+      </div>
+      <div class="lt-stack">
+        <section class="lt-box" aria-labelledby="h-sig" style={`--c:${d.color}`}>
+          <div class="lt-boxh"><h2 id="h-sig">Signature stat</h2></div>
+          <div class="lt-boxb"><p class="lt-cond" style="font-size:20px">{d.sig.label}</p><p class="lt-num" style={`font-size:72px;line-height:1;color:${d.color};-webkit-text-stroke:2px #141414`}>{d.sig.value}</p><p class="lt-small lt-muted">Season 1 to date. Every car runs on its driver’s dysfunction, and this is the official count.</p></div>
+        </section>
+        <Ad line={d.n + 1} />
+      </div>
+    </div>
+  ) : (
+    <div class="lt-grid2"><div class="lt-prose"><h2 class="lt-h1" style="font-size:36px;margin-bottom:12px">Not classified</h2><p>Murk has not started a leg, so he has no racing stats. He has called 47 meetings this season, set {DONE.length - 1} traps, and every trap backfired.</p></div><Ad line={2} /></div>
+  ))}
+
+  {tab === 'results' && (s ? (
+    <section class="lt-box" aria-labelledby="h-res">
+      <div class="lt-boxh"><h2 id="h-res">Season 1 results</h2><a href={`${BASE}/schedule/`}>Schedule</a></div>
+      <div class="lt-scroll"><table class="lt-table">
+        <caption class="lt-sr">{d.name} results by leg</caption>
+        <thead><tr><th scope="col" class="l">Leg</th><th scope="col" class="l">Checkpoint</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Laps led</th><th scope="col">Pts</th><th scope="col" class="l">Status</th></tr></thead>
+        <tbody>{DONE.map((l, i) => <tr><td class="l n">{l.n}</td><td class="l"><a class="lt-link" href={`${BASE}/results/leg-${l.n}/`}>{l.title}</a><br /><span class="lt-small lt-muted">{l.cp}</span></td><td class="n">{d.n}</td><td class="n">{ord(s.fin[i])}</td><td class="n">{l.led![d.id] || 0}{mostLed(l) === d.id ? ' *' : ''}</td><td class="n">{legPts(l, d.id)}</td><td class="l">{l.dnf!.includes(d.id) ? 'DNF' : 'Running'}</td></tr>)}</tbody>
+      </table></div>
+      <p class="lt-boxb lt-small">* Led the most laps in the leg, worth 5 bonus points.</p>
+    </section>
+  ) : (
+    <div class="lt-prose"><h2 class="lt-h1" style="font-size:36px;margin-bottom:12px">Traps by leg</h2><ul style="display:grid;gap:10px">{DONE.map((l) => <li><b>Leg {l.n}, {l.title}:</b> {l.trap}</li>)}</ul></div>
+  ))}
+
+  {tab === 'car' && (
+    <div class="lt-stack">
+      <div class="lt-carstage"><img src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car}, side view, with ${d.name} at the wheel`} width="900" height="420" /></div>
+      <div class="lt-grid2">
+        <section class="lt-prose" aria-labelledby="h-car">
+          <h2 id="h-car" class="lt-h1" style="font-size:clamp(30px,4vw,44px);margin-bottom:12px">{d.car}</h2>
+          <p>{d.carDesc}</p>
+          <p><b>Runs on:</b> {d.flaw} When {cap.toLowerCase() === 'the twins' ? 'the twins lean' : `${d.first === 'AUTO' ? 'AUTO-9' : d.first} leans`} into the habit, the car speeds up and then breaks.</p>
+          <dl class="lt-facts" style="border-color:#141414;color:#141414"><div><dt style="color:#4d4a44">Number</dt><dd>{d.n || 'None'}</dd></div><div><dt style="color:#4d4a44">Silhouette</dt><dd>{d.silhouette}</dd></div><div><dt style="color:#4d4a44">Sponsor</dt><dd>{d.sponsor}</dd></div></dl>
+        </section>
+        <section class="lt-box lt-sil" aria-labelledby="h-sil">
+          <div class="lt-boxh"><h2 id="h-sil">Silhouette test</h2></div>
+          <div class="lt-boxb"><p class="lt-small" style="margin-bottom:12px">Every car has to read as a solid black shape.</p><img src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} as a black silhouette`} width="900" height="420" loading="lazy" /></div>
+        </section>
+      </div>
+    </div>
+  )}
+
+  {tab === 'design' && (
+    <div class="lt-stack">
+      <section class="lt-box" aria-labelledby="h-ex">
+        <div class="lt-boxh"><h2 id="h-ex">Expressions</h2><span>Select one to try it in the header</span></div>
+        <div class="lt-boxb lt-ex">{EXPRESSIONS.map((e, i) => <button type="button" data-ex={img(d.id, e)} aria-pressed={i === 0 ? 'true' : 'false'}><img src={img(d.id, e)} alt="" width="120" height="120" loading="lazy" />{e[0].toUpperCase() + e.slice(1)}</button>)}</div>
+      </section>
+      <section class="lt-box" aria-labelledby="h-carviews">
+        <div class="lt-boxh"><h2 id="h-carviews">Car views</h2><span>{d.car}</span></div>
+        <ul class="lt-boxb lt-views">
+          <li class="lt-views__wide"><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} from the right side`} width="1120" height="600" loading="lazy" /></div><figcaption>Side. The main racing shot.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_front.png`} alt={`${d.car} from the front`} width="800" height="575" loading="lazy" /></div><figcaption>Front. Head-on shots and the starting grid.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_rear.png`} alt={`${d.car} from behind`} width="800" height="575" loading="lazy" /></div><figcaption>Rear. What everyone else sees when this car is winning.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img lt-views__img--tall"><img src={`${ASSET}/img/${d.id}_cockpit.jpg`} alt={`${d.name} behind the wheel, seen from the front of the car`} width="540" height="760" loading="lazy" /></div><figcaption>Cockpit. Used for driving close-ups.</figcaption></figure></li>
+          <li class="lt-views__two"><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_top.png`} alt={`${d.car} from above`} width="1080" height="440" loading="lazy" /></div><figcaption>Top down. Track maps and overhead shots.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img class="lt-views__sil" src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} as a solid black silhouette`} width="1120" height="600" loading="lazy" /></div><figcaption>Silhouette. It has to read as a black shape.</figcaption></figure></li>
+        </ul>
+      </section>
+      <div class="lt-grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <section class="lt-box" aria-labelledby="h-pal">
+          <div class="lt-boxh"><h2 id="h-pal">Palette</h2></div>
+          <ul class="lt-boxb lt-swatches">{d.pal.map(([n, v]) => <li class="lt-sw" style={`--v:${v}`}><i></i><span>{n}<br /><code>{v}</code></span></li>)}</ul>
+        </section>
+        <section class="lt-box" aria-labelledby="h-type">
+          <div class="lt-boxh"><h2 id="h-type">Type</h2></div>
+          <div class="lt-boxb" style={`--c:${d.color}`}><p class="lt-type" aria-hidden="true">{d.n ? `#${d.n}` : 'NC'}</p><p class="lt-cond" style="font-size:42px;margin:8px 0">{d.name}</p><p class="lt-small">On the show: Bungee for numbers and signs, Lilita One for names and titles, Nunito for captions. On this site: Fraunces, Archivo Narrow and Inter.</p></div>
+        </section>
+        <section class="lt-box" aria-labelledby="h-voice">
+          <div class="lt-boxh"><h2 id="h-voice">Voice</h2></div>
+          <dl class="lt-boxb" style="display:grid;gap:10px"><div><dt class="lt-cond">Voice</dt><dd>{d.voice.voice}</dd></div><div><dt class="lt-cond">Pace and energy</dt><dd>{d.voice.pace}</dd></div><div><dt class="lt-cond">Settings</dt><dd>{d.voice.settings}</dd></div></dl>
+        </section>
+        <section class="lt-box" aria-labelledby="h-rules">
+          <div class="lt-boxh"><h2 id="h-rules">Design rules</h2></div>
+          <ul class="lt-boxb" style="display:grid;gap:8px;list-style:disc;padding-left:36px"><li>One signature color on both the car and the outfit.</li><li>The car’s shape tells you the job before anyone speaks: {d.silhouette.toLowerCase()}.</li><li>Big head and expressive eyebrows. Most of the comedy is in reaction shots.</li><li>Flat color and a thick ink outline, with no gradients.</li></ul>
+        </section>
+      </div>
+      <section class="lt-box" aria-labelledby="h-sheet">
+        <div class="lt-boxh"><h2 id="h-sheet">Model sheet</h2><a href={`${ASSET}/sheets/${sheet}.png`}>Open full size</a></div>
+        <div class="lt-boxb"><img src={`${ASSET}/sheets/${sheet}.png`} alt={`${d.name} model sheet: turnaround, car, expressions, silhouette and palette`} width="1920" height="1240" loading="lazy" /></div>
+      </section>
+    </div>
+  )}
+  </div>
+</ShipIt>

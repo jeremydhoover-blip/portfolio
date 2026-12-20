@@ -1,0 +1,11 @@
+---
+import { BASE, BY, SEASON, img } from '../../data/shipit';
+interface Props { id: string; expr?: string }
+const { id, expr = 'neutral' } = Astro.props;
+const d = BY[id], s = SEASON[id];
+---
+<a class="lt-card" href={`${BASE}/drivers/${id}/`} style={`--c:${d.color}`}>
+  <span class="lt-card__top"><span class="lt-card__n" aria-hidden="true">{d.n || 'NC'}</span><img src={img(id, expr)} alt="" width="200" height="266" loading="lazy" /></span>
+  <span class="lt-card__b"><b>{d.name}</b><span>{d.role} · {d.car}</span></span>
+  <span class="lt-card__m">{s ? <><span>Rank <b>{s.rank}</b></span><span><b>{s.pts}</b> pts</span></> : <><span>Villain</span><span>Not classified</span></>}</span>
+</a>

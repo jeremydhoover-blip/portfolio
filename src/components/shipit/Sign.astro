@@ -1,0 +1,12 @@
+---
+import type { Leg } from '../../data/shipit';
+interface Props { leg: Leg; tag?: 'h2' | 'h3' }
+const { leg, tag = 'h3' } = Astro.props;
+const T = tag;
+---
+<div class={`lt-sign ${leg.order ? 'lt-sign--final' : ''}`}>
+  <div class="lt-sign__bar"><span>Leg {leg.n}</span><span>{leg.order ? 'Final' : 'Upcoming'}</span></div>
+  <T class="lt-sign__t">{leg.title}</T>
+  <p class="lt-sign__cp">{leg.cp}</p>
+  <div class="lt-sign__ok" aria-hidden="true"><span>Cancel</span><span>OK</span></div>
+</div>

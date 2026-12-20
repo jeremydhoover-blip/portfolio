@@ -1,0 +1,10 @@
+---
+import { BASE, BY, img, type Story } from '../../data/shipit';
+interface Props { s: Story; tag?: 'h2' | 'h3' }
+const { s, tag = 'h3' } = Astro.props;
+const T = tag;
+---
+<a class="lt-news" href={`${BASE}/news/${s.slug}/`} style={`--c:${BY[s.art[0]].color}`}>
+  <span class="lt-news__art"><img src={img(s.art[0], s.art[1])} alt="" width="160" height="190" loading="lazy" /></span>
+  <span class="lt-news__b"><span class="lt-chip">{s.kind}</span><T>{s.title}</T><span class="lt-small">{s.dek}</span></span>
+</a>

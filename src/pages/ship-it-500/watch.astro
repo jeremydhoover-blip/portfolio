@@ -1,0 +1,28 @@
+---
+import ShipIt from '../../layouts/ShipIt.astro';
+import Ad from '../../components/shipit/Ad.astro';
+import { ASSET, LEGS } from '../../data/shipit';
+---
+<ShipIt title="Watch | The Ship-It 500" description="Watch the Season 1 trailer for The Ship-It 500 and see when each episode arrives." section="watch">
+  <div class="lt-wrap lt-pagehead">
+    <span class="lt-chip">Video</span>
+    <h1 class="lt-h1" style="margin-top:14px">Watch</h1>
+    <p class="lt-lede">Episodes are vertical first, about 75 seconds each, with captions burned in for watching on mute.</p>
+  </div>
+  <div class="lt-wrap lt-sec">
+    <div class="lt-grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)">
+      <section class="lt-vid" aria-labelledby="h-tr">
+        <h2 id="h-tr">Season 1 trailer: Start Your Engines</h2>
+        <video controls playsinline preload="metadata" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
+        <p class="lt-small">A roll call of all nine cars on the starting grid. Then Murk’s van rolls in, the flag drops, and nobody moves.</p>
+      </section>
+      <div class="lt-stack">
+        <section class="lt-box" aria-labelledby="h-eps">
+          <div class="lt-boxh"><h2 id="h-eps">Season 1 episodes</h2><span>One a week</span></div>
+          <ol class="lt-heads">{LEGS.map((l) => <li><div style="display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 16px"><span class="lt-num" style="font-size:34px">{l.n}</span><span><b>{l.title}</b><br /><span class="lt-small lt-muted">{l.cp}</span></span><span class="lt-chip lt-chip--y">Coming soon</span></div></li>)}</ol>
+        </section>
+        <Ad line={4} />
+      </div>
+    </div>
+  </div>
+</ShipIt>

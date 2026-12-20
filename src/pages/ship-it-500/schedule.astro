@@ -1,0 +1,35 @@
+---
+import ShipIt from '../../layouts/ShipIt.astro';
+import Sign from '../../components/shipit/Sign.astro';
+import Who from '../../components/shipit/Who.astro';
+import Ad from '../../components/shipit/Ad.astro';
+import { BASE, BY, LEGS, NEXT, mostLed } from '../../data/shipit';
+---
+<ShipIt title="Schedule and results | The Ship-It 500" description="The ten legs of Season 1 of The Ship-It 500, from the Garage to the IPO Bell, with winners and results." section="schedule">
+  <div class="lt-wrap lt-pagehead">
+    <span class="lt-chip">Season 1</span>
+    <h1 class="lt-h1" style="margin-top:14px">Schedule and results</h1>
+    <p class="lt-lede">Ten legs across the Startup Valley Interstate, one a week. The finish line is painted on a truck labeled v2 that drives off when anyone gets close, so every result is provisional.</p>
+  </div>
+  <div class="lt-wrap lt-sec">
+    <ol class="lt-legs">
+      {LEGS.map((l) => (
+        <li class={`lt-leg ${l.n === NEXT.n ? 'lt-leg--next' : ''}`} id={`leg-${l.n}`}>
+          <Sign leg={l} tag="h2" />
+          {l.order ? (
+            <>
+              <Who id={l.order[0]} sub="Winner" />
+              <p class="lt-small">Most laps led: <b>{BY[mostLed(l)].name}</b>, {l.led![mostLed(l)]} of {l.laps}</p>
+              <a class="lt-btn lt-btn--light" href={`${BASE}/results/leg-${l.n}/`}>Full results</a>
+            </>
+          ) : (
+            <>
+              <p><b>{l.n === NEXT.n ? 'Next up.' : `Week ${l.n}.`}</b> {l.preview}</p>
+            </>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="lt-wrap lt-sec"><Ad kind="lead" line={4} /></div>
+</ShipIt>

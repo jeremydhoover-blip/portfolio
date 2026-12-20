@@ -1,0 +1,15 @@
+---
+import ShipIt from '../../../layouts/ShipIt.astro';
+import NewsCard from '../../../components/shipit/NewsCard.astro';
+import Ad from '../../../components/shipit/Ad.astro';
+import { NEWS } from '../../../data/shipit';
+---
+<ShipIt title="News | The Ship-It 500" description="Recaps, previews and features from The Ship-It 500." section="news">
+  <div class="lt-wrap lt-pagehead">
+    <span class="lt-chip">Lap Tops Racing</span>
+    <h1 class="lt-h1" style="margin-top:14px">News</h1>
+    <p class="lt-lede">Recaps of every leg, previews of the next one, and the stories from the paddock.</p>
+  </div>
+  <div class="lt-wrap lt-sec"><div class="lt-newsgrid">{NEWS.map((s) => <NewsCard s={s} tag="h2" />)}</div></div>
+  <div class="lt-wrap lt-sec"><Ad kind="lead" line={3} /></div>
+</ShipIt>
