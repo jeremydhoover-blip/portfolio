@@ -37,6 +37,8 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          PUBLIC_POLL_ENDPOINT: ${{ vars.POLL_ENDPOINT }}
 
       - name: Audit portfolio quality
         run: python scripts/audit_portfolio.py

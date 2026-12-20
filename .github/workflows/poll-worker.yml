@@ -1,0 +1,27 @@
+name: Deploy fan poll counter
+
+on:
+  push:
+    branches: [main]
+    paths: ['workers/ship-it-poll/**', '.github/workflows/poll-worker.yml']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Deploy worker
+        working-directory: workers/ship-it-poll
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::notice::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets to deploy the poll counter."; exit 0; fi
+          npx --yes wrangler@4 deploy | tee deploy.log
+          url=$(grep -o 'https://[a-z0-9.-]*workers\.dev' deploy.log | head -1)
+          echo "### Poll counter is live" >> "$GITHUB_STEP_SUMMARY"
+          echo "Set the repo variable POLL_ENDPOINT to: $url" >> "$GITHUB_STEP_SUMMARY"
