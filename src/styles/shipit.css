@@ -306,6 +306,8 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 /* car views in the design tab */
 .lt-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .lt-views__wide { grid-column: 1 / -1; }
+.lt-views__two { grid-column: span 2; }
+.lt-views__two .lt-views__img { aspect-ratio: auto; height: calc(100% - 34px); min-height: 180px; }
 .lt-views figure { margin: 0; }
 .lt-views__img { position: relative; aspect-ratio: 16 / 9; background: #f3ede1; border: 3px solid var(--K); overflow: hidden; }
 .lt-views__wide .lt-views__img { aspect-ratio: 21 / 9; }
@@ -315,4 +317,4 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-views__flip { transform: scaleX(-1); }
 .lt-views__sil { filter: brightness(0); }
 .lt-views figcaption { margin-top: 8px; font-size: 15px; }
-@media (max-width: 760px) { .lt-views { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) { .lt-views { grid-template-columns: minmax(0, 1fr); } .lt-views__two { grid-column: auto; } .lt-views__two .lt-views__img { aspect-ratio: 16 / 9; height: auto; } }

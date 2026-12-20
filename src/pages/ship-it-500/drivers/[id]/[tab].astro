@@ -92,9 +92,11 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
       <section class="lt-box" aria-labelledby="h-carviews">
         <div class="lt-boxh"><h2 id="h-carviews">Car views</h2><span>{d.car}</span></div>
         <ul class="lt-boxb lt-views">
-          <li class="lt-views__wide"><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} from the right side`} width="1120" height="600" loading="lazy" /></div><figcaption>Side, facing right. The main racing shot.</figcaption></figure></li>
-          <li><figure><div class="lt-views__img lt-views__img--tall"><img src={`${ASSET}/img/${d.id}_cockpit.jpg`} alt={`${d.name} behind the wheel, seen from the front of the car`} width="540" height="760" loading="lazy" /></div><figcaption>Front, in the cockpit. Used for driving close-ups.</figcaption></figure></li>
-          <li><figure><div class="lt-views__img"><img class="lt-views__flip" src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} from the left side`} width="1120" height="600" loading="lazy" /></div><figcaption>Side, facing left. Passing and head-to-head shots.</figcaption></figure></li>
+          <li class="lt-views__wide"><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} from the right side`} width="1120" height="600" loading="lazy" /></div><figcaption>Side. The main racing shot.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_front.png`} alt={`${d.car} from the front`} width="800" height="575" loading="lazy" /></div><figcaption>Front. Head-on shots and the starting grid.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_rear.png`} alt={`${d.car} from behind`} width="800" height="575" loading="lazy" /></div><figcaption>Rear. What everyone else sees when this car is winning.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img lt-views__img--tall"><img src={`${ASSET}/img/${d.id}_cockpit.jpg`} alt={`${d.name} behind the wheel, seen from the front of the car`} width="540" height="760" loading="lazy" /></div><figcaption>Cockpit. Used for driving close-ups.</figcaption></figure></li>
+          <li class="lt-views__two"><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_top.png`} alt={`${d.car} from above`} width="1080" height="440" loading="lazy" /></div><figcaption>Top down. Track maps and overhead shots.</figcaption></figure></li>
           <li><figure><div class="lt-views__img"><img class="lt-views__sil" src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} as a solid black silhouette`} width="1120" height="600" loading="lazy" /></div><figcaption>Silhouette. It has to read as a black shape.</figcaption></figure></li>
         </ul>
       </section>
