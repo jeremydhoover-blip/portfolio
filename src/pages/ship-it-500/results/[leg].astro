@@ -29,8 +29,8 @@ const prev = DONE.find((x) => x.n === l.n - 1), next = DONE.find((x) => x.n === 
         <div class="lt-scroll">
           <table class="lt-table">
             <caption class="lt-sr">Leg {l.n} finishing order</caption>
-            <thead><tr><th scope="col" class="l">Pos</th><th scope="col" class="l">Driver</th><th scope="col">Start</th><th scope="col">Laps led</th><th scope="col">Pts</th><th scope="col" class="l">Status</th><th scope="col">Season</th></tr></thead>
-            <tbody>{l.order!.map((id, i) => <tr><td class="l n">{i + 1}</td><td class="l"><Who id={id} sub={BY[id].car} /></td><td class="n">{BY[id].n}</td><td class="n">{l.led![id] || 0}</td><td class="n">{legPts(l, id)}</td><td class="l">{l.dnf!.includes(id) ? 'DNF' : 'Running'}</td><td class="n">{ord(SEASON[id].rank)}</td></tr>)}</tbody>
+            <thead><tr><th scope="col" class="l">Pos</th><th scope="col" class="l">Driver</th><th scope="col" class="lt-minor">Start</th><th scope="col" class="lt-minor">Laps led</th><th scope="col">Pts</th><th scope="col" class="l">Status</th><th scope="col" class="lt-minor">Season</th></tr></thead>
+            <tbody>{l.order!.map((id, i) => <tr><td class="l n">{i + 1}</td><td class="l"><Who id={id} sub={BY[id].car} /></td><td class="n lt-minor">{BY[id].n}</td><td class="n lt-minor">{l.led![id] || 0}</td><td class="n">{legPts(l, id)}</td><td class="l">{l.dnf!.includes(id) ? 'DNF' : 'Running'}</td><td class="n lt-minor">{ord(SEASON[id].rank)}</td></tr>)}</tbody>
           </table>
         </div>
         <p class="lt-boxb lt-small">Start position is the car number. Season rank is the current standing. Most laps led: {BY[mostLed(l)].name}, worth 5 bonus points.</p>

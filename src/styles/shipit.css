@@ -328,7 +328,19 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-split > .lt-stack { display: flex; flex-direction: column; gap: 28px; }
 .lt-split > .lt-stack > :last-child { flex: 1; }
 /* standings: the full table needs the whole width until the screen is wide enough for a sidebar */
-@media (max-width: 1320px) { .lt-grid2--wide { grid-template-columns: minmax(0, 1fr); } .lt-grid2--wide > .lt-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; } }
+.lt-grid2--wide { grid-template-columns: minmax(0, 1fr); }
+.lt-grid2--wide > .lt-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+.lt-table td.lt-wrapcell { white-space: normal; }
+@media (max-width: 700px) {
+  .lt-table .lt-minor { display: none; }
+  .lt-table th, .lt-table td { padding: 10px 8px; }
+  .lt-table th:not(.l), .lt-table td:not(.l) { min-width: 48px; }
+  .lt-table th:first-child, .lt-table td:first-child { width: 36px; }
+  .lt-table th, .lt-table td.l { white-space: normal; }
+  .lt-table .lt-who { gap: 8px; line-height: 1.25; }
+  .lt-table .lt-who img { width: 32px; height: 32px; border-width: 2px; }
+  .lt-table .lt-who small { display: none; }
+}
 
 /* story art: a race scene at the top of every article */
 .lt-scene { margin: 0 0 24px; }
