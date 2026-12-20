@@ -167,8 +167,9 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-sign__ok { display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px 12px; }
 .lt-sign__ok span { border: 2px solid var(--K); padding: 0 10px; font-size: 13px; font-weight: 700; }
 .lt-legs { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
-.lt-leg { display: grid; gap: 12px; align-content: start; padding: 16px; background: var(--W); border: var(--rule); box-shadow: var(--shadow); }
+.lt-leg { display: flex; flex-direction: column; gap: 12px; padding: 16px; background: var(--W); border: var(--rule); box-shadow: var(--shadow); }
 .lt-leg--next { background: var(--Y); }
+.lt-leg > .lt-btn { margin-top: auto; align-self: stretch; }
 
 /* stat leaders and bars */
 .lt-leaders { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; }
