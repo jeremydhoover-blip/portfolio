@@ -12,7 +12,23 @@
       "work/org-ai-initiatives/index.html",
       "work/fabric-cli/index.html",
       "work/statecraft-israel/index.html",
-      "work/wix-accessibility/index.html"
+      "work/wix-accessibility/index.html",
+      "ship-it-500/index.html",
+      "ship-it-500/standings/index.html",
+      "ship-it-500/schedule/index.html",
+      "ship-it-500/results/leg-3/index.html",
+      "ship-it-500/drivers/index.html",
+      "ship-it-500/drivers/clara/index.html",
+      "ship-it-500/drivers/clara/stats/index.html",
+      "ship-it-500/drivers/clara/results/index.html",
+      "ship-it-500/drivers/clara/car/index.html",
+      "ship-it-500/drivers/clara/design/index.html",
+      "ship-it-500/drivers/murk/index.html",
+      "ship-it-500/stats/index.html",
+      "ship-it-500/news/index.html",
+      "ship-it-500/news/clara-wins-requirements/index.html",
+      "ship-it-500/watch/index.html",
+      "ship-it-500/design-system/index.html"
     ],
     "forbiddenDomains": [
       "jeremyhoover.io"

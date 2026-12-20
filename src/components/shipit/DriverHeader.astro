@@ -1,0 +1,29 @@
+---
+import Play from './Play.astro';
+import { BASE, BY, SEASON, DONE, img } from '../../data/shipit';
+interface Props { id: string; tab: string }
+const { id, tab } = Astro.props;
+const d = BY[id], s = SEASON[id];
+const facts = [['Role', d.role], ['Car', d.car], ['Hometown', d.home], ['Crew chief', d.crew], ['Sponsor', d.sponsor]];
+const season = s
+  ? [['Rank', s.rank], ['Points', s.pts], ['Behind', s.behind || 'Leader'], ['Legs', s.fin.length], ['Wins', s.w], ['Top 5', s.t5], ['Laps led', s.led], ['DNF', s.dnf], ['Avg finish', s.avg]]
+  : [['Rank', 'NC'], ['Legs started', 0], ['Traps set', DONE.length - 1], ['Traps that worked', 0], ['Meetings called', 47], ['Pre-reads read', 0]];
+const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['car', 'Car'], ['design', 'Design system']];
+---
+<section class="lt-dh" style={`--c:${d.color}`} aria-labelledby="lt-driver-name">
+  <div class="lt-wrap lt-dh__in">
+    <div class="lt-dh__art"><img id="lt-hero-img" src={img(id, tab === 'car' ? 'smug' : 'neutral')} alt={`${d.name}, model sheet portrait`} width="360" height="480" /></div>
+    <div class="lt-dh__info">
+      <a class="lt-dh__back" href={`${BASE}/drivers/`}>Back to drivers</a>
+      <div class="lt-dh__name">{d.n > 0 && <span class="lt-dh__num" aria-hidden="true">{d.n}</span>}<h1 id="lt-driver-name"><small>{d.first}</small>{d.last}{d.n > 0 && <span class="lt-sr">, car number {d.n}</span>}</h1></div>
+      <p class="lt-dh__q">“{d.quote}” <Play id={id} light /></p>
+      <dl class="lt-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    </div>
+  </div>
+</section>
+<section class="lt-season" aria-label="Season 1 stats">
+  <div class="lt-wrap"><dl>{season.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
+</section>
+<div class="lt-wrap">
+  <nav class="lt-tabs" aria-label={`${d.name} sections`}>{tabs.map(([k, l]) => <a href={`${BASE}/drivers/${id}/${k ? k + '/' : ''}`} aria-current={k === tab ? 'page' : undefined}>{l}</a>)}</nav>
+</div>

@@ -1,0 +1,20 @@
+---
+import Who from './Who.astro';
+import { BY, STANDINGS } from '../../data/shipit';
+interface Props { full?: boolean; limit?: number; me?: string }
+const { full = false, limit = 9 } = Astro.props;
+const cols: [string, string, string?][] = full
+  ? [['rank', 'Rank', 'asc'], ['name', 'Driver'], ['pts', 'Pts'], ['behind', 'Behind', 'asc'], ['w', 'Wins'], ['t5', 'Top 5'], ['led', 'Laps led'], ['avg', 'Avg finish', 'asc'], ['dnf', 'DNF', 'asc']]
+  : [['rank', 'Rank'], ['name', 'Driver'], ['pts', 'Pts'], ['behind', 'Behind'], ['w', 'Wins']];
+const rows = STANDINGS.slice(0, limit);
+---
+<div class="lt-scroll">
+  <table class="lt-table" data-sortable={full ? '' : undefined}>
+    <caption class="lt-sr">Ship-It 500 points standings</caption>
+    <thead><tr>{cols.map(([k, l, dir]) => <th scope="col" class={k === 'name' || k === 'rank' ? 'l' : ''} data-dir={dir} aria-sort={full && k === 'pts' ? 'descending' : undefined}>{full && k !== 'name' ? <button type="button">{l}</button> : l}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((s) => <tr>{cols.map(([k]) => k === 'name' ? <td class="l"><Who id={s.id} sub={BY[s.id].role} /></td> : k === 'rank' ? <td class="l n">{s.rank}</td> : k === 'behind' ? <td class="n" data-v={s.behind}>{s.behind ? `-${s.behind}` : 'Leader'}</td> : <td class="n">{(s as any)[k]}</td>)}</tr>)}
+      {full && <tr data-fixed><td class="l">NC</td><td class="l"><Who id="murk" sub="Not classified" /></td><td colspan="7" class="l">Has not crossed a start line. Disputing the results anyway.</td></tr>}
+    </tbody>
+  </table>
+</div>

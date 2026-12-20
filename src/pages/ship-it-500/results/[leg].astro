@@ -1,0 +1,58 @@
+---
+import ShipIt from '../../../layouts/ShipIt.astro';
+import Who from '../../../components/shipit/Who.astro';
+import Ad from '../../../components/shipit/Ad.astro';
+import Pres from '../../../components/shipit/Pres.astro';
+import NewsCard from '../../../components/shipit/NewsCard.astro';
+import { BASE, BY, DONE, NEWS, SEASON, img, legPts, mostLed, ord, type Leg } from '../../../data/shipit';
+export function getStaticPaths() { return DONE.map((l) => ({ params: { leg: `leg-${l.n}` }, props: { l: l } })); }
+const { l } = Astro.props as { l: Leg };
+const w = BY[l.order![0]];
+const story = NEWS.find((s) => s.leg === l.n);
+const prev = DONE.find((x) => x.n === l.n - 1), next = DONE.find((x) => x.n === l.n + 1);
+---
+<ShipIt title={`Leg ${l.n} results: ${l.title} | The Ship-It 500`} description={`Full finishing order, laps led and points from Leg ${l.n} of The Ship-It 500 at ${l.cp}.`} section="schedule">
+  <section class="lt-story-head" style={`--c:${w.color};--ink:${w.ink}`}>
+    <div class="lt-wrap lt-story-head__in">
+      <div class="lt-story-head__txt">
+        <span class="lt-chip">Leg {l.n} · Final</span>
+        <h1 class="lt-h1">{l.title} at {l.cp}</h1>
+        <p class="lt-lede">{l.recap}</p>
+      </div>
+      <img src={img(w.id, 'triumph')} alt={`${w.name}, the winner, celebrating`} width="285" height="380" />
+    </div>
+  </section>
+  <div class="lt-wrap lt-sec">
+    <div class="lt-grid2">
+      <section class="lt-box" aria-labelledby="h-order">
+        <div class="lt-boxh"><h2 id="h-order">Finishing order</h2><span>{l.laps} laps</span></div>
+        <div class="lt-scroll">
+          <table class="lt-table">
+            <caption class="lt-sr">Leg {l.n} finishing order</caption>
+            <thead><tr><th scope="col" class="l">Pos</th><th scope="col" class="l">Driver</th><th scope="col">Start</th><th scope="col">Laps led</th><th scope="col">Pts</th><th scope="col" class="l">Status</th><th scope="col">Season</th></tr></thead>
+            <tbody>{l.order!.map((id, i) => <tr><td class="l n">{i + 1}</td><td class="l"><Who id={id} sub={BY[id].car} /></td><td class="n">{BY[id].n}</td><td class="n">{l.led![id] || 0}</td><td class="n">{legPts(l, id)}</td><td class="l">{l.dnf!.includes(id) ? 'DNF' : 'Running'}</td><td class="n">{ord(SEASON[id].rank)}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="lt-boxb lt-small">Start position is the car number. Season rank is the current standing. Most laps led: {BY[mostLed(l)].name}, worth 5 bonus points.</p>
+      </section>
+      <div class="lt-stack">
+        <section class="lt-box" aria-labelledby="h-trap">
+          <div class="lt-boxh"><h2 id="h-trap">Murk’s trap</h2></div>
+          <p class="lt-boxb">{l.trap}</p>
+        </section>
+        <section class="lt-box" aria-labelledby="h-crash">
+          <div class="lt-boxh"><h2 id="h-crash">Crash of the leg</h2></div>
+          <div class="lt-boxb" style="display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center"><img src={img(l.crash![0], 'sooty')} alt={`${BY[l.crash![0]].name}, covered in soot`} width="90" height="120" style={`background:${BY[l.crash![0]].color};border:3px solid #141414`} /><p><b>{BY[l.crash![0]].name}.</b> {l.crash![1]}</p></div>
+          <div class="lt-boxb" style="padding-top:0"><Pres what="Crash of the leg" /></div>
+        </section>
+        <Ad line={l.n} />
+      </div>
+    </div>
+  </div>
+  {story && <section class="lt-wrap lt-sec" aria-labelledby="h-story"><h2 id="h-story" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:18px">The story</h2><div class="lt-newsgrid"><NewsCard s={story} /></div></section>}
+  <nav class="lt-wrap lt-sec lt-btns" aria-label="Other legs">
+    {prev && <a class="lt-btn lt-btn--light" href={`${BASE}/results/leg-${prev.n}/`}>Leg {prev.n}: {prev.title}</a>}
+    {next && <a class="lt-btn lt-btn--light" href={`${BASE}/results/leg-${next.n}/`}>Leg {next.n}: {next.title}</a>}
+    <a class="lt-btn" href={`${BASE}/schedule/`}>Full schedule</a>
+  </nav>
+</ShipIt>

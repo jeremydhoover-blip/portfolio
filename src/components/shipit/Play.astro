@@ -1,0 +1,6 @@
+---
+import { ASSET } from '../../data/shipit';
+interface Props { id: string; label?: string; light?: boolean }
+const { id, label = 'Hear it', light = false } = Astro.props;
+---
+<button type="button" class={`lt-btn ${light ? 'lt-btn--light' : ''}`} data-play={`${ASSET}/audio/${id}.mp3`}><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 0L10 5L1 10Z" fill="currentColor"/></svg>{label}</button>

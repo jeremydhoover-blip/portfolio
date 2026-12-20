@@ -1,0 +1,29 @@
+---
+import ShipIt from '../../../layouts/ShipIt.astro';
+import Card from '../../../components/shipit/Card.astro';
+import Ad from '../../../components/shipit/Ad.astro';
+import { ASSET, BASE, DRIVERS, STANDINGS } from '../../../data/shipit';
+const ranked = [...STANDINGS.map((s) => s.id), 'murk'];
+---
+<ShipIt title="Drivers | The Ship-It 500" description="Every racer in The Ship-It 500, with their car, role, season rank and points." section="drivers">
+  <div class="lt-wrap lt-pagehead">
+    <span class="lt-chip">Season 1</span>
+    <h1 class="lt-h1" style="margin-top:14px">Drivers</h1>
+    <p class="lt-lede">Nine racers and one villain, listed in standings order. Each car runs on its driver’s signature dysfunction, and each car number is its starting position.</p>
+  </div>
+  <div class="lt-wrap lt-sec">
+    <ul class="lt-cards">{ranked.map((id) => <li><Card id={id} /></li>)}</ul>
+  </div>
+  <div class="lt-wrap lt-sec">
+    <div class="lt-grid2">
+      <section class="lt-box" aria-labelledby="h-rec">
+        <div class="lt-boxh"><h2 id="h-rec">Also on track: Recurring</h2></div>
+        <div class="lt-boxb" style="display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center">
+          <img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs, laughing" width="110" height="120" />
+          <p>Murk’s sidekick is a smug little calendar with legs. It wheezes with laughter and multiplies whenever someone says “let’s set up a follow-up.” <a class="lt-link" href={`${BASE}/drivers/murk/`}>See Murk’s page</a></p>
+        </div>
+      </section>
+      <Ad line={0} />
+    </div>
+  </div>
+</ShipIt>

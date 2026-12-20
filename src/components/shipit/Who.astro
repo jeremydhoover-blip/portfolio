@@ -1,0 +1,7 @@
+---
+import { BASE, BY, img } from '../../data/shipit';
+interface Props { id: string; sub?: string }
+const { id, sub } = Astro.props;
+const d = BY[id];
+---
+<a class="lt-who" href={`${BASE}/drivers/${id}/`} style={`--c:${d.color}`}><img src={img(id)} alt="" width="42" height="42" loading="lazy" /><span><span>{d.name}</span>{sub && <small>{sub}</small>}</span></a>

@@ -1,0 +1,24 @@
+---
+// Synergy Cola: the series' fictional sponsor. Lead = banner, box = sidebar rectangle.
+import { BASE } from '../../data/shipit';
+interface Props { kind?: 'lead' | 'box'; line?: number }
+const { kind = 'box', line = 0 } = Astro.props;
+const LINES = ['Circle back to refreshment.', 'Zero calories. Zero deliverables.', 'Let’s take this offline. With a Synergy.', 'Same alignment, fewer action items.', 'Now with 40% more synergy.'];
+const t = LINES[line % LINES.length];
+---
+{kind === 'lead' ? (
+  <a class="lt-ad lt-ad--lead" href={`${BASE}/design-system/#synergy-cola`} aria-label={`Advertisement: Synergy Cola. ${t}`}>
+    <span class="lt-ad__lab">Advertisement</span>
+    <svg viewBox="0 0 80 124" aria-hidden="true" focusable="false"><use href="#lt-can" /></svg>
+    <span><span class="lt-ad__w" style="display:block">Synergy Cola</span><b>{t} The official soft drink of the Ship-It 500.</b></span>
+    <span class="lt-ad__cta">Crack one open</span>
+  </a>
+) : (
+  <a class="lt-ad lt-ad--box" href={`${BASE}/design-system/#synergy-cola`} aria-label={`Advertisement: Synergy Cola. ${t}`}>
+    <span class="lt-ad__lab">Advertisement</span>
+    <svg viewBox="0 0 80 124" aria-hidden="true" focusable="false"><use href="#lt-can" /></svg>
+    <span class="lt-ad__w" style="display:block">Synergy Cola</span>
+    <p>{t}</p>
+    {t !== LINES[4] && <small>Now with 40% more synergy</small>}
+  </a>
+)}

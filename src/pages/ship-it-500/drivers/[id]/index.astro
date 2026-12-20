@@ -1,0 +1,57 @@
+---
+import ShipIt from '../../../../layouts/ShipIt.astro';
+import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
+import NewsCard from '../../../../components/shipit/NewsCard.astro';
+import Ad from '../../../../components/shipit/Ad.astro';
+import Play from '../../../../components/shipit/Play.astro';
+import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver } from '../../../../data/shipit';
+export function getStaticPaths() { return DRIVERS.map((d) => ({ params: { id: d.id }, props: { d } })); }
+const { d } = Astro.props as { d: Driver };
+const s = SEASON[d.id];
+const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
+---
+<ShipIt title={`${d.name} | The Ship-It 500`} description={`${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`} section="drivers">
+  <DriverHeader id={d.id} tab="" />
+  <div class="lt-wrap lt-panel">
+    <div class="lt-grid2">
+      <div class="lt-stack">
+        <section class="lt-prose" aria-labelledby="h-bio">
+          <h2 id="h-bio" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:12px">Bio</h2>
+          <p>{d.bio}</p>
+          {s && <p>{d.name} sits {ord(s.rank)} in the standings after Leg {DONE.length}, {s.behind ? `${s.behind} ${s.behind === 1 ? 'point' : 'points'} behind the leader` : 'leading the series'}, with {s.w} {s.w === 1 ? 'win' : 'wins'} and {s.led} laps led.</p>}
+        </section>
+        <div class="lt-kv" style={`--c:${d.color};--ink:${d.ink}`}>
+          <div><h3>Power</h3><p>{d.power}</p></div>
+          <div><h3>Fatal flaw</h3><p>{d.flaw}</p></div>
+          <div><h3>Catchphrase</h3><p>“{d.quote}”</p></div>
+          <div><h3>{d.sig.label}</h3><p class="lt-num" style="font-size:44px;line-height:1">{d.sig.value}</p></div>
+        </div>
+        <details class="lt-details"><summary>Season 1 arc, with spoilers</summary><p>{d.arc}</p></details>
+        {d.id === 'murk' && (
+          <section class="lt-box" aria-labelledby="h-side">
+            <div class="lt-boxh"><h2 id="h-side">Sidekick: Recurring</h2></div>
+            <div class="lt-boxb" style="display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center"><img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs" width="100" height="110" /><div><p>A smug little calendar with legs. It wheezes “heh-heh-heh, ding” and multiplies whenever someone says “let’s set up a follow-up.”</p><div class="lt-btns" style="margin-top:12px"><Play id="recurring" label="Hear Recurring" /></div></div></div>
+          </section>
+        )}
+        {stories.length > 0 && (
+          <section aria-labelledby="h-news">
+            <h2 id="h-news" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:16px">Latest news</h2>
+            <div class="lt-newsgrid">{stories.map((n) => <NewsCard s={n} />)}</div>
+          </section>
+        )}
+      </div>
+      <div class="lt-stack">
+        <Ad line={d.n} />
+        <section class="lt-box" aria-labelledby="h-more">
+          <div class="lt-boxh"><h2 id="h-more">More on {d.first === 'Ping and' ? 'the twins' : d.name}</h2></div>
+          <ul class="lt-boxb" style="display:grid;gap:10px">
+            <li><a class="lt-link" href={`${BASE}/drivers/${d.id}/stats/`}>Season stats</a></li>
+            <li><a class="lt-link" href={`${BASE}/drivers/${d.id}/results/`}>Leg by leg results</a></li>
+            <li><a class="lt-link" href={`${BASE}/drivers/${d.id}/car/`}>{d.car}</a></li>
+            <li><a class="lt-link" href={`${BASE}/drivers/${d.id}/design/`}>Design system and model sheet</a></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+</ShipIt>
