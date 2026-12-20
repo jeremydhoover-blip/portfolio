@@ -2,7 +2,6 @@
 import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import Play from '../../../../components/shipit/Play.astro';
 import { ASSET, BASE, BY, DONE, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver } from '../../../../data/shipit';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => Object.keys({ stats: 1, results: 1, car: 1, design: 1 }).map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
@@ -101,7 +100,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
         </section>
         <section class="lt-box" aria-labelledby="h-voice">
           <div class="lt-boxh"><h2 id="h-voice">Voice</h2></div>
-          <dl class="lt-boxb" style="display:grid;gap:10px"><div><dt class="lt-cond">Voice</dt><dd>{d.voice.voice}</dd></div><div><dt class="lt-cond">Pace and energy</dt><dd>{d.voice.pace}</dd></div><div><dt class="lt-cond">Settings</dt><dd>{d.voice.settings}</dd></div><div><Play id={d.id} label="Play sample line" /></div></dl>
+          <dl class="lt-boxb" style="display:grid;gap:10px"><div><dt class="lt-cond">Voice</dt><dd>{d.voice.voice}</dd></div><div><dt class="lt-cond">Pace and energy</dt><dd>{d.voice.pace}</dd></div><div><dt class="lt-cond">Settings</dt><dd>{d.voice.settings}</dd></div></dl>
         </section>
         <section class="lt-box" aria-labelledby="h-rules">
           <div class="lt-boxh"><h2 id="h-rules">Design rules</h2></div>

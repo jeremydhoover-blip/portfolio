@@ -27,7 +27,7 @@ const nav = [
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={`https://jeremyhoover.ai${ASSET}/video/poster.jpg`} />
     <link rel="canonical" href={pageUrl} />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/ship-it-500/brand/lap-tops-mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
@@ -46,8 +46,7 @@ const nav = [
     <header class="lt-head">
       <div class="lt-wrap lt-head__in">
         <a class="lt-logo" href={`${BASE}/`} aria-label="Lap Tops Racing, Ship-It 500 home">
-          <svg class="lt-logo__mark" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><path d="M14 4h14L18 36H4z" fill="#2d62c9"/><path d="M32 4h14L36 36H22z" fill="#d63e2c"/><path d="M50 4h12L52 36H40z" fill="#f4c21b"/><path d="M14 4h14L18 36H4zM32 4h14L36 36H22zM50 4h12L52 36H40z" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>
-          <span class="lt-logo__w">Lap Tops<small>Racing</small></span>
+          <img class="lt-logo__img" src="/ship-it-500/brand/lap-tops-logo.svg" alt="" width="365" height="80" />
         </a>
         <nav class="lt-nav" aria-label="Lap Tops Racing">
           <ul>{nav.map(([k, l, h]) => <li><a href={h} aria-current={k === section ? 'page' : undefined}>{l}</a></li>)}</ul>
@@ -59,7 +58,7 @@ const nav = [
       <div class="lt-wrap lt-sub__in">
         <span class="lt-sub__series"><b>The Ship-It 500</b> Season 1, after Leg {LAST.n} of 10</span>
         <a class="lt-sub__next" href={`${BASE}/schedule/#leg-${NEXT.n}`}>Next: <b>Leg {NEXT.n}, {NEXT.title}</b> at {NEXT.cp}</a>
-        <span class="lt-sub__pres"><svg viewBox="0 0 80 124" aria-hidden="true" focusable="false"><use href="#lt-can" /></svg>Presented by Synergy Cola</span>
+        <span class="lt-sub__pres"><img class="lt-can" src="/ship-it-500/brand/synergy-can.svg" alt="" width="100" height="164" />Presented by Synergy Cola</span>
       </div>
     </div>
     <main id="main-content">
@@ -68,7 +67,7 @@ const nav = [
     <footer class="lt-foot">
       <div class="lt-wrap lt-foot__in">
         <div>
-          <p class="lt-foot__brand">Lap Tops Racing</p>
+          <p class="lt-foot__brand"><img src="/ship-it-500/brand/lap-tops-logo.svg" alt="Lap Tops Racing" width="365" height="80" /></p>
           <p>The home of The Ship-It 500, an animated series about the people who build software. Every racer, team, sponsor and stat on this site is made up, and so is Synergy Cola. No real companies, logos or people appear.</p>
           <p>Written, animated and voiced with AI tools by <a href="/">Jeremy Hoover</a>.</p>
         </div>
@@ -77,12 +76,7 @@ const nav = [
         </ul>
       </div>
     </footer>
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <symbol id="lt-can" viewBox="-40 -64 80 124"><g transform="rotate(-8)"><rect x="-26" y="-46" width="52" height="92" rx="10" fill="#d6392d" stroke="#141414" stroke-width="5"/><rect x="-22" y="-54" width="44" height="12" rx="5" fill="#cfd4da" stroke="#141414" stroke-width="4"/><path d="M-26,4 Q0,-14 26,4 L26,18 Q0,0 -26,18Z" fill="#fff"/><path d="M-9,-30 h18 l-4,7 h-10 l-4,7 h18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-16,-36 v58" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/></g></symbol>
-    </svg>
     <script is:inline>
-      // Catchphrase buttons play the racer's line.
-      document.querySelectorAll('[data-play]').forEach((b) => b.addEventListener('click', () => { const a = new Audio(b.dataset.play); a.play().catch(() => {}); }));
       // Sortable tables: each header button sorts by its column.
       document.querySelectorAll('table[data-sortable]').forEach((t) => {
         const body = t.tBodies[0];

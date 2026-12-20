@@ -1,5 +1,4 @@
 ---
-import Play from './Play.astro';
 import { BASE, BY, SEASON, DONE, img } from '../../data/shipit';
 interface Props { id: string; tab: string }
 const { id, tab } = Astro.props;
@@ -16,7 +15,6 @@ const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['ca
     <div class="lt-dh__info">
       <a class="lt-dh__back" href={`${BASE}/drivers/`}>Back to drivers</a>
       <div class="lt-dh__name">{d.n > 0 && <span class="lt-dh__num" aria-hidden="true">{d.n}</span>}<h1 id="lt-driver-name"><small>{d.first}</small>{d.last}{d.n > 0 && <span class="lt-sr">, car number {d.n}</span>}</h1></div>
-      <p class="lt-dh__q">“{d.quote}” <Play id={id} light /></p>
       <dl class="lt-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
   </div>

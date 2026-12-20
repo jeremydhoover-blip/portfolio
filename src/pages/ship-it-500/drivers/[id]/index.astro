@@ -3,7 +3,6 @@ import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import NewsCard from '../../../../components/shipit/NewsCard.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import Play from '../../../../components/shipit/Play.astro';
 import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver } from '../../../../data/shipit';
 export function getStaticPaths() { return DRIVERS.map((d) => ({ params: { id: d.id }, props: { d } })); }
 const { d } = Astro.props as { d: Driver };
@@ -23,14 +22,13 @@ const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
         <div class="lt-kv" style={`--c:${d.color};--ink:${d.ink}`}>
           <div><h3>Power</h3><p>{d.power}</p></div>
           <div><h3>Fatal flaw</h3><p>{d.flaw}</p></div>
-          <div><h3>Catchphrase</h3><p>“{d.quote}”</p></div>
           <div><h3>{d.sig.label}</h3><p class="lt-num" style="font-size:44px;line-height:1">{d.sig.value}</p></div>
         </div>
         <details class="lt-details"><summary>Season 1 arc, with spoilers</summary><p>{d.arc}</p></details>
         {d.id === 'murk' && (
           <section class="lt-box" aria-labelledby="h-side">
             <div class="lt-boxh"><h2 id="h-side">Sidekick: Recurring</h2></div>
-            <div class="lt-boxb" style="display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center"><img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs" width="100" height="110" /><div><p>A smug little calendar with legs. It wheezes “heh-heh-heh, ding” and multiplies whenever someone says “let’s set up a follow-up.”</p><div class="lt-btns" style="margin-top:12px"><Play id="recurring" label="Hear Recurring" /></div></div></div>
+            <div class="lt-boxb" style="display:grid;grid-template-columns:100px 1fr;gap:16px;align-items:center"><img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs" width="100" height="110" /><div><p>A smug little calendar with legs. It wheezes “heh-heh-heh, ding” and multiplies whenever someone says “let’s set up a follow-up.”</p></div></div>
           </section>
         )}
         {stories.length > 0 && (
