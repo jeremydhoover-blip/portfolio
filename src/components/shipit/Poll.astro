@@ -39,9 +39,9 @@ const POLL_ENDPOINT = import.meta.env.PUBLIC_POLL_ENDPOINT || '';
           const pct = l.querySelector('.lt-poll__pct'); pct.hidden = false; pct.textContent = `${p}%`;
           l.style.setProperty('--p', `${p}%`); l.classList.add('is-result');
         });
-        msg.textContent = `Thanks for voting for ${names[pick]}. ${sum} ${sum === 1 ? 'vote' : 'votes'} so far.`;
+        msg.textContent = `Nice pick. ${names[pick]} has your vote, along with ${sum === 1 ? 'no one else yet' : `${sum - 1} other ${sum - 1 === 1 ? 'fan' : 'fans'}`}.`;
       } else {
-        msg.textContent = `Thanks for voting for ${names[pick]}. Results open soon.`;
+        msg.textContent = `Nice pick. ${names[pick]} has your vote.`;
       }
       btn.textContent = 'Change vote';
     };

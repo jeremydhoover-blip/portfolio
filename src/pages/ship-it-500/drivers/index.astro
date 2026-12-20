@@ -9,7 +9,7 @@ const ranked = [...STANDINGS.map((s) => s.id), 'murk'];
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Drivers</h1>
-    <p class="lt-lede">Nine racers and one villain, listed in standings order. Each car runs on its driver’s signature dysfunction, and each car number is its starting position.</p>
+    <p class="lt-lede">Nine racers and one villain, in standings order. Every car runs on its driver’s worst work habit. Pick anyone to see their stats, their car and how they were designed.</p>
   </div>
   <div class="lt-wrap lt-sec">
     <ul class="lt-cards">{ranked.map((id) => <li><Card id={id} /></li>)}</ul>
