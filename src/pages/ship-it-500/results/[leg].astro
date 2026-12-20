@@ -33,7 +33,7 @@ const prev = DONE.find((x) => x.n === l.n - 1), next = DONE.find((x) => x.n === 
             <tbody>{l.order!.map((id, i) => <tr><td class="l n">{i + 1}</td><td class="l"><Who id={id} sub={BY[id].car} /></td><td class="n lt-minor">{BY[id].n}</td><td class="n lt-minor">{l.led![id] || 0}</td><td class="n">{legPts(l, id)}</td><td class="l">{l.dnf!.includes(id) ? 'DNF' : 'Running'}</td><td class="n lt-minor">{ord(SEASON[id].rank)}</td></tr>)}</tbody>
           </table>
         </div>
-        <p class="lt-boxb lt-small">Start position is the car number. Season rank is the current standing. Most laps led: {BY[mostLed(l)].name}, worth 5 bonus points.</p>
+        <p class="lt-boxb lt-small">The car number is the starting spot, and Season shows where each racer stands now. {BY[mostLed(l)].name} led the most laps, good for 5 bonus points.</p>
       </section>
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-trap">
