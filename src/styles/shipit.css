@@ -327,9 +327,8 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 @media (max-width: 760px) { .lt-views { grid-template-columns: minmax(0, 1fr); } .lt-views__two { grid-column: auto; } .lt-views__two .lt-views__img { aspect-ratio: 16 / 9; height: auto; } }
 
 /* home: the two columns end on the same line */
-.lt-split { align-items: stretch; }
+.lt-split { align-items: start; }
 .lt-split > .lt-stack { display: flex; flex-direction: column; gap: 28px; }
-.lt-split > .lt-stack > :last-child { flex: 1; }
 /* standings: the full table needs the whole width until the screen is wide enough for a sidebar */
 .lt-grid2--wide { grid-template-columns: minmax(0, 1fr); }
 .lt-grid2--wide > .lt-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
@@ -366,3 +365,12 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-poll__list label.is-result .lt-poll__bar { width: var(--p); }
 .lt-poll__msg { margin-top: 10px; font-size: 14px; color: #4d4a44; }
 .lt-poll__msg:empty { display: none; }
+
+/* Wide poll: the home page runs it full width between the results and the stat leaders. */
+.lt-poll--wide .lt-poll__form { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lt-poll--wide legend { font-size: clamp(26px, 3vw, 34px); margin-bottom: 16px; }
+.lt-poll--wide .lt-poll__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .lt-poll--wide .lt-poll__list { grid-template-columns: minmax(0, 1fr); } }
+.lt-poll--wide .lt-poll__list label { min-height: 60px; font-size: 17px; }
+.lt-poll--wide .lt-poll__list img { width: 48px; height: 48px; }
+.lt-poll--wide .lt-btn { justify-self: start; }
