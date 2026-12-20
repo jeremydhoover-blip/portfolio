@@ -2,10 +2,11 @@
 import ShipIt from '../../layouts/ShipIt.astro';
 import Who from '../../components/shipit/Who.astro';
 import Ad from '../../components/shipit/Ad.astro';
-import { BASE, BY, DRIVERS, LAST, STANDINGS, img } from '../../data/shipit';
+import { BASE, BY, DRIVERS, LAST, STANDINGS, img, carNo } from '../../data/shipit';
 const cats = [
   ['Laps led', 'led', false], ['Wins', 'w', false], ['Top 5 finishes', 't5', false], ['Average finish', 'avg', true],
 ] as const;
+const fmt = (s: any, k: string) => (k === 'avg' ? s[k].toFixed(1) : s[k]);
 const sorted = (k: string, low: boolean) => [...STANDINGS].sort((a: any, b: any) => (low ? a[k] - b[k] : b[k] - a[k]) || a.rank - b.rank);
 const maxLed = Math.max(...STANDINGS.map((s) => s.led));
 ---
@@ -20,8 +21,8 @@ const maxLed = Math.max(...STANDINGS.map((s) => s.led));
       {cats.map(([label, k, low]) => { const r = sorted(k, low); const t = r[0]; return (
         <section class="lt-box" aria-labelledby={`h-${k}`} style={`--c:${BY[t.id].color}`}>
           <div class="lt-boxh"><h2 id={`h-${k}`}>{label}</h2></div>
-          <div class="lt-ldr"><img src={img(t.id, 'smug')} alt="" width="78" height="78" /><div><p class="lt-ldr__v">{(t as any)[k]}</p><a class="lt-link" href={`${BASE}/drivers/${t.id}/stats/`}>{BY[t.id].name}</a></div></div>
-          <ol class="lt-runners" start="2">{r.slice(1, 5).map((s, i) => <li><span>{i + 2}. {BY[s.id].name}</span><b>{(s as any)[k]}</b></li>)}</ol>
+          <div class="lt-ldr"><img src={img(t.id, 'smug')} alt="" width="78" height="78" /><div><p class="lt-ldr__v">{fmt(t, k)}</p><a class="lt-link" href={`${BASE}/drivers/${t.id}/stats/`}>{BY[t.id].name}</a></div></div>
+          <ol class="lt-runners" start="2">{r.slice(1, 5).map((s, i) => <li><span>{i + 2}. {BY[s.id].name}</span><b>{fmt(s, k)}</b></li>)}</ol>
         </section>
       ); })}
     </div>
@@ -34,7 +35,7 @@ const maxLed = Math.max(...STANDINGS.map((s) => s.led));
         <div class="lt-scroll"><table class="lt-table">
           <caption class="lt-sr">Signature stat for each racer</caption>
           <thead><tr><th scope="col" class="l">No.</th><th scope="col" class="l">Driver</th><th scope="col" class="l">Stat</th><th scope="col">Count</th></tr></thead>
-          <tbody>{DRIVERS.map((d) => <tr><td class="l n">{d.n || 'NC'}</td><td class="l"><Who id={d.id} /></td><td class="l">{d.sig.label}</td><td class="n">{d.sig.value}</td></tr>)}</tbody>
+          <tbody>{DRIVERS.map((d) => <tr><td class="l n">{carNo(d)}</td><td class="l"><Who id={d.id} /></td><td class="l">{d.sig.label}</td><td class="n">{d.sig.value}</td></tr>)}</tbody>
         </table></div>
       </section>
       <div class="lt-stack">

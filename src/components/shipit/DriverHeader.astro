@@ -1,5 +1,5 @@
 ---
-import { BASE, BY, SEASON, DONE, img } from '../../data/shipit';
+import { BASE, BY, SEASON, DONE, img, carNo } from '../../data/shipit';
 interface Props { id: string; tab: string }
 const { id, tab } = Astro.props;
 const d = BY[id], s = SEASON[id];
@@ -14,7 +14,7 @@ const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['ca
     <div class="lt-dh__art"><img id="lt-hero-img" src={img(id, tab === 'car' ? 'smug' : 'neutral')} alt={`${d.name}, model sheet portrait`} width="360" height="480" /></div>
     <div class="lt-dh__info">
       <a class="lt-dh__back" href={`${BASE}/drivers/`}>Back to drivers</a>
-      <div class="lt-dh__name">{d.n > 0 && <span class="lt-dh__num" aria-hidden="true">{d.n}</span>}<h1 id="lt-driver-name"><small>{d.first}</small>{d.last}{d.n > 0 && <span class="lt-sr">, car number {d.n}</span>}</h1></div>
+      <div class="lt-dh__name"><span class="lt-dh__num" aria-hidden="true">{carNo(d)}</span><h1 id="lt-driver-name"><small>{d.first}</small>{d.last}<span class="lt-sr">, car number {carNo(d)}</span></h1></div>
       <dl class="lt-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
     </div>
   </div>

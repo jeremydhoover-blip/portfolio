@@ -13,7 +13,7 @@ const rows = STANDINGS.slice(0, limit);
     <caption class="lt-sr">Ship-It 500 points standings</caption>
     <thead><tr>{cols.map(([k, l, dir]) => <th scope="col" class={k === 'name' || k === 'rank' ? 'l' : ''} data-dir={dir} aria-sort={full && k === 'pts' ? 'descending' : undefined}>{full && k !== 'name' ? <button type="button">{l}</button> : l}</th>)}</tr></thead>
     <tbody>
-      {rows.map((s) => <tr>{cols.map(([k]) => k === 'name' ? <td class="l"><Who id={s.id} sub={BY[s.id].role} /></td> : k === 'rank' ? <td class="l n">{s.rank}</td> : k === 'behind' ? <td class="n" data-v={s.behind}>{s.behind ? `-${s.behind}` : 'Leader'}</td> : <td class="n">{(s as any)[k]}</td>)}</tr>)}
+      {rows.map((s) => <tr>{cols.map(([k]) => k === 'name' ? <td class="l"><Who id={s.id} sub={BY[s.id].role} /></td> : k === 'rank' ? <td class="l n">{s.rank}</td> : k === 'behind' ? <td class="n" data-v={s.behind}>{s.behind ? `-${s.behind}` : 'Leader'}</td> : k === 'avg' ? <td class="n" data-v={s.avg}>{s.avg.toFixed(1)}</td> : <td class="n">{(s as any)[k]}</td>)}</tr>)}
       {full && <tr data-fixed><td class="l">NC</td><td class="l"><Who id="murk" sub="Not classified" /></td><td colspan="7" class="l">Has not crossed a start line. Disputing the results anyway.</td></tr>}
     </tbody>
   </table>
