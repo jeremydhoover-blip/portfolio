@@ -3,14 +3,13 @@ import ShipIt from '../../layouts/ShipIt.astro';
 import Standings from '../../components/shipit/Standings.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Pres from '../../components/shipit/Pres.astro';
-import { BY, LAST, STANDINGS, DONE, legPts, PTS } from '../../data/shipit';
+import { BY, STANDINGS, DONE } from '../../data/shipit';
 const max = STANDINGS[0].pts;
 ---
 <ShipIt title="Standings | The Ship-It 500" description="Season 1 points standings for The Ship-It 500: points, wins, top fives, laps led and average finish for every racer." section="standings">
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Ship-It 500 standings</h1>
-    <p class="lt-lede">After Leg {LAST.n} of 10. A win is worth {PTS[0]} points, second is worth {PTS[1]}, and each place after that is worth one fewer. Leading the most laps in a leg adds 5. Select a column heading to sort.</p>
   </div>
   <div class="lt-wrap lt-sec">
     <div class="lt-grid2 lt-grid2--wide">
