@@ -57,9 +57,9 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
       <div class="lt-scroll"><table class="lt-table">
         <caption class="lt-sr">{d.name} results by leg</caption>
         <thead><tr><th scope="col" class="l">Leg</th><th scope="col" class="l">Checkpoint</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Laps led</th><th scope="col">Pts</th><th scope="col" class="l">Status</th></tr></thead>
-        <tbody>{DONE.map((l, i) => <tr><td class="l n">{l.n}</td><td class="l"><a class="lt-link" href={`${BASE}/results/leg-${l.n}/`}>{l.title}</a><br /><span class="lt-small lt-muted">{l.cp}</span></td><td class="n">{d.n}</td><td class="n">{ord(s.fin[i])}</td><td class="n">{l.led![d.id] || 0}{mostLed(l) === d.id ? ' *' : ''}</td><td class="n">{legPts(l, d.id)}</td><td class="l">{l.dnf!.includes(d.id) ? 'DNF' : 'Running'}</td></tr>)}</tbody>
+        <tbody>{DONE.map((l, i) => <tr><td class="l n">{l.n}</td><td class="l"><a class="lt-link" href={`${BASE}/results/leg-${l.n}/`}>{l.title}</a><br /><span class="lt-small lt-muted">{l.cp}</span></td><td class="n">{d.n}</td><td class="n">{l.void ? 'NR' : ord(s.fin[i])}</td><td class="n">{l.led![d.id] || 0}{!l.void && mostLed(l) === d.id ? ' *' : ''}</td><td class="n">{legPts(l, d.id)}</td><td class="l">{l.void ? 'No result' : l.dnf!.includes(d.id) ? 'DNF' : 'Running'}</td></tr>)}</tbody>
       </table></div>
-      <p class="lt-boxb lt-small">* Led the most laps in the leg, worth 5 bonus points.</p>
+      <p class="lt-boxb lt-small">* Led the most laps in the leg, worth 5 bonus points. NR means no result: the finish line drove off.</p>
     </section>
   ) : (
     <div class="lt-prose"><h2 class="lt-h1" style="font-size:36px;margin-bottom:12px">Traps by leg</h2><ul style="display:grid;gap:10px">{DONE.map((l) => <li><b>Leg {l.n}, {l.title}:</b> {l.trap}</li>)}</ul></div>
