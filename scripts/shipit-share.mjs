@@ -96,7 +96,8 @@ for (const n of NEWS) {
     extra: `<img class="scene" src="${pub(`/ship-it-500/news/${n.slug}.jpg`)}">`, right: '<div style="width:500px"></div>' });
 }
 for (const l of DONE) {
-  const w = l.order[0];
+  const w = l.void ? 'clara' : l.order[0];
+  if (l.void) { cards[`results-leg-${l.n}`] = page({ c: '#141414', kicker: `Leg ${l.n}: ${l.title}`, title: 'No winner. The finish line drove off.', size: 's', sub: 'It was on a truck marked v2.', right: `<div class="art" style="align-items:center"><img src="${pub('/ship-it-500/img/finish-truck.png')}" style="width:420px"></div>` }); continue; }
   cards[`results-leg-${l.n}`] = page({ c: BY[w].color, ink: BY[w].ink, kicker: `Leg ${l.n} results`, title: `${BY[w].name} wins at ${l.cp}`, size: 's', sub: l.title,
     right: top3(l.order.slice(0, 3).map((id, i) => ({ id, v: i === 0 ? 'Win' : `P${i + 1}` }))) });
 }

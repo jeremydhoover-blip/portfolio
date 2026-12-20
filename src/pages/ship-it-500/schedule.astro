@@ -18,7 +18,7 @@ import { BASE, BY, LEGS, NEXT, mostLed } from '../../data/shipit';
           <Sign leg={l} tag="h2" />
           {l.order ? (
             <>
-              <Who id={l.order[0]} sub="Winner" />
+              {l.void ? <p><b>No winner.</b> The finish line drove off on a truck marked v2.</p> : <Who id={l.order[0]} sub="Winner" />}
               <p class="lt-small">Most laps led: <b>{BY[mostLed(l)].name}</b>, {l.led![mostLed(l)]} of {l.laps}</p>
               <a class="lt-btn lt-btn--light" href={`${BASE}/results/leg-${l.n}/`}>Full results</a>
             </>

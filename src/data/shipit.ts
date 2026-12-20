@@ -99,11 +99,12 @@ export const BY = Object.fromEntries(DRIVERS.map((d) => [d.id, d])) as Record<st
 export const carNo = (d: { id: string; n: number }) => (d.id === 'murk' ? '00' : String(d.n));
 export const RACERS = DRIVERS.filter((d) => d.id !== 'murk');
 
-export type Leg = { n: number; title: string; cp: string; laps: number; order?: string[]; led?: Record<string, number>; dnf?: string[]; recap?: string; trap?: string; crash?: [string, string]; preview: string };
+export type Leg = { n: number; title: string; cp: string; laps: number; void?: string; order?: string[]; led?: Record<string, number>; dnf?: string[]; recap?: string; trap?: string; crash?: [string, string]; preview: string };
 export const LEGS: Leg[] = [
-  { n: 1, title: 'Day One', cp: 'The Garage', laps: 50, order: ['sue', 'clara', 'auto9', 'blaze', 'pat', 'stella', 'chad', 'pete', 'pingpong'], led: { sue: 22, auto9: 12, clara: 10, blaze: 6 }, dnf: ['pingpong'],
-    recap: 'Sue kick-starts the Clunker and leads 22 laps. Pete never gets into his car, Chad tells the crowd the race is half over, and the Pipeline Pickup never leaves the grid.',
-    trap: 'None. Murk was still getting aligned.', crash: ['pete', 'Walked into his own car door. It isn’t there.'], preview: 'The starting grid. Nobody’s car is ready.' },
+  { n: 1, title: 'Day One', cp: 'The Garage', laps: 50, order: ['sue', 'clara', 'blaze', 'stella', 'pingpong', 'pat', 'chad', 'auto9', 'pete'], led: { sue: 28, clara: 12, blaze: 10 }, dnf: [],
+    void: 'No winner. The finish line drove off on a truck marked v2, so nobody got points for Day One. The order is where everyone was when it left.',
+    recap: 'The garage door flies up and the field bursts onto the road. Pat’s roadmap plasters every windshield behind him, Pete runs beside his doorless car, and Murk drops a meeting invite across the track. Sue’s backfire blasts straight through it. Then the finish line drives off on a truck marked v2.',
+    trap: 'A giant meeting invite across the track: KICKOFF, 1 HR, OPTIONAL*. Sue’s backfire blew straight through it.', crash: ['sue', 'The Clunker died mid-race. She kicked it, it backfired, and she went through Murk’s meeting invite at full speed.'], preview: 'The starting grid. Nobody’s car is ready.' },
   { n: 2, title: 'Seed Money', cp: 'Seed Springs', laps: 50, order: ['blaze', 'auto9', 'chad', 'sue', 'clara', 'pat', 'pete', 'stella', 'pingpong'], led: { blaze: 30, auto9: 15, chad: 5 }, dnf: [],
     recap: 'Cash rains from the sky every time someone says “AI.” Blaze wins Murk’s pop-up pitch competition, the money floods the road, and the beige van floats away.',
     trap: 'A pop-up pitch competition across the road.', crash: ['auto9', 'Said “AI” 212 times in one lap and buried itself in money.'], preview: 'Investor cash and a pitch competition.' },
@@ -122,15 +123,17 @@ export const DONE = LEGS.filter((l) => l.order);
 export const LAST = DONE[DONE.length - 1];
 export const NEXT = LEGS[DONE.length];
 export const PTS = [40, 35, 34, 33, 32, 31, 30, 29, 28];
-export const mostLed = (l: Leg) => Object.entries(l.led!).sort((a, b) => b[1] - a[1])[0][0];
-export const legPts = (l: Leg, id: string) => { const i = l.order!.indexOf(id); return PTS[i] + (mostLed(l) === id ? 5 : 0); };
+export const mostLed = (l: Leg): string => Object.entries(l.led!).sort((a, b) => b[1] - a[1])[0][0];
+export const legPts = (l: Leg, id: string) => { if (l.void) return 0; const i = l.order!.indexOf(id); return PTS[i] + (mostLed(l) === id ? 5 : 0); };
 
-export type Season = { id: string; rank: number; pts: number; behind: number; w: number; t5: number; led: number; dnf: number; avg: number; best: number; fin: number[]; legPts: number[] };
+export type Season = { id: string; rank: number; pts: number; behind: number; w: number; t5: number; led: number; dnf: number; avg: number; best: number; fin: number[]; counted: number[]; legPts: number[] };
 const S: Record<string, Season> = {};
-RACERS.forEach((d) => (S[d.id] = { id: d.id, rank: 0, pts: 0, behind: 0, w: 0, t5: 0, led: 0, dnf: 0, avg: 0, best: 9, fin: [], legPts: [] }));
+RACERS.forEach((d) => (S[d.id] = { id: d.id, rank: 0, pts: 0, behind: 0, w: 0, t5: 0, led: 0, dnf: 0, avg: 0, best: 9, fin: [], counted: [], legPts: [] }));
+// A void leg (no result) still shows where everyone was, but gives no points, wins, top fives or finishes.
 DONE.forEach((l) => l.order!.forEach((id, i) => { const s = S[id], p = legPts(l, id);
-  s.pts += p; s.legPts.push(p); s.fin.push(i + 1); if (i === 0) s.w++; if (i < 5) s.t5++; s.led += l.led![id] || 0; if (l.dnf!.includes(id)) s.dnf++; }));
-Object.values(S).forEach((s) => { s.avg = +(s.fin.reduce((a, b) => a + b, 0) / s.fin.length).toFixed(1); s.best = Math.min(...s.fin); });
+  s.pts += p; s.legPts.push(p); s.fin.push(i + 1); s.led += l.led![id] || 0; if (l.dnf!.includes(id)) s.dnf++;
+  if (!l.void) { s.counted.push(i + 1); if (i === 0) s.w++; if (i < 5) s.t5++; } }));
+Object.values(S).forEach((s) => { s.avg = +(s.counted.reduce((a, b) => a + b, 0) / s.counted.length).toFixed(1); s.best = Math.min(...s.counted); });
 export const STANDINGS = Object.values(S).sort((a, b) => b.pts - a.pts || b.w - a.w || a.best - b.best || a.avg - b.avg);
 STANDINGS.forEach((s, i) => { s.rank = i + 1; s.behind = STANDINGS[0].pts - s.pts; });
 export const SEASON = S;
@@ -145,9 +148,9 @@ export const NEWS: Story[] = [
     title: 'Clara Fy wins at Series A Canyon after rewriting the only sign anyone could read',
     dek: 'Pat redrew the bridge seven times. Sue built all seven. Clara changed one sign and drove across first.',
     body: [
-      'Clara Fy took her first win of the season in “Requirements,” the third leg of the Ship-It 500, and moved within one point of the series lead.',
+      'Clara Fy took her first win of the season in “Requirements,” the third leg of the Ship-It 500, and moved into the series lead.',
       'The leg was decided at the Series A Canyon bridge. Pat Roadmap redrew the bridge plans while Sudo Sue was building it, and every redraw added a lane. By lap 30 the bridge had seven lanes and no middle.',
-      'Clara rewrote the warning sign at the canyon from PROCEED WITH CAUTION (MAYBE) to BRIDGE OUT. She was the only racer who read it. She took the service road, led 18 laps and crossed the line first. Sue finished second and keeps the points lead by a single point.',
+      'Clara rewrote the warning sign at the canyon from PROCEED WITH CAUTION (MAYBE) to BRIDGE OUT. She was the only racer who read it. She took the service road, led 18 laps and crossed the line first. Sue finished second. Clara now leads the standings by four points over Blaze Disrupto.',
       'Middle Manager Murk set a 47-step approval gate at the bridge entrance. The bridge collapsed at step 2. Murk has asked for a meeting to review the results.',
     ] },
   { slug: 'forty-forks-preview', kind: 'Leg 4 preview', leg: 4, art: ['auto9', 'smug'], drivers: ['auto9', 'stella', 'clara'],
@@ -155,14 +158,14 @@ export const NEWS: Story[] = [
     dek: 'Product-Market Fit Pass splits forty ways. AUTO-9 says it knows which one. It has said that before.',
     body: [
       'Leg 4 of the Ship-It 500 takes the field up Product-Market Fit Pass, a mountain road that splits into forty forks with no signs.',
-      'AUTO-9 leads the series in laps led with 43 and has never finished a leg where it planned to. Stella Stats has the data that would tell every racer which fork to take. She has not committed to sharing it.',
-      'Clara Fy arrives one point behind the leader and is the only racer who reads signs. There are no signs. Watch the tire tracks.',
+      'AUTO-9 has led 31 laps this season and has never finished a leg where it planned to. Stella Stats has the data that would tell every racer which fork to take. She has not committed to sharing it.',
+      'Clara Fy arrives as the points leader and is the only racer who reads signs. There are no signs. Watch the tire tracks.',
     ] },
   { slug: 'murk-appeal', kind: 'Feature', art: ['murk', 'smug'], drivers: ['murk'],
-    title: 'Murk disputes three straight results and schedules a sync to discuss',
+    title: 'Murk disputes every result so far, including the one that doesn’t exist',
     dek: 'Middle Manager Murk has started every leg in the #00 van and finished none. He would like to align on why that matters.',
     body: [
-      'Middle Manager Murk has filed a formal objection to the results of all three legs so far. The objection is a calendar invite titled “Quick sync re: standings (30 min).” It has been rescheduled four times.',
+      'Middle Manager Murk has filed a formal objection to all three legs so far, including Day One, which has no result to object to. The objection is a calendar invite titled “Quick sync re: standings (30 min).” It has been rescheduled four times.',
       'Murk is not classified in the standings because he has not finished a leg. Each time, he pulls the #00 van onto the shoulder just before the line to send a calendar invite. He says the standings do not reflect the alignment work he did behind the scenes. Asked what that work was, he referred reporters to his last email.',
       'His sidekick, Recurring, has multiplied twice since the invite went out.',
     ] },
@@ -182,13 +185,13 @@ export const NEWS: Story[] = [
       'Within a lap every racer was saying it. AUTO-9 said it 212 times in a single lap, buried itself in money and still finished second. Chad Closewell finished third after promising the crowd a flying limo.',
       'Murk set up a pop-up pitch competition across the road. Blaze won it, the prize money flooded the course, and the Synergy Saboteur floated away.',
     ] },
-  { slug: 'sue-day-one', kind: 'Leg 1 recap', leg: 1, art: ['sue', 'triumph'], drivers: ['sue', 'clara', 'pete'],
-    title: 'Sudo Sue kicks the Clunker into life and wins Day One',
-    dek: 'Nobody’s car was ready at the Garage. Sue’s was the least unready.',
+  { slug: 'sue-day-one', kind: 'Leg 1 recap', leg: 1, art: ['clara', 'panic'], drivers: ['sue', 'clara', 'murk'],
+    title: 'Day One ends with no winner after the finish line drives off',
+    dek: 'Sue blasted through Murk’s meeting invite, the pack followed her, and then the finish line left on a truck marked v2.',
     body: [
-      'The Ship-It 500 opened in the Garage, and no car was ready. Pat Roadmap gave a speech about the roadmap. Chad Closewell told the crowd the race was already half over.',
-      'Sudo Sue started the Legacy Clunker with one kick and led 22 laps for the win. Clara Fy finished second. Pixel Pete never got into his car, and the Pipeline Pickup did not leave the grid.',
-      'Clara was seen pointing at a v2 sticker on the finish-line truck before she was cut off.',
+      'The Ship-It 500 opened at the Garage. The door flew up and the field burst onto the road. Pat Roadmap’s roadmap unrolled off his car and plastered every windshield behind him. Pixel Pete’s car has no door, on purpose, so he ran beside it. Chad Closewell told the grandstand he had already sold the finish line, and the whole pack roared past him.',
+      'Sudo Sue was out front until the Legacy Clunker died. She turned it off and on again, kicked it, and the backfire launched her. That was good timing, because Middle Manager Murk had just dropped a giant meeting invite across the track: KICKOFF, 1 HR, OPTIONAL*. The pack skidded to a stop. Sue went straight through it, and everyone but Pete followed.',
+      'Then the finish line started moving. It is painted on a truck, the truck says v2, and it drove away. “Wait,” said Clara Fy, “does that finish line say v2?!” With no line to cross, Day One has no winner and no points. Leg 2 is Seed Money.',
     ] },
 ];
 export const story = (slug: string) => NEWS.find((s) => s.slug === slug)!;

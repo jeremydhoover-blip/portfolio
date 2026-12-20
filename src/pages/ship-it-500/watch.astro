@@ -21,7 +21,7 @@ import { ASSET, LEGS } from '../../data/shipit';
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-eps">
           <div class="lt-boxh"><h2 id="h-eps">Season 1 episodes</h2><span>New every week</span></div>
-          <ol class="lt-heads">{LEGS.map((l) => <li><div class="lt-ep"><span class="lt-num" style="font-size:34px">{l.n}</span><span><b>{l.title}</b><br /><span class="lt-small lt-muted">{l.cp}</span></span><span class="lt-chip lt-chip--y">Coming soon</span></div></li>)}</ol>
+          <ol class="lt-heads">{LEGS.map((l) => <li><div class="lt-ep"><span class="lt-num" style="font-size:34px">{l.n}</span><span><b>{l.title}</b><br /><span class="lt-small lt-muted">{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Premieres Jan 25' : 'Coming soon'}</span></div></li>)}</ol>
         </section>
         <Ad line={4} />
       </div>
