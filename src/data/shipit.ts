@@ -160,10 +160,10 @@ export const NEWS: Story[] = [
     ] },
   { slug: 'murk-appeal', kind: 'Feature', art: ['murk', 'smug'], drivers: ['murk'],
     title: 'Murk disputes three straight results and schedules a sync to discuss',
-    dek: 'Middle Manager Murk has not crossed a start line this season. He would like to align on why that matters.',
+    dek: 'Middle Manager Murk has started every leg in the #00 van and finished none. He would like to align on why that matters.',
     body: [
       'Middle Manager Murk has filed a formal objection to the results of all three legs so far. The objection is a calendar invite titled “Quick sync re: standings (30 min).” It has been rescheduled four times.',
-      'Murk is not classified in the standings because he has not started a leg. He says the standings do not reflect the alignment work he did behind the scenes. Asked what that work was, he referred reporters to his last email.',
+      'Murk is not classified in the standings because he has not finished a leg. Each time, he pulls the #00 van onto the shoulder just before the line to send a calendar invite. He says the standings do not reflect the alignment work he did behind the scenes. Asked what that work was, he referred reporters to his last email.',
       'His sidekick, Recurring, has multiplied twice since the invite went out.',
     ] },
   { slug: 'pete-doors-watch', kind: 'Feature', art: ['pete', 'panic'], drivers: ['pete'],

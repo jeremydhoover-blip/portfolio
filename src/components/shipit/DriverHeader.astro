@@ -6,7 +6,7 @@ const d = BY[id], s = SEASON[id];
 const facts = [['Role', d.role], ['Car', d.car], ['Hometown', d.home], ['Crew chief', d.crew], ['Sponsor', d.sponsor]];
 const season = s
   ? [['Rank', s.rank], ['Points', s.pts], ['Behind', s.behind || 'Leader'], ['Legs', s.fin.length], ['Wins', s.w], ['Top 5', s.t5], ['Laps led', s.led], ['DNF', s.dnf], ['Avg finish', s.avg]]
-  : [['Rank', 'NC'], ['Legs started', 0], ['Traps set', DONE.length - 1], ['Traps that worked', 0], ['Meetings called', 47], ['Pre-reads read', 0]];
+  : [['Rank', 'NC'], ['Legs started', DONE.length], ['Legs finished', 0], ['Traps set', DONE.length], ['Traps that worked', 0], ['Meetings called', 47]];
 const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['car', 'Car'], ['design', 'Design system']];
 ---
 <section class="lt-dh" style={`--c:${d.color}`} aria-labelledby="lt-driver-name">
