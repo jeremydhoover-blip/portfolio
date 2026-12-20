@@ -328,3 +328,8 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-split > .lt-stack > :last-child { flex: 1; }
 /* standings: the full table needs the whole width until the screen is wide enough for a sidebar */
 @media (max-width: 1320px) { .lt-grid2--wide { grid-template-columns: minmax(0, 1fr); } .lt-grid2--wide > .lt-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; } }
+
+/* story art: a race scene at the top of every article */
+.lt-scene { margin: 0 0 24px; }
+.lt-scene img { display: block; width: 100%; height: auto; border: var(--rule); box-shadow: var(--shadow); }
+.lt-scene figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #4d4a44; }

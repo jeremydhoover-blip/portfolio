@@ -2,7 +2,7 @@
 import ShipIt from '../../layouts/ShipIt.astro';
 import Who from '../../components/shipit/Who.astro';
 import Ad from '../../components/shipit/Ad.astro';
-import { BASE, BY, DRIVERS, LAST, STANDINGS, img } from '../../data/shipit';
+import { BASE, BY, DRIVERS, LAST, STANDINGS, img, carNo } from '../../data/shipit';
 const cats = [
   ['Laps led', 'led', false], ['Wins', 'w', false], ['Top 5 finishes', 't5', false], ['Average finish', 'avg', true],
 ] as const;
@@ -35,7 +35,7 @@ const maxLed = Math.max(...STANDINGS.map((s) => s.led));
         <div class="lt-scroll"><table class="lt-table">
           <caption class="lt-sr">Signature stat for each racer</caption>
           <thead><tr><th scope="col" class="l">No.</th><th scope="col" class="l">Driver</th><th scope="col" class="l">Stat</th><th scope="col">Count</th></tr></thead>
-          <tbody>{DRIVERS.map((d) => <tr><td class="l n">{d.n || 'NC'}</td><td class="l"><Who id={d.id} /></td><td class="l">{d.sig.label}</td><td class="n">{d.sig.value}</td></tr>)}</tbody>
+          <tbody>{DRIVERS.map((d) => <tr><td class="l n">{carNo(d)}</td><td class="l"><Who id={d.id} /></td><td class="l">{d.sig.label}</td><td class="n">{d.sig.value}</td></tr>)}</tbody>
         </table></div>
       </section>
       <div class="lt-stack">

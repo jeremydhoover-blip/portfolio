@@ -2,7 +2,7 @@
 import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import { ASSET, BASE, BY, DONE, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver } from '../../../../data/shipit';
+import { ASSET, BASE, BY, DONE, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => Object.keys({ stats: 1, results: 1, car: 1, design: 1 }).map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
 const { d, tab } = Astro.props as { d: Driver; tab: keyof typeof TABS };
@@ -73,7 +73,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
           <h2 id="h-car" class="lt-h1" style="font-size:clamp(30px,4vw,44px);margin-bottom:12px">{d.car}</h2>
           <p>{d.carDesc}</p>
           <p><b>Runs on:</b> {d.flaw} When {cap.toLowerCase() === 'the twins' ? 'the twins lean' : `${d.first === 'AUTO' ? 'AUTO-9' : d.first} leans`} into the habit, the car speeds up and then breaks.</p>
-          <dl class="lt-facts" style="border-color:#141414;color:#141414"><div><dt style="color:#4d4a44">Number</dt><dd>{d.n || 'None'}</dd></div><div><dt style="color:#4d4a44">Silhouette</dt><dd>{d.silhouette}</dd></div><div><dt style="color:#4d4a44">Sponsor</dt><dd>{d.sponsor}</dd></div></dl>
+          <dl class="lt-facts" style="border-color:#141414;color:#141414"><div><dt style="color:#4d4a44">Number</dt><dd>{carNo(d)}</dd></div><div><dt style="color:#4d4a44">Silhouette</dt><dd>{d.silhouette}</dd></div><div><dt style="color:#4d4a44">Sponsor</dt><dd>{d.sponsor}</dd></div></dl>
         </section>
         <section class="lt-box lt-sil" aria-labelledby="h-sil">
           <div class="lt-boxh"><h2 id="h-sil">Silhouette test</h2></div>
@@ -107,7 +107,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
         </section>
         <section class="lt-box" aria-labelledby="h-type">
           <div class="lt-boxh"><h2 id="h-type">Type</h2></div>
-          <div class="lt-boxb" style={`--c:${d.color}`}><p class="lt-type" aria-hidden="true">{d.n ? `#${d.n}` : 'NC'}</p><p class="lt-cond" style="font-size:42px;margin:8px 0">{d.name}</p><p class="lt-small">On the show: Bungee for numbers and signs, Lilita One for names and titles, Nunito for captions. On this site: Fraunces, Archivo Narrow and Inter.</p></div>
+          <div class="lt-boxb" style={`--c:${d.color}`}><p class="lt-type" aria-hidden="true">{`#${carNo(d)}`}</p><p class="lt-cond" style="font-size:42px;margin:8px 0">{d.name}</p><p class="lt-small">On the show: Bungee for numbers and signs, Lilita One for names and titles, Nunito for captions. On this site: Fraunces, Archivo Narrow and Inter.</p></div>
         </section>
         <section class="lt-box" aria-labelledby="h-voice">
           <div class="lt-boxh"><h2 id="h-voice">Voice</h2></div>

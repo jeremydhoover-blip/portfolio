@@ -95,6 +95,8 @@ export const DRIVERS: Driver[] = [
     bio: 'Murk builds nothing and wins nothing, but he is determined that nobody else will either, because whoever ships gets the credit. Each leg he sets a trap from the corporate toolbox. Each leg it backfires.' },
 ];
 export const BY = Object.fromEntries(DRIVERS.map((d) => [d.id, d])) as Record<string, Driver>;
+// car number as painted on the car: Murk's van is #00
+export const carNo = (d: { id: string; n: number }) => (d.id === 'murk' ? '00' : String(d.n));
 export const RACERS = DRIVERS.filter((d) => d.id !== 'murk');
 
 export type Leg = { n: number; title: string; cp: string; laps: number; order?: string[]; led?: Record<string, number>; dnf?: string[]; recap?: string; trap?: string; crash?: [string, string]; preview: string };

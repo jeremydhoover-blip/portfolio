@@ -3,10 +3,20 @@ import ShipIt from '../../../layouts/ShipIt.astro';
 import NewsCard from '../../../components/shipit/NewsCard.astro';
 import Who from '../../../components/shipit/Who.astro';
 import Ad from '../../../components/shipit/Ad.astro';
-import { BASE, BY, NEWS, img, type Story } from '../../../data/shipit';
+import { ASSET, BASE, BY, NEWS, img, type Story } from '../../../data/shipit';
 export function getStaticPaths() { return NEWS.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props as { s: Story };
 const d = BY[s.art[0]];
+// race-scene illustration for each story, with the photo-desk style caption
+const SCENES: Record<string, [string, string]> = {
+  'clara-wins-requirements': ['Clara Fy and the Microcopy Mobile take the service road past the only honest sign at Series A Canyon. Behind her, the seven-lane bridge sags while Sudo Sue and Pat Roadmap queue for it.', 'Clara Fy passing a road sign that reads Bridge Out, with a sagging seven-lane bridge and two rival cars behind her'],
+  'forty-forks-preview': ['Forty Forks, as AUTO-9 sees it: forty roads, four question marks and total confidence. Stella Stats hangs back to collect more data.', 'AUTO-9 in its silver pod at a junction of many roads with question-mark signs, saying Route: confident, while Stella Stats follows'],
+  'murk-appeal': ['Middle Manager Murk lodges his objection from the shoulder. Recurring, the calendar, has already accepted on everyone’s behalf.', 'Murk’s beige minivan parked beside a giant meeting invite titled Quick sync re: standings, with a grinning calendar character'],
+  'pete-doors-watch': ['Pixel Pete in the doorless Pixel Pusher. Doors remain in the backlog, priority someday.', 'Pixel Pete in his pink concept car saying They cluttered the silhouette, beside a sign that lists Doors in the backlog'],
+  'blaze-seed-money': ['Investor cash rains on Seed Springs as Blaze Disrupto’s Hypercycle leaves Chad Closewell and AUTO-9 in its exhaust.', 'Blaze Disrupto on his jet-powered unicycle under falling cash, with a gold limo and a silver pod behind him'],
+  'sue-day-one': ['Day One at the Garage. Sudo Sue’s Legacy Clunker coughs into life while Pixel Pete is still parked inside.', 'Sudo Sue grinning in her smoking orange jalopy outside a garage, saying Do not touch it. It works, with Pixel Pete still inside'],
+};
+const scene = SCENES[s.slug];
 const more = NEWS.filter((n) => n !== s).slice(0, 3);
 ---
 <ShipIt title={`${s.title} | The Ship-It 500`} description={s.dek} section="news">
@@ -23,7 +33,9 @@ const more = NEWS.filter((n) => n !== s).slice(0, 3);
   </section>
   <div class="lt-wrap lt-sec">
     <div class="lt-grid2">
-      <article class="lt-prose" aria-label={s.title}>{s.body.map((p) => <p>{p}</p>)}
+      <article class="lt-prose" aria-label={s.title}>
+        {scene && <figure class="lt-scene"><img src={`${ASSET}/news/${s.slug}.jpg`} alt={scene[1]} width="1600" height="978" /><figcaption>{scene[0]}</figcaption></figure>}
+        {s.body.map((p) => <p>{p}</p>)}
         {s.leg && <p><a class="lt-link" href={`${BASE}/${s.kind.includes('preview') ? 'schedule/#leg-' + s.leg : 'results/leg-' + s.leg + '/'}`}>{s.kind.includes('preview') ? 'See the schedule' : `Full Leg ${s.leg} results`}</a></p>}
       </article>
       <div class="lt-stack">
