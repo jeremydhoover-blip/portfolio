@@ -63,14 +63,13 @@ const crash = LAST.crash!;
           <div class="lt-boxh"><h2 id="h-res">Leg {LAST.n} results: {LAST.title}</h2><a href={`${BASE}/results/leg-${LAST.n}/`}>Full results</a></div>
           <div class="lt-scroll">
             <table class="lt-table">
-              <caption class="lt-sr">Finishing order, Leg {LAST.n}</caption>
+              <caption class="lt-sr">Top five finishers, Leg {LAST.n}</caption>
               <thead><tr><th scope="col" class="l">Pos</th><th scope="col" class="l">Driver</th><th scope="col">Laps led</th><th scope="col">Pts</th></tr></thead>
-              <tbody>{LAST.order!.map((id, i) => <tr><td class="l n">{i + 1}</td><td class="l"><Who id={id} sub={BY[id].car} /></td><td class="n">{LAST.led![id] || 0}</td><td class="n">{legPts(LAST, id)}</td></tr>)}</tbody>
+              <tbody>{LAST.order!.slice(0, 5).map((id, i) => <tr><td class="l n">{i + 1}</td><td class="l"><Who id={id} sub={BY[id].car} /></td><td class="n">{LAST.led![id] || 0}</td><td class="n">{legPts(LAST, id)}</td></tr>)}</tbody>
             </table>
           </div>
           <p class="lt-boxb"><b>Murk’s trap:</b> {LAST.trap} <b>Most laps led:</b> {BY[mostLed(LAST)].name}.</p>
         </section>
-        <Ad kind="lead" line={1} />
       </div>
       <div class="lt-stack">
         <section class="lt-vid" aria-labelledby="h-watch">
@@ -78,7 +77,6 @@ const crash = LAST.crash!;
           <video controls playsinline preload="none" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
           <a class="lt-btn lt-btn--y" href={`${BASE}/watch/`}>More video</a>
         </section>
-        <Poll id="poll-home" />
         <section class="lt-box" aria-labelledby="h-crash">
           <div class="lt-boxh"><h2 id="h-crash">Crash of the leg</h2></div>
           <div class="lt-boxb" style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center">
@@ -87,9 +85,12 @@ const crash = LAST.crash!;
           </div>
           <div class="lt-boxb" style="padding-top:0"><Pres what="Crash of the leg" /></div>
         </section>
+        <Ad line={1} />
       </div>
     </div>
   </div>
+
+  <div class="lt-wrap lt-sec"><Poll id="poll-home" wide /></div>
 
   <section class="lt-wrap lt-sec" aria-labelledby="h-leaders">
     <h2 id="h-leaders" class="lt-h1" style="font-size:clamp(30px,4vw,44px);margin-bottom:20px">Stat leaders</h2>

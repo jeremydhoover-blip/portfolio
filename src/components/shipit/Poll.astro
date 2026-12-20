@@ -4,11 +4,11 @@
 // poll keeps each visitor's pick on their own device and shows no totals, so the page never shows fake numbers.
 import { BY, RACERS, img } from '../../data/shipit';
 import Pres from './Pres.astro';
-interface Props { id?: string }
-const { id = 'poll' } = Astro.props;
+interface Props { id?: string; wide?: boolean }
+const { id = 'poll', wide = false } = Astro.props;
 const POLL_ENDPOINT = import.meta.env.PUBLIC_POLL_ENDPOINT || '';
 ---
-<section class="lt-box lt-poll" aria-labelledby={`${id}-h`} data-poll={POLL_ENDPOINT}>
+<section class:list={["lt-box lt-poll", { "lt-poll--wide": wide }]} aria-labelledby={`${id}-h`} data-poll={POLL_ENDPOINT}>
   <div class="lt-boxh"><h2 id={`${id}-h`}>Fan poll</h2></div>
   <form class="lt-boxb lt-poll__form">
     <fieldset>

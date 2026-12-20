@@ -365,3 +365,12 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-poll__list label.is-result .lt-poll__bar { width: var(--p); }
 .lt-poll__msg { margin-top: 10px; font-size: 14px; color: #4d4a44; }
 .lt-poll__msg:empty { display: none; }
+
+/* Wide poll: the home page runs it full width between the results and the stat leaders. */
+.lt-poll--wide .lt-poll__form { display: grid; grid-template-columns: minmax(0, 1fr); }
+.lt-poll--wide legend { font-size: clamp(26px, 3vw, 34px); margin-bottom: 16px; }
+.lt-poll--wide .lt-poll__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 900px) { .lt-poll--wide .lt-poll__list { grid-template-columns: minmax(0, 1fr); } }
+.lt-poll--wide .lt-poll__list label { min-height: 60px; font-size: 17px; }
+.lt-poll--wide .lt-poll__list img { width: 48px; height: 48px; }
+.lt-poll--wide .lt-btn { justify-self: start; }
