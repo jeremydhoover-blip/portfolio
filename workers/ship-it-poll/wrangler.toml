@@ -1,0 +1,8 @@
+name = "ship-it-poll"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# No id: wrangler creates the KV namespace on the first deploy and reuses it after that.
+[[kv_namespaces]]
+binding = "VOTES"

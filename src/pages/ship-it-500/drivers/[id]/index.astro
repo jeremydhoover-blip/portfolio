@@ -2,6 +2,7 @@
 import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import NewsCard from '../../../../components/shipit/NewsCard.astro';
+import Poll from '../../../../components/shipit/Poll.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
 import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver } from '../../../../data/shipit';
 export function getStaticPaths() { return DRIVERS.map((d) => ({ params: { id: d.id }, props: { d } })); }
@@ -40,6 +41,7 @@ const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
       </div>
       <div class="lt-stack">
         <Ad line={d.n} />
+        <Poll id="poll-driver" />
         <section class="lt-box" aria-labelledby="h-more">
           <div class="lt-boxh"><h2 id="h-more">More on {d.first === 'Ping and' ? 'the twins' : d.name}</h2></div>
           <ul class="lt-boxb" style="display:grid;gap:10px">

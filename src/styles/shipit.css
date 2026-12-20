@@ -334,3 +334,20 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-scene { margin: 0 0 24px; }
 .lt-scene img { display: block; width: 100%; height: auto; border: var(--rule); box-shadow: var(--shadow); }
 .lt-scene figcaption { margin-top: 12px; font-size: 14px; line-height: 1.45; color: #4d4a44; }
+
+/* fan poll */
+.lt-poll fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.lt-poll legend { font-family: var(--serif); font-style: italic; font-weight: 900; font-size: 24px; line-height: 1.1; margin-bottom: 12px; padding: 0; }
+.lt-poll__list { display: grid; gap: 6px; margin-bottom: 14px; }
+.lt-poll__list label { position: relative; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 4px 10px 4px 8px; border: 2px solid #e4dccb; background: var(--W); cursor: pointer; font-weight: 600; font-size: 15px; overflow: hidden; }
+.lt-poll__list label:hover { border-color: var(--K); }
+.lt-poll__list label:has(input:checked) { border-color: var(--K); box-shadow: inset 6px 0 0 var(--c); }
+.lt-poll__list label:has(input:focus-visible) { outline: 3px solid var(--B); outline-offset: 2px; }
+.lt-poll__list input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.lt-poll__list img { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--K); background: var(--c); object-fit: cover; object-position: 50% 15%; flex: none; position: relative; }
+.lt-poll__list span { position: relative; flex: 1; }
+.lt-poll__pct { position: relative; font-family: var(--cond); font-size: 17px; }
+.lt-poll__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--c); opacity: .18; }
+.lt-poll__list label.is-result .lt-poll__bar { width: var(--p); }
+.lt-poll__msg { margin-top: 10px; font-size: 14px; color: #4d4a44; }
+.lt-poll__msg:empty { display: none; }

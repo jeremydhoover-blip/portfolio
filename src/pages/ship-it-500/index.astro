@@ -1,6 +1,7 @@
 ---
 import ShipIt from '../../layouts/ShipIt.astro';
 import Standings from '../../components/shipit/Standings.astro';
+import Poll from '../../components/shipit/Poll.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import Card from '../../components/shipit/Card.astro';
@@ -76,6 +77,7 @@ const crash = LAST.crash!;
           <video controls playsinline preload="none" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
           <a class="lt-btn lt-btn--y" href={`${BASE}/watch/`}>More video</a>
         </section>
+        <Poll id="poll-home" />
         <Ad line={1} />
         <section class="lt-box" aria-labelledby="h-crash">
           <div class="lt-boxh"><h2 id="h-crash">Crash of the leg</h2></div>

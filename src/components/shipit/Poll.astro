@@ -1,0 +1,65 @@
+---
+// Fan poll: "Who's your favorite racer?", the question the trailer ends on.
+// The vote counter URL comes from the POLL_ENDPOINT repo variable (see workers/ship-it-poll). Until it is set, the
+// poll keeps each visitor's pick on their own device and shows no totals, so the page never shows fake numbers.
+import { BY, RACERS, img } from '../../data/shipit';
+import Pres from './Pres.astro';
+interface Props { id?: string }
+const { id = 'poll' } = Astro.props;
+const POLL_ENDPOINT = import.meta.env.PUBLIC_POLL_ENDPOINT || '';
+---
+<section class="lt-box lt-poll" aria-labelledby={`${id}-h`} data-poll={POLL_ENDPOINT}>
+  <div class="lt-boxh"><h2 id={`${id}-h`}>Fan poll</h2></div>
+  <form class="lt-boxb lt-poll__form">
+    <fieldset>
+      <legend>Who’s your favorite racer?</legend>
+      <ul class="lt-poll__list">
+        {RACERS.map((d) => (
+          <li><label style={`--c:${d.color}`}><input type="radio" name={`${id}-racer`} value={d.id} required /><img src={img(d.id, 'smug')} alt="" width="36" height="36" loading="lazy" /><span>{d.name}</span><b class="lt-poll__pct" hidden></b><i class="lt-poll__bar" aria-hidden="true"></i></label></li>
+        ))}
+      </ul>
+    </fieldset>
+    <button class="lt-btn lt-btn--y" type="submit">Vote</button>
+    <p class="lt-poll__msg" role="status" aria-live="polite"></p>
+  </form>
+  <div class="lt-boxb" style="padding-top:0"><Pres what="Fan poll" /></div>
+</section>
+<script is:inline define:vars={{ id, names: Object.fromEntries(RACERS.map((d) => [d.id, BY[d.id].name])) }}>
+  (() => {
+    const box = document.querySelector(`[aria-labelledby="${id}-h"]`);
+    if (!box) return;
+    const form = box.querySelector('form'), msg = box.querySelector('.lt-poll__msg'), btn = form.querySelector('button');
+    const api = box.dataset.poll, KEY = 'lt-poll-favorite';
+    const show = (pick, totals) => {
+      form.querySelectorAll('input').forEach((i) => { i.checked = i.value === pick; });
+      if (totals) {
+        const sum = Object.values(totals).reduce((a, b) => a + b, 0);
+        form.querySelectorAll('label').forEach((l) => {
+          const v = l.querySelector('input').value, p = sum ? Math.round(((totals[v] || 0) / sum) * 100) : 0;
+          const pct = l.querySelector('.lt-poll__pct'); pct.hidden = false; pct.textContent = `${p}%`;
+          l.style.setProperty('--p', `${p}%`); l.classList.add('is-result');
+        });
+        msg.textContent = `Thanks for voting for ${names[pick]}. ${sum} ${sum === 1 ? 'vote' : 'votes'} so far.`;
+      } else {
+        msg.textContent = `Thanks for voting for ${names[pick]}. Results open soon.`;
+      }
+      btn.textContent = 'Change vote';
+    };
+    const load = async () => { if (!api) return null; try { const r = await fetch(api); return r.ok ? await r.json() : null; } catch { return null; } };
+    const saved = localStorage.getItem(KEY);
+    if (saved && names[saved]) load().then((t) => show(saved, t));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pick = new FormData(form).get(`${id}-racer`);
+      if (!pick) return;
+      localStorage.setItem(KEY, pick);
+      let totals = null;
+      if (api) {
+        btn.disabled = true;
+        try { const r = await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ racer: pick }) }); if (r.ok) totals = await r.json(); } catch {}
+        btn.disabled = false;
+      }
+      show(pick, totals);
+    });
+  })();
+</script>
