@@ -12,7 +12,7 @@ const max = STANDINGS[0].pts;
 const sheet = d.id;
 const cap = d.first === 'Ping and' ? 'The twins' : d.name;
 ---
-<ShipIt title={`${d.name}: ${TABS[tab]} | The Ship-It 500`} description={`${TABS[tab]} for ${d.name}, ${d.role}, in The Ship-It 500.`} section="drivers">
+<ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name}: ${TABS[tab]} | The Ship-It 500`} description={`${TABS[tab]} for ${d.name}, ${d.role}, in The Ship-It 500.`} section="drivers">
   <DriverHeader id={d.id} tab={tab} />
   <div class="lt-wrap lt-panel">
   {tab === 'stats' && (s ? (

@@ -10,7 +10,7 @@ const fmt = (s: any, k: string) => (k === 'avg' ? s[k].toFixed(1) : s[k]);
 const sorted = (k: string, low: boolean) => [...STANDINGS].sort((a: any, b: any) => (low ? a[k] - b[k] : b[k] - a[k]) || a.rank - b.rank);
 const maxLed = Math.max(...STANDINGS.map((s) => s.led));
 ---
-<ShipIt title="Stats | The Ship-It 500" description="Season 1 stat leaders for The Ship-It 500: laps led, wins, top fives, average finish and each racer's signature stat." section="stats">
+<ShipIt share="stats" shareAlt="Ship-It 500 Season 1 stat leaders" title="Stats | The Ship-It 500" description="Season 1 stat leaders for The Ship-It 500: laps led, wins, top fives, average finish and each racer's signature stat." section="stats">
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Stats</h1>

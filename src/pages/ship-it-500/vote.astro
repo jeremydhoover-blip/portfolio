@@ -1,0 +1,21 @@
+---
+import ShipIt from '../../layouts/ShipIt.astro';
+import Poll from '../../components/shipit/Poll.astro';
+import Ad from '../../components/shipit/Ad.astro';
+import { BASE } from '../../data/shipit';
+---
+<ShipIt title="Who’s your favorite racer? | The Ship-It 500" description="Vote for your favorite Ship-It 500 racer and see how everyone else voted." section="home" share="vote" shareAlt="Who’s your favorite racer? Fan poll with all nine Ship-It 500 racers">
+  <div class="lt-wrap lt-pagehead">
+    <span class="lt-chip">Fan poll</span>
+    <h1 class="lt-h1" style="margin-top:14px">Vote for your favorite racer</h1>
+    <p class="lt-lede">The trailer ends with one question. One vote per fan. You can change it later.</p>
+  </div>
+  <div class="lt-wrap lt-sec">
+    <Poll id="poll-vote" wide />
+  </div>
+  <div class="lt-wrap lt-sec lt-btns">
+    <a class="lt-btn" href={`${BASE}/drivers/`}>Meet the racers</a>
+    <a class="lt-btn lt-btn--light" href={`${BASE}/watch/`}>Watch the trailer</a>
+  </div>
+  <div class="lt-wrap lt-sec"><Ad kind="lead" line={4} /></div>
+</ShipIt>
