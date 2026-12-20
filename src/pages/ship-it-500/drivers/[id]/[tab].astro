@@ -89,6 +89,15 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
         <div class="lt-boxh"><h2 id="h-ex">Expressions</h2><span>Select one to try it in the header</span></div>
         <div class="lt-boxb lt-ex">{EXPRESSIONS.map((e, i) => <button type="button" data-ex={img(d.id, e)} aria-pressed={i === 0 ? 'true' : 'false'}><img src={img(d.id, e)} alt="" width="120" height="120" loading="lazy" />{e[0].toUpperCase() + e.slice(1)}</button>)}</div>
       </section>
+      <section class="lt-box" aria-labelledby="h-carviews">
+        <div class="lt-boxh"><h2 id="h-carviews">Car views</h2><span>{d.car}</span></div>
+        <ul class="lt-boxb lt-views">
+          <li class="lt-views__wide"><figure><div class="lt-views__img"><img src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} from the right side`} width="1120" height="600" loading="lazy" /></div><figcaption>Side, facing right. The main racing shot.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img lt-views__img--tall"><img src={`${ASSET}/img/${d.id}_cockpit.jpg`} alt={`${d.name} behind the wheel, seen from the front of the car`} width="540" height="760" loading="lazy" /></div><figcaption>Front, in the cockpit. Used for driving close-ups.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img class="lt-views__flip" src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} from the left side`} width="1120" height="600" loading="lazy" /></div><figcaption>Side, facing left. Passing and head-to-head shots.</figcaption></figure></li>
+          <li><figure><div class="lt-views__img"><img class="lt-views__sil" src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} as a solid black silhouette`} width="1120" height="600" loading="lazy" /></div><figcaption>Silhouette. It has to read as a black shape.</figcaption></figure></li>
+        </ul>
+      </section>
       <div class="lt-grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
         <section class="lt-box" aria-labelledby="h-pal">
           <div class="lt-boxh"><h2 id="h-pal">Palette</h2></div>

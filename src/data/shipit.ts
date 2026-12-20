@@ -135,7 +135,7 @@ export const SEASON = S;
 
 export const ord = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 export const img = (id: string, e = 'neutral') => `${ASSET}/img/${id}_${e}.png`;
-export const EXPRESSIONS = ['neutral', 'smug', 'panic', 'triumph', 'sooty'];
+export const EXPRESSIONS = ['neutral', 'smug', 'panic', 'triumph', 'dizzy'];
 
 export type Story = { slug: string; kind: string; title: string; dek: string; art: [string, string]; drivers: string[]; leg?: number; body: string[] };
 export const NEWS: Story[] = [

@@ -290,16 +290,29 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-port { flex: none; margin-left: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; background: var(--Y); color: var(--K); border: 3px solid var(--W); box-shadow: 4px 4px 0 var(--R); font: 700 15px var(--sans); text-decoration: none; white-space: nowrap; }
 .lt-port:hover { background: var(--W); }
 .lt-port svg { width: 12px; height: 12px; }
+/* on phones and tablets the button becomes a full-width strip at the very top of every page */
+.lt-portstrip { display: none; }
 @media (max-width: 1100px) {
-  .lt-head__in { padding-bottom: 0; }
-  .lt-logo { order: 1; }
-  .lt-port { order: 2; }
-  .lt-nav { order: 3; margin-top: 8px; }
+  .lt-port { display: none; }
+  .lt-portstrip { display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; background: var(--Y); color: var(--K); border-bottom: 3px solid var(--K); font: 700 16px var(--sans); text-decoration: none; }
+  .lt-portstrip:hover { background: var(--W); }
+  .lt-portstrip svg { width: 12px; height: 12px; }
 }
-@media (max-width: 520px) {
-  .lt-logo__img { height: 38px; }
-  .lt-port { min-height: 44px; padding: 6px 10px; font-size: 13px; gap: 6px; box-shadow: 3px 3px 0 var(--R); }
-}
+@media (max-width: 520px) { .lt-logo__img { height: 40px; } }
 @media (max-width: 1320px) and (min-width: 1101px) { .lt-port__long { display: none; } .lt-head__in { gap: 16px; } .lt-nav a { font-size: 17px; padding-inline: 8px; } }
 
 .lt-sec .lt-box > .lt-can { width: 110px; height: 180px; margin: 0 auto 10px; display: block; transform: rotate(-8deg); }
+
+/* car views in the design tab */
+.lt-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.lt-views__wide { grid-column: 1 / -1; }
+.lt-views figure { margin: 0; }
+.lt-views__img { position: relative; aspect-ratio: 16 / 9; background: #f3ede1; border: 3px solid var(--K); overflow: hidden; }
+.lt-views__wide .lt-views__img { aspect-ratio: 21 / 9; }
+.lt-views__img img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; }
+.lt-views__img--tall { background: #2a2440; }
+.lt-views__img--tall img { inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.lt-views__flip { transform: scaleX(-1); }
+.lt-views__sil { filter: brightness(0); }
+.lt-views figcaption { margin-top: 8px; font-size: 15px; }
+@media (max-width: 760px) { .lt-views { grid-template-columns: minmax(0, 1fr); } }
