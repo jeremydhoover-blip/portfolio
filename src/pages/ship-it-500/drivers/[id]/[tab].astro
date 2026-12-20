@@ -56,8 +56,8 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
       <div class="lt-boxh"><h2 id="h-res">Season 1 results</h2><a href={`${BASE}/schedule/`}>Schedule</a></div>
       <div class="lt-scroll"><table class="lt-table">
         <caption class="lt-sr">{d.name} results by leg</caption>
-        <thead><tr><th scope="col" class="l">Leg</th><th scope="col" class="l">Checkpoint</th><th scope="col">Start</th><th scope="col">Finish</th><th scope="col">Laps led</th><th scope="col">Pts</th><th scope="col" class="l">Status</th></tr></thead>
-        <tbody>{DONE.map((l, i) => <tr><td class="l n">{l.n}</td><td class="l"><a class="lt-link" href={`${BASE}/results/leg-${l.n}/`}>{l.title}</a><br /><span class="lt-small lt-muted">{l.cp}</span></td><td class="n">{d.n}</td><td class="n">{l.void ? 'NR' : ord(s.fin[i])}</td><td class="n">{l.led![d.id] || 0}{!l.void && mostLed(l) === d.id ? ' *' : ''}</td><td class="n">{legPts(l, d.id)}</td><td class="l">{l.void ? 'No result' : l.dnf!.includes(d.id) ? 'DNF' : 'Running'}</td></tr>)}</tbody>
+        <thead><tr><th scope="col" class="l">Leg</th><th scope="col" class="l">Checkpoint</th><th scope="col" class="lt-minor">Start</th><th scope="col">Finish</th><th scope="col">Laps led</th><th scope="col">Pts</th><th scope="col" class="l lt-minor">Status</th></tr></thead>
+        <tbody>{DONE.map((l, i) => <tr><td class="l n">{l.n}</td><td class="l"><a class="lt-link" href={`${BASE}/results/leg-${l.n}/`}>{l.title}</a><br /><span class="lt-small lt-muted">{l.cp}</span></td><td class="n lt-minor">{d.n}</td><td class="n">{l.void ? 'NR' : ord(s.fin[i])}</td><td class="n">{l.led![d.id] || 0}{!l.void && mostLed(l) === d.id ? ' *' : ''}</td><td class="n">{legPts(l, d.id)}</td><td class="l lt-minor">{l.void ? 'No result' : l.dnf!.includes(d.id) ? 'DNF' : 'Running'}</td></tr>)}</tbody>
       </table></div>
       <p class="lt-boxb lt-small">* Led the most laps in the leg, worth 5 bonus points. NR means no result: the finish line drove off.</p>
     </section>
@@ -107,7 +107,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
         </section>
         <section class="lt-box" aria-labelledby="h-type">
           <div class="lt-boxh"><h2 id="h-type">Type</h2></div>
-          <div class="lt-boxb" style={`--c:${d.color}`}><p class="lt-type" aria-hidden="true">{`#${carNo(d)}`}</p><p class="lt-cond" style="font-size:42px;margin:8px 0">{d.name}</p><p class="lt-small">The show uses Bungee for numbers and signs, Lilita One for names and Nunito for captions. This site uses Fraunces, Archivo Narrow and Inter.</p></div>
+          <div class="lt-boxb" style={`--c:${d.color}`}><p class="lt-type" aria-hidden="true">{`#${carNo(d)}`}</p><p class="lt-cond" style="font-size:42px;margin:8px 0">{d.name}</p><p class="lt-small">The show uses Bungee for numbers and signs, Lilita One for names and Nunito for captions. This site uses Archivo Narrow for every headline and Inter for reading.</p></div>
         </section>
         <section class="lt-box" aria-labelledby="h-voice">
           <div class="lt-boxh"><h2 id="h-voice">Voice</h2></div>

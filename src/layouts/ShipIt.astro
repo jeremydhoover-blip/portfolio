@@ -1,20 +1,22 @@
 ---
 // Lap Tops Racing: the standalone sports-network shell for the Ship-It 500 pages.
 // Its own look, built on the portfolio's principles: flat primary color, heavy black rules,
-// offset-shadow buttons, Fraunces for headlines and Archivo Narrow for scores and labels.
+// offset-shadow buttons. One headline face (Archivo Narrow) for every title, Inter for reading.
 import '../styles/shipit.css';
-import { BASE, ASSET, BY, LAST, NEXT, SEASON } from '../data/shipit';
+import { BASE, ASSET } from '../data/shipit';
 
 // share: which card in public/ship-it-500/share/ (made by scripts/shipit-share.mjs) the page shows when shared.
 interface Props { title: string; description: string; section?: string; share?: string; shareAlt?: string }
 const { title, description, section = '', share = 'home', shareAlt = 'The Ship-It 500 on Lap Tops Racing' } = Astro.props;
 const shareImg = `https://jeremyhoover.ai${ASSET}/share/${share}.jpg`;
 const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
-const nav = [
+// The header keeps a short menu; the footer lists every section.
+const all = [
   ['home', 'Home', `${BASE}/`], ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`],
   ['drivers', 'Drivers', `${BASE}/drivers/`], ['stats', 'Stats', `${BASE}/stats/`], ['news', 'News', `${BASE}/news/`],
-  ['watch', 'Watch', `${BASE}/watch/`], ['design', 'Design', `${BASE}/design-system/`],
+  ['watch', 'Watch', `${BASE}/watch/`], ['design', 'Design system', `${BASE}/design-system/`],
 ];
+const nav = all.filter(([k]) => ['standings', 'schedule', 'drivers', 'news', 'watch'].includes(k));
 ---
 <!doctype html>
 <html lang="en">
@@ -43,38 +45,22 @@ const nav = [
     <link rel="icon" href="/ship-it-500/brand/lap-tops-mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,800;1,9..144,900&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
   </head>
   <body class="lt">
     <a class="lt-skip" href="#main-content">Skip to main content</a>
-    <a class="lt-portstrip" href="/">See Jeremy Hoover’s portfolio <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
-    <div class="lt-ticker" aria-label={`Leg ${LAST.n} results`} role="region">
-      <a class="lt-ticker__lab" href={`${BASE}/results/leg-${LAST.n}/`}><b>Leg {LAST.n} · {LAST.cp}</b><span>Final</span></a>
-      <ol class="lt-ticker__list">
-        {LAST.order!.map((id, i) => (
-          <li><a href={`${BASE}/drivers/${id}/`} style={`--c:${BY[id].color}`}><span class="lt-ticker__pos">{i + 1}</span><span class="lt-dot" aria-hidden="true"></span><b>{BY[id].name}</b><span class="lt-ticker__pts">{SEASON[id].pts} pts</span></a></li>
-        ))}
-      </ol>
-      <a class="lt-ticker__all" href={`${BASE}/schedule/`}>All results</a>
-    </div>
-    <header class="lt-head">
+    <header class="lt-head" data-menu="open">
       <div class="lt-wrap lt-head__in">
         <a class="lt-logo" href={`${BASE}/`} aria-label="Lap Tops Racing, Ship-It 500 home">
           <img class="lt-logo__img" src="/ship-it-500/brand/lap-tops-logo.svg" alt="" width="365" height="80" />
         </a>
-        <nav class="lt-nav" aria-label="Lap Tops Racing">
+        <button class="lt-menu" type="button" aria-expanded="true" aria-controls="lt-nav"><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="2.5"/></svg><span class="lt-menu__t">Menu</span></button>
+        <nav class="lt-nav" id="lt-nav" aria-label="Lap Tops Racing">
           <ul>{nav.map(([k, l, h]) => <li><a href={h} aria-current={k === section ? 'page' : undefined}>{l}</a></li>)}</ul>
         </nav>
-        <a class="lt-port" href="/"><span><span class="lt-port__long">See </span>Jeremy Hoover’s portfolio</span> <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        <a class="lt-port" href="/"><span><span class="lt-port__long">Jeremy Hoover’s </span>Portfolio</span> <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 9L9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
       </div>
     </header>
-    <div class="lt-sub">
-      <div class="lt-wrap lt-sub__in">
-        <span class="lt-sub__series"><b>The Ship-It 500</b> Season 1, after Leg {LAST.n} of 10</span>
-        <a class="lt-sub__next" href={`${BASE}/schedule/#leg-${NEXT.n}`}>Next: <b>Leg {NEXT.n}, {NEXT.title}</b> at {NEXT.cp}</a>
-        <span class="lt-sub__pres"><img class="lt-mark" src="/ship-it-500/brand/synergy-mark.svg" alt="" width="40" height="40" />Presented by Synergy Cola</span>
-      </div>
-    </div>
     <main id="main-content">
       <slot />
     </main>
@@ -86,11 +72,20 @@ const nav = [
           <p>Written, animated and voiced with AI tools by <a href="/">Jeremy Hoover</a>.</p>
         </div>
         <ul class="lt-foot__links">
-          {nav.slice(1).map(([, l, h]) => <li><a href={h}>{l}</a></li>)}
+          {all.slice(1).map(([, l, h]) => <li><a href={h}>{l}</a></li>)}
         </ul>
       </div>
     </footer>
     <script is:inline>
+      // Phone menu: closed until the button opens it. Without scripts the menu simply stays open.
+      (() => {
+        const head = document.querySelector('.lt-head'), btn = head && head.querySelector('.lt-menu');
+        if (!btn) return;
+        const set = (open) => { head.dataset.menu = open ? 'open' : 'closed'; btn.setAttribute('aria-expanded', String(open)); };
+        set(false);
+        btn.addEventListener('click', () => set(head.dataset.menu !== 'open'));
+        head.addEventListener('keydown', (e) => { if (e.key === 'Escape' && head.dataset.menu === 'open') { set(false); btn.focus(); } });
+      })();
       // Sortable tables: each header button sorts by its column.
       document.querySelectorAll('table[data-sortable]').forEach((t) => {
         const body = t.tBodies[0];

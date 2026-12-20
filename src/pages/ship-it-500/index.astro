@@ -23,7 +23,14 @@ const crash = LAST.crash!;
 ---
 <ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software." section="home">
   <div class="lt-wrap">
-    <h1 class="lt-sr">The Ship-It 500 on Lap Tops Racing</h1>
+    <div class="lt-intro">
+      <h1 class="lt-h1">The Ship-It 500</h1>
+      <p>A cartoon race between the people who build software. Meet the racers, catch up on every leg and pick your favorite.</p>
+      <div class="lt-intro__btns">
+        <a class="lt-btn" href={`${BASE}/watch/`}>Watch the trailer</a>
+        <a class="lt-btn lt-btn--light" href={`${BASE}/drivers/`}>Meet the racers</a>
+      </div>
+    </div>
     <div class="lt-hero">
       <a class="lt-lead" href={`${BASE}/news/${lead.slug}/`} style={`--c:${w.color};--ink:${w.ink}`}>
         <span class="lt-lead__txt">

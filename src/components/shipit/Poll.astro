@@ -31,6 +31,7 @@ const POLL_ENDPOINT = import.meta.env.PUBLIC_POLL_ENDPOINT || '';
     const form = box.querySelector('form'), msg = box.querySelector('.lt-poll__msg'), btn = form.querySelector('button');
     const api = box.dataset.poll, KEY = 'lt-poll-favorite';
     const show = (pick, totals) => {
+      msg.classList.remove('is-error');
       form.querySelectorAll('input').forEach((i) => { i.checked = i.value === pick; });
       if (totals) {
         const sum = Object.values(totals).reduce((a, b) => a + b, 0);
@@ -55,9 +56,15 @@ const POLL_ENDPOINT = import.meta.env.PUBLIC_POLL_ENDPOINT || '';
       localStorage.setItem(KEY, pick);
       let totals = null;
       if (api) {
-        btn.disabled = true;
+        btn.disabled = true; msg.classList.remove('is-error');
         try { const r = await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ racer: pick }) }); if (r.ok) totals = await r.json(); } catch {}
         btn.disabled = false;
+        if (!totals) {
+          // Keep the pick selected so trying again is one tap.
+          msg.classList.add('is-error');
+          msg.textContent = `We couldn’t count your vote for ${names[pick]} just now. Your pick is still selected, so try Vote again in a moment.`;
+          return;
+        }
       }
       show(pick, totals);
     });
