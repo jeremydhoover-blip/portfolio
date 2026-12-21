@@ -265,7 +265,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 /* ads */
 .lt-ad { position: relative; display: block; background: var(--W); color: var(--K); border: var(--rule); box-shadow: var(--shadow); text-decoration: none; overflow: hidden; }
 .lt-ad__lab { position: absolute; top: 6px; right: 10px; font-size: 12px; color: var(--muted); }
-.lt-ad__w { font-family: var(--cond); font-style: italic; font-weight: 700; color: var(--syn); line-height: .95; }
+.lt-ad__w { font-family: var(--cond); font-style: italic; font-weight: 700; color: #a3231a; line-height: .95; }
 .lt-ad--lead { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 14px 26px; background: #fff1e3; }
 .lt-ad--lead .lt-ad__w { font-size: clamp(30px, 4vw, 46px); margin-bottom: 10px; }
 .lt-ad--lead .lt-can { width: 54px; height: 89px; }
