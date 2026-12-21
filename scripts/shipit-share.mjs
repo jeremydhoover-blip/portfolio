@@ -31,20 +31,20 @@ const css = `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { width: 1200px; height: 627px; overflow: hidden; font-family: Inter, sans-serif; background: #141414; }
 .card { position: relative; width: 1200px; height: 627px; display: grid; grid-template-rows: 84px 1fr 64px; }
-.top { background: #141414; display: flex; align-items: center; justify-content: flex-start; padding: 0 56px; border-bottom: 6px solid var(--accent, #f4c21b); }
+.top { background: #141414; display: flex; align-items: center; justify-content: flex-start; padding: 0 150px; border-bottom: 6px solid var(--accent, #f4c21b); }
 .top svg { height: 50px; width: auto; }
-.field { position: relative; background: var(--c); color: var(--ink); overflow: hidden; display: grid; grid-template-columns: minmax(500px, 1fr) auto; align-items: center; padding: 0 56px; gap: 24px; }
+.field { position: relative; background: var(--c); color: var(--ink); overflow: hidden; display: grid; grid-template-columns: minmax(440px, 1fr) auto; align-items: center; padding: 0 150px; gap: 24px; }
 .txt { display: flex; flex-direction: column; gap: 14px; max-width: 680px; }
 h1 { font-family: Fraunces, serif; font-style: italic; font-weight: 900; font-size: 84px; line-height: 1; }
 h1.s { font-size: 68px; } h1.xs { font-size: 52px; } h1.nw { white-space: nowrap; }
 .num { font-family: Fraunces, serif; font-style: italic; font-weight: 900; font-size: 150px; line-height: .8; color: #fff; -webkit-text-stroke: 5px #141414; paint-order: stroke; text-shadow: 6px 6px 0 #141414; }
-.foot { background: #f4c21b; color: #141414; display: flex; align-items: center; justify-content: space-between; padding: 0 56px; font: 700 24px Inter; }
+.foot { background: #f4c21b; color: #141414; display: flex; align-items: center; justify-content: space-between; padding: 0 150px; font: 700 24px Inter; }
 .art { align-self: end; display: flex; align-items: flex-end; gap: 0; height: 100%; }
 .art img { display: block; }
 .row { display: flex; align-items: flex-end; }
 .row img { width: 150px; margin-left: -34px; filter: drop-shadow(4px 0 0 rgba(0,0,0,.25)); }
-.grid { display: grid; grid-template-columns: repeat(5, 92px); gap: 12px; align-self: center; }
-.grid span { width: 92px; height: 92px; border-radius: 50%; border: 4px solid #141414; background: var(--b); overflow: hidden; display: block; }
+.grid { display: grid; grid-template-columns: repeat(5, 76px); gap: 12px; align-self: center; }
+.grid span { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 4px solid #141414; background: var(--b); overflow: hidden; display: block; }
 .grid img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 .scene { position: absolute; inset: 0 0 0 auto; width: 46%; height: 100%; object-fit: cover; border-left: 6px solid #141414; }
 .play { width: 96px; height: 96px; border-radius: 50%; background: #f4c21b; border: 5px solid #141414; display: grid; place-items: center; box-shadow: 6px 6px 0 #141414; }
@@ -77,7 +77,7 @@ cards.stats = page({ c: '#d63e2c', title: 'Stat leaders', right: row(['auto9', '
 cards.drivers = page({ c: '#141414', accent: '#f4c21b', title: '10 racers. 0 roadmaps.', size: 's', right: faces(DRIVERS.map((d) => d.id)) });
 cards.news = page({ c: '#f6eedf', ink: '#141414', title: 'Ship-It 500 news', size: '', right: row(['murk', 'pat', 'blaze'], 'panic', 230) });
 cards.design = page({ c: '#f6eedf', ink: '#141414', accent: '#2d62c9', title: 'How the Ship-It 500 is built', size: 's', right: `<div class="art"><img src="${art('sue', 'car')}" style="width:420px;align-self:center"></div>` });
-cards.watch = page({ c: '#7a3fc4', title: 'Racers, start your deploys.', size: 's', right: `<div class="art" style="align-items:center;position:relative"><img src="${pub('/ship-it-500/video/poster.jpg')}" style="height:440px;border:5px solid #141414;box-shadow:8px 8px 0 #141414"><div class="play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"><svg width="40" height="40" viewBox="0 0 10 10"><path d="M3 2l5 3-5 3z" fill="#141414"/></svg></div></div>` });
+cards.watch = page({ c: '#7a3fc4', title: 'Racers, start your deploys.', size: 's', right: `<div class="art" style="align-items:center;position:relative"><img src="${pub('/ship-it-500/video/poster.jpg')}" style="height:400px;border:5px solid #141414;box-shadow:8px 8px 0 #141414"><div class="play" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)"><svg width="40" height="40" viewBox="0 0 10 10"><path d="M3 2l5 3-5 3z" fill="#141414"/></svg></div></div>` });
 cards.vote = page({ c: '#f4c21b', ink: '#141414', accent: '#d63e2c', title: 'Who’s your favorite racer?', size: 's', right: `<div class="grid" style="grid-template-columns:repeat(3,92px)">${RACERS.map((d) => `<span style="--b:${d.color}"><img src="${art(d.id, 'smug')}"></span>`).join('')}</div>` });
 
 for (const d of DRIVERS) {
