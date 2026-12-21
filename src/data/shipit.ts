@@ -204,3 +204,22 @@ export const panel = (color: string) => {
   const deep = '#' + [1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * 0.72).toString(16).padStart(2, '0')).join('');
   return `--c:${deep};--ink:#fffdf5;--link:#ffe58a`;
 };
+
+// The Debrief: serious sit-down interview Shorts, one per racer. Each video goes live on its release day.
+// The site rebuilds every afternoon (see .github/workflows/deploy.yml), and only released videos are copied
+// into the build (see the debrief integration in astro.config.mjs). Video files live in media/debrief/.
+export type Debrief = { id: string; date: string; title: string; blurb: string };
+export const DEBRIEFS: Debrief[] = [
+  { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has thoughts. Mostly about the line.' },
+  { id: 'clara', date: '2027-01-07', title: 'Clara on the signs', blurb: 'Clara rewrote every sign on the course. She has one more thing to tell the fans.' },
+  { id: 'chad', date: '2027-01-07', title: 'Chad on progress', blurb: 'The race hasn’t started. Chad says he’s halfway there.' },
+  { id: 'sue', date: '2027-01-12', title: 'Sue on duct tape', blurb: 'Sue’s car runs on duct tape and one person who knows how it works.' },
+  { id: 'blaze', date: '2027-01-14', title: 'Blaze on crashing', blurb: 'Eleven crashes in testing. Blaze calls them learning opportunities.' },
+  { id: 'auto9', date: '2027-01-19', title: 'AUTO-9 on directions', blurb: 'AUTO-9 missed testing by one country. It is very sorry.' },
+  { id: 'murk', date: '2027-01-21', title: 'Murk on visibility', blurb: 'Murk isn’t racing. He’s enabling the race. Five minutes, tops.' },
+];
+// Today's date in Israel, where the posts go out. For a local preview, SHIPIT_TODAY=2027-01-05 pretends it's that day.
+export const TODAY = process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
+export const isOut = (b: Debrief) => b.date <= TODAY;
+export const DEBRIEF_BY = Object.fromEntries(DEBRIEFS.map((b) => [b.id, b])) as Record<string, Debrief>;
+export const debriefDay = (b: Debrief) => new Date(b.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });

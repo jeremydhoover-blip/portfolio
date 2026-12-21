@@ -1,5 +1,5 @@
 ---
-import { BASE, BY, SEASON, DONE, img, carNo } from '../../data/shipit';
+import { BASE, BY, SEASON, DONE, DEBRIEF_BY, img, carNo } from '../../data/shipit';
 interface Props { id: string; tab: string }
 const { id, tab } = Astro.props;
 const d = BY[id], s = SEASON[id];
@@ -7,7 +7,7 @@ const facts = [['Role', d.role], ['Car', d.car], ['Hometown', d.home], ['Crew ch
 const season = s
   ? [['Rank', s.rank], ['Points', s.pts], ['Behind', s.behind || 'Leader'], ['Legs', s.legPts.length], ['Wins', s.w], ['Top 5', s.t5], ['Laps led', s.led], ['DNF', s.dnf], ['Avg finish', s.avg]]
   : [['Rank', 'NC'], ['Legs started', DONE.length], ['Legs finished', 0], ['Traps set', DONE.length], ['Traps that worked', 0], ['Meetings called', 47]];
-const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['car', 'Car'], ['design', 'Design system']];
+const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['car', 'Car'], ['design', 'Design system'], ...(DEBRIEF_BY[id] ? [['debrief', 'The Debrief']] : [])];
 ---
 <section class="lt-dh" style={`--c:${d.color}`} aria-labelledby="lt-driver-name">
   <div class="lt-wrap lt-dh__in">

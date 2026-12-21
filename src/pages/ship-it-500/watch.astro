@@ -2,7 +2,7 @@
 import ShipIt from '../../layouts/ShipIt.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import FullScreen from '../../components/shipit/FullScreen.astro';
-import { ASSET, LEGS } from '../../data/shipit';
+import { ASSET, BASE, BY, DEBRIEFS, LEGS, debriefDay, img, isOut } from '../../data/shipit';
 ---
 <ShipIt share="watch" shareAlt="Ship-It 500 Season 1 trailer" title="Watch | The Ship-It 500" description="Watch the Ship-It 500 trailer and see what’s coming each week." section="watch">
   <div class="lt-wrap lt-pagehead">
@@ -22,6 +22,10 @@ import { ASSET, LEGS } from '../../data/shipit';
         <section class="lt-box" aria-labelledby="h-eps">
           <div class="lt-boxh"><h2 id="h-eps">Season 1 episodes</h2><span>New every week</span></div>
           <ol class="lt-heads">{LEGS.map((l) => <li><div class="lt-ep"><span class="lt-num" style="font-size:34px">{l.n}</span><span><b>{l.title}</b><br /><span class="lt-small lt-muted">{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Premieres Jan 25' : 'Coming soon'}</span></div></li>)}</ol>
+        </section>
+        <section class="lt-box" aria-labelledby="h-debrief">
+          <div class="lt-boxh"><h2 id="h-debrief">The Debrief</h2><span>Racer interviews</span></div>
+          <ul class="lt-deblist">{DEBRIEFS.map((b) => { const d = BY[b.id]; const inner = <><img src={img(b.id, 'neutral')} alt="" width="56" height="56" loading="lazy" style={`--c:${d.color}`} /><span><b>{d.name}</b><span class="lt-small lt-muted">{b.blurb}</span></span><span class={`lt-chip${isOut(b) ? '' : ' lt-chip--y'}`}>{isOut(b) ? 'Watch now' : `Coming ${debriefDay(b)}`}</span></>; return <li>{isOut(b) ? <a href={`${BASE}/drivers/${b.id}/debrief/`}>{inner}</a> : <div class="lt-debrow">{inner}</div>}</li>; })}</ul>
         </section>
         <Ad line={4} />
       </div>

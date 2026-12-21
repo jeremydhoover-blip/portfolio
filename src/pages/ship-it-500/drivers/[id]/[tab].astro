@@ -2,14 +2,16 @@
 import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import { ASSET, BASE, BY, DONE, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
-const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system' } as const;
-export function getStaticPaths() { return DRIVERS.flatMap((d) => Object.keys({ stats: 1, results: 1, car: 1, design: 1 }).map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
+import FullScreen from '../../../../components/shipit/FullScreen.astro';
+import { ASSET, BASE, BY, DEBRIEF_BY, DONE, debriefDay, isOut, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
+const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', debrief: 'The Debrief' } as const;
+export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(DEBRIEF_BY[d.id] ? ['debrief'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
 const { d, tab } = Astro.props as { d: Driver; tab: keyof typeof TABS };
 const s = SEASON[d.id];
 const field = (k: 'pts' | 'led' | 'w' | 't5' | 'avg', low = false) => { const v = s ? (s as any)[k] : 0; const better = STANDINGS.filter((x) => (low ? (x as any)[k] < v : (x as any)[k] > v)).length; return ord(better + 1); };
 const max = STANDINGS[0].pts;
 const sheet = d.id;
+const deb = DEBRIEF_BY[d.id];
 const cap = d.first === 'Ping and' ? 'The twins' : d.name;
 ---
 <ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name}: ${TABS[tab]} | The Ship-It 500`} description={`${TABS[tab]} for ${d.name}, ${d.role}, in The Ship-It 500.`} section="drivers">
@@ -83,6 +85,32 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
     </div>
   )}
 
+  {tab === 'debrief' && deb && (
+    <div class="lt-grid2 lt-grid2--watch">
+      <section class="lt-vid" aria-labelledby="h-deb">
+        <h2 id="h-deb">The Debrief: {deb.title}</h2>
+        {isOut(deb) ? (
+          <>
+            <video id="debrief-vid" controls playsinline preload="metadata" poster={`${ASSET}/video/debrief/${d.id}.jpg`} src={`${ASSET}/video/debrief/${d.id}.mp4`} aria-label={`The Debrief, interview with ${d.name}. Captions are part of the video.`}></video>
+            <FullScreen target="debrief-vid" />
+          </>
+        ) : (
+          <div class="lt-debsoon">
+            <img src={img(d.id, 'neutral')} alt="" width="360" height="480" loading="lazy" style={`background:${d.color}`} />
+            <p><b>Coming {debriefDay(deb)}</b><br />Check back then for the full interview.</p>
+          </div>
+        )}
+        <p class="lt-small">{deb.blurb}</p>
+      </section>
+      <div class="lt-stack">
+        <section class="lt-box" aria-labelledby="h-deb-about">
+          <div class="lt-boxh"><h2 id="h-deb-about">About The Debrief</h2><a href={`${BASE}/watch/#h-debrief`}>All interviews</a></div>
+          <p class="lt-boxb">Serious questions. Very serious answers. Before the season starts, each racer sits down in the interview room to talk about their car, their plan and what went wrong in testing.</p>
+        </section>
+        <Ad line={2} />
+      </div>
+    </div>
+  )}
   {tab === 'design' && (
     <div class="lt-stack">
       <section class="lt-box" aria-labelledby="h-ex">
