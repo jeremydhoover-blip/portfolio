@@ -20,6 +20,10 @@ const leaders = [
   ['Average finish', [...STANDINGS].sort((a, b) => a.avg - b.avg)[0], 'avg'],
 ] as const;
 const crash = LAST.crash!;
+// Light text needs a deeper panel: mid-tone racer colors are darkened a little so near-white text passes 4.5:1.
+// Light racer colors (Chad, AUTO-9, Murk) keep dark text on their own color.
+const lum = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const leadDeep = lum(w.color) < 0.3;
 ---
 <ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software." section="home">
   <div class="lt-wrap">
@@ -32,7 +36,7 @@ const crash = LAST.crash!;
       </div>
     </div>
     <div class="lt-hero">
-      <a class="lt-lead" href={`${BASE}/news/${lead.slug}/`} style={`--c:${w.color};--ink:${w.ink}`}>
+      <a class:list={['lt-lead', { 'lt-lead--deep': leadDeep }]} href={`${BASE}/news/${lead.slug}/`} style={`--c:${w.color};--ink:${w.ink}`}>
         <span class="lt-lead__txt">
           <span class="lt-chip">{lead.kind}</span>
           <h2>{lead.title}</h2>
