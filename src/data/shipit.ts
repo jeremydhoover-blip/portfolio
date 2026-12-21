@@ -212,11 +212,11 @@ export type Debrief = { id: string; date: string; title: string; blurb: string }
 export const DEBRIEFS: Debrief[] = [
   { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has thoughts. Mostly about the line.' },
   { id: 'clara', date: '2027-01-07', title: 'Clara on the signs', blurb: 'Clara rewrote every sign on the course. She has one more thing to tell the fans.' },
-  { id: 'chad', date: '2027-01-07', title: 'Chad on progress', blurb: 'The race hasn’t started. Chad says he’s halfway there.' },
-  { id: 'sue', date: '2027-01-12', title: 'Sue on duct tape', blurb: 'Sue’s car runs on duct tape and one person who knows how it works.' },
-  { id: 'blaze', date: '2027-01-14', title: 'Blaze on crashing', blurb: 'Eleven crashes in testing. Blaze calls them learning opportunities.' },
+  { id: 'chad', date: '2027-01-07', title: 'Chad on progress', blurb: 'The race hasn’t started. Chad says he’s halfway there, and he’d love to sell you the rest.' },
+  { id: 'sue', date: '2027-01-12', title: 'Sue on deadlines', blurb: 'Sue knows exactly when the car will be race ready. Two weeks.' },
+  { id: 'blaze', date: '2027-01-14', title: 'Blaze on crashing', blurb: 'Eleven crashes in testing. Blaze calls them eleven learnings.' },
   { id: 'auto9', date: '2027-01-19', title: 'AUTO-9 on directions', blurb: 'AUTO-9 missed testing by one country. It is very sorry.' },
-  { id: 'murk', date: '2027-01-21', title: 'Murk on visibility', blurb: 'Murk isn’t racing. He’s enabling the race. Five minutes, tops.' },
+  { id: 'murk', date: '2027-01-21', title: 'Murk on alignment', blurb: 'Murk isn’t technically racing. First, he’d like to level-set on what racing means.' },
 ];
 // Today's date in Israel, where the posts go out. For a local preview, SHIPIT_TODAY=2027-01-05 pretends it's that day.
 export const TODAY = process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
