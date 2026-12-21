@@ -3,7 +3,7 @@ import ShipIt from '../../../layouts/ShipIt.astro';
 import NewsCard from '../../../components/shipit/NewsCard.astro';
 import Who from '../../../components/shipit/Who.astro';
 import Ad from '../../../components/shipit/Ad.astro';
-import { ASSET, BASE, BY, NEWS, img, type Story } from '../../../data/shipit';
+import { ASSET, BASE, BY, NEWS, img, type Story, panel } from '../../../data/shipit';
 export function getStaticPaths() { return NEWS.map((s) => ({ params: { slug: s.slug }, props: { s } })); }
 const { s } = Astro.props as { s: Story };
 const d = BY[s.art[0]];
@@ -20,7 +20,7 @@ const scene = SCENES[s.slug];
 const more = NEWS.filter((n) => n !== s).slice(0, 3);
 ---
 <ShipIt share={`news-${s.slug}`} shareAlt={s.title} title={`${s.title} | The Ship-It 500`} description={s.dek} section="news">
-  <section class="lt-story-head" style={`--c:${d.color};--ink:${d.ink}`}>
+  <section class="lt-story-head" style={panel(d.color)}>
     <div class="lt-wrap lt-story-head__in">
       <div class="lt-story-head__txt">
         <span class="lt-chip">{s.kind}</span>

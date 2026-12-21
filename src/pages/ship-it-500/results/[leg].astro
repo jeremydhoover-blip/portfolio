@@ -4,7 +4,7 @@ import Who from '../../../components/shipit/Who.astro';
 import Ad from '../../../components/shipit/Ad.astro';
 import Pres from '../../../components/shipit/Pres.astro';
 import NewsCard from '../../../components/shipit/NewsCard.astro';
-import { BASE, BY, DONE, NEWS, SEASON, img, legPts, mostLed, ord, type Leg } from '../../../data/shipit';
+import { BASE, BY, DONE, NEWS, SEASON, img, legPts, mostLed, ord, type Leg, panel } from '../../../data/shipit';
 export function getStaticPaths() { return DONE.map((l) => ({ params: { leg: `leg-${l.n}` }, props: { l: l } })); }
 const { l } = Astro.props as { l: Leg };
 const w = BY[l.void ? 'clara' : l.order![0]];
@@ -12,7 +12,7 @@ const story = NEWS.find((s) => s.leg === l.n);
 const prev = DONE.find((x) => x.n === l.n - 1), next = DONE.find((x) => x.n === l.n + 1);
 ---
 <ShipIt share={`results-leg-${l.n}`} shareAlt={l.void ? `Leg ${l.n}: no winner, the finish line drove off` : `Leg ${l.n} results: ${w.name} wins`} title={`Leg ${l.n} results: ${l.title} | The Ship-It 500`} description={`Full finishing order, laps led and points from Leg ${l.n} of The Ship-It 500 at ${l.cp}.`} section="schedule">
-  <section class="lt-story-head" style={`--c:${w.color};--ink:${w.ink}`}>
+  <section class="lt-story-head" style={panel(w.color)}>
     <div class="lt-wrap lt-story-head__in">
       <div class="lt-story-head__txt">
         <span class="lt-chip">Leg {l.n} · {l.void ? 'No result' : 'Final'}</span>

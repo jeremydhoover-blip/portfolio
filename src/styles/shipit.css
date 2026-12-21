@@ -131,9 +131,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-lead__txt { position: relative; padding: 32px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; gap: 14px; }
 .lt-lead h1, .lt-lead h2 { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.04; }
 .lt-lead p { font-size: 18px; max-width: 52ch; }
-.lt-lead--deep { background: color-mix(in srgb, var(--c) 72%, #000); color: #fffdf5; }
-.lt-lead--deep .lt-link { color: #ffe58a; }
-.lt-lead--deep :focus-visible, .lt-lead--deep:focus-visible { outline-color: #ffe58a; }
+.lt-lead .lt-link, .lt-story-head a, .lt-kv > *:first-child a { color: var(--link, inherit); }
 .lt-lead__art img { margin-right: -12px; }
 .lt-lead__art { position: relative; display: flex; align-items: flex-end; justify-content: center; }
 .lt-lead__art img { width: min(330px, 100%); filter: drop-shadow(8px 0 0 rgba(20,20,20,.25)); }
