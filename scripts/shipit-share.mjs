@@ -57,11 +57,11 @@ h1.s { font-size: 68px; } h1.xs { font-size: 52px; } h1.nw { white-space: nowrap
 .tbl em { font: 700 26px Inter; font-style: normal; }
 `;
 
-const page = ({ c = '#d63e2c', ink = '#fff', accent = '#f4c21b', title, size = '', right = '', extra = '', url = 'jeremyhoover.ai/ship-it-500' }) => `<!doctype html><html><head><meta charset="utf-8">
+const page = ({ c = '#d63e2c', ink = '#fff', accent = '#f4c21b', title, size = '', right = '', extra = '', pre = '', url = 'jeremyhoover.ai/ship-it-500' }) => `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Fraunces:ital,opsz,wght@1,9..144,900&display=block" rel="stylesheet">
 <style>${css}</style></head><body><div class="card" style="--c:${c};--ink:${ink};--accent:${accent}">
 <div class="top">${logo}</div>
-<div class="field">${extra}<div class="txt"><h1 class="${size}">${esc(title)}</h1></div>${right}</div>
+<div class="field">${extra}<div class="txt">${pre}<h1 class="${size}">${esc(title)}</h1></div>${right}</div>
 <div class="foot"><span>${esc(url)}</span></div></div></body></html>`;
 
 const row = (ids, e = 'triumph', w = 150) => `<div class="art"><div class="row" style="padding-left:34px">${ids.map((id) => `<img src="${art(id, e)}" style="width:${w}px">`).join('')}</div></div>`;
@@ -82,7 +82,7 @@ cards.vote = page({ c: '#f4c21b', ink: '#141414', accent: '#d63e2c', title: 'Who
 
 for (const d of DRIVERS) {
   cards[`driver-${d.id}`] = page({ c: d.color, ink: d.ink, title: d.name, size: d.name.length > 14 ? 's' : '',
-    extra: '', right: `<div class="art" style="position:relative;gap:0"><span class="num" style="position:absolute;left:-40px;top:40px;z-index:2">${carNo(d)}</span><img src="${art(d.id, 'smug')}" style="width:370px"></div>` });
+    pre: `<span class="num" style="display:block;margin-bottom:18px">${carNo(d)}</span>`, right: `<div class="art"><img src="${art(d.id, 'smug')}" style="width:370px"></div>` });
 }
 for (const n of NEWS) {
   const size = n.title.length > 70 ? 'xs' : n.title.length > 40 ? 's' : '';
