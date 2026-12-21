@@ -8,7 +8,8 @@ import { BASE, ASSET } from '../data/shipit';
 // share: which card in public/ship-it-500/share/ (made by scripts/shipit-share.mjs) the page shows when shared.
 interface Props { title: string; description: string; section?: string; share?: string; shareAlt?: string }
 const { title, description, section = '', share = 'home', shareAlt = 'The Ship-It 500 on Lap Tops Racing' } = Astro.props;
-const shareImg = `https://jeremyhoover.ai${ASSET}/share/${share}.jpg`;
+// ?v= forces LinkedIn and other sites to fetch the card again after it changes. Bump it when the cards are re-rendered.
+const shareImg = `https://jeremyhoover.ai${ASSET}/share/${share}.jpg?v=2`;
 const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
 // The header keeps a short menu; the footer lists every section.
 const all = [
