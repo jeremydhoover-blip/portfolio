@@ -195,3 +195,12 @@ export const NEWS: Story[] = [
     ] },
 ];
 export const story = (slug: string) => NEWS.find((s) => s.slug === slug)!;
+
+// Racer-colored panels with text on them. Mid-tone colors get a deeper shade (72%, like mixing in black)
+// so near-white text passes 4.5:1; light colors (Chad, AUTO-9, Murk) keep dark text on their own color.
+const lum = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+export const panel = (color: string) => {
+  if (lum(color) >= 0.3) return `--c:${color};--ink:#141414`;
+  const deep = '#' + [1, 3, 5].map((i) => Math.round(parseInt(color.slice(i, i + 2), 16) * 0.72).toString(16).padStart(2, '0')).join('');
+  return `--c:${deep};--ink:#fffdf5;--link:#ffe58a`;
+};

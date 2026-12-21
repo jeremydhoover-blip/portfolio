@@ -4,7 +4,7 @@ import Card from '../../components/shipit/Card.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Sign from '../../components/shipit/Sign.astro';
 import Pres from '../../components/shipit/Pres.astro';
-import { BASE, DRIVERS, NEXT } from '../../data/shipit';
+import { BASE, DRIVERS, NEXT, panel } from '../../data/shipit';
 const site = [['Ink', '#141414'], ['Concrete', '#e8e9ec'], ['Blue', '#2d62c9'], ['Red', '#d63e2c'], ['Yellow', '#f4c21b'], ['Green', '#78b13b']];
 const syn = [['Synergy red', '#d6392d'], ['Can silver', '#cfd4da'], ['Fizz white', '#ffffff'], ['Sunset peach', '#ffe1c4']];
 const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zero calories. Zero deliverables.', 'Let’s take this offline. With a Synergy.', 'Same alignment, fewer action items.'];
@@ -18,7 +18,7 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
 
   <section class="lt-wrap lt-sec" aria-labelledby="h-pr">
     <h2 id="h-pr" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:18px">Principles</h2>
-    <ul class="lt-kv" style="--c:#2d62c9;--ink:#fff">
+    <ul class="lt-kv" style={panel('#2d62c9')}>
       <li><h3>Color is a field, not a tint</h3><p>Flat blocks of primary color fill whole areas. Racers bring their signature color with them, on their cards, headers and bars.</p></li>
       <li><h3>Black holds it together</h3><p>Every block has a 3px black rule and a hard offset shadow, like lead between panes of glass.</p></li>
       <li><h3>Numbers lead</h3><p>Scores, points and positions are the biggest thing on a sports page. They get the condensed face, tabular figures and room to breathe.</p></li>
