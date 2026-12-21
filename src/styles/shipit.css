@@ -160,6 +160,8 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); grid-auto-rows: 1fr; gap: 22px; }
 .lt-rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 10px 14px 0; }
 .lt-rail > * { flex: 0 0 210px; scroll-snap-align: start; }
+/* Cards in the rail stretch to the tallest one (height: 100% would stop the stretch). */
+.lt-rail > .lt-card { height: auto; }
 .lt-card { display: flex; flex-direction: column; height: 100%; background: var(--W); border: var(--rule); text-decoration: none; transition: transform .15s; }
 .lt-card:hover { transform: translate(-3px, -3px); }
 .lt-card__top { position: relative; flex: none; height: 190px; background: var(--c); border-bottom: var(--rule); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
@@ -168,7 +170,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-card__b { display: flex; flex-direction: column; gap: 4px; flex: 1; padding: 12px 14px; }
 .lt-card__b b { display: block; font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: 22px; line-height: 1.05; }
 .lt-card__b span { display: block; font-size: 14px; line-height: 1.35; color: var(--muted); }
-.lt-card__m { flex: none; display: flex; justify-content: space-between; border-top: 2px solid var(--line); padding: 8px 14px; font-size: 14px; }
+.lt-card__m { flex: none; display: flex; justify-content: space-between; align-items: center; min-height: 48px; border-top: 2px solid var(--line); padding: 8px 14px; font-size: 14px; }
 .lt-card__m b { font-family: var(--cond); font-size: 18px; }
 
 /* leg sign: a road sign shaped like a UI dialog */
