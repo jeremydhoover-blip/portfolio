@@ -1,0 +1,33 @@
+---
+// Company page template. scripts/new-pitch.mjs copies this to src/pages/{{SLUG}}.astro
+// and adds the slug to src/data/unlisted.ts. See src/pages/gemini.astro for a finished one.
+// Shape that works: the problem, principles or a rubric (one a gate), something concrete
+// (a prompt or spec as code), what passes, what fails, how it scales, what you'd learn first.
+// Grids take 2 to 8 items. Say that examples are made up.
+import Pitch from '../components/Pitch.astro';
+const code = `PASTE A PROMPT, SPEC OR DATA STRUCTURE HERE`;
+---
+<Pitch
+  title="PAGE TITLE | Jeremy Hoover"
+  description="One sentence on what this page is, for {{COMPANY}}'s {{ROLE}} role."
+  company="{{COMPANY}}"
+  role="{{ROLE}}"
+  h1="A one-line claim about one real content problem in their product"
+  lede="Two or three sentences: the problem, and what this page sets out."
+  outcomes={[
+    { n: '6 principles', l: 'Short label' },
+    { n: '1 spec', l: 'Short label' },
+    { n: '12 examples', l: 'Short label' },
+  ]}
+  disclosure="Every example on this page is made up."
+  sections={[
+    { id: 'problem', h: 'Why this is a content problem', nav: 'The problem', html: `<p>...</p><ul><li><strong>Failure one.</strong> ...</li></ul>` },
+    { id: 'principles', h: 'Six principles, one of them a gate', nav: 'Principles', html: `<p>...</p>`, grid: { items: [
+      { t: 'Principle (the gate)', d: '...' },
+    ] } },
+    { id: 'spec', h: 'Something concrete', nav: 'The spec', html: `<p>...</p>`, code, codeLabel: 'What the code block is' },
+    { id: 'passes', h: 'What passes', html: `<p>...</p>`, grid: { items: [{ t: '...', d: '...' }] } },
+    { id: 'fails', h: 'What fails', html: `<p>...</p>`, grid: { items: [{ t: '...', d: '...' }] } },
+    { id: 'learn', h: "What I'd want to learn first", nav: 'First weeks', html: `<ul><li>...</li></ul>` },
+  ]}
+/>

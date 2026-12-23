@@ -1,0 +1,83 @@
+---
+import Pitch from '../components/Pitch.astro';
+const code = `calendar_access:
+  term: "Calendar"        # not "schedule"
+  state: not_connected    # UI and model both read this
+  ui:
+    banner: "Calendar isn't connected"
+    action: "Connect"
+  model:
+    instruction: >
+      You can't see the user's calendar. Say so once,
+      offer to connect it, or plan from what they tell you.
+    never_claim:
+      - "I checked your calendar"
+      - "You're free"
+  disclosure:             # when connected and used
+    ui_chip: "Used Calendar"
+  locales:
+    de: { register: formal }  # same for UI and model
+    he: { address: gender_neutral }
+  a11y:
+    announce: "Gemini is responding", then "Response ready"`;
+---
+<Pitch
+  title="Who's talking? A voice framework for Gemini | Jeremy Hoover"
+  description="A one-page proposal for the Gemini App Design team's Staff UX Writer and Content Designer role: one voice for the moments where product UI and the model share the screen."
+  company="Google DeepMind"
+  role="Staff UX Writer and Content Designer, Gemini App Design"
+  h1="Who's talking? One voice for the seams between Gemini's UI and its model"
+  lede="An assistant app has two speakers on one screen: the product and the model. People hear one voice, and they notice when it argues with itself. This is a voice and narrative framework for those seams, with patterns, one source of truth for both speakers, and a small labeled set of examples."
+  outcomes={[
+    { n: '6 principles', l: 'One of them a gate that never ships if it fails' },
+    { n: '7 moments', l: 'Where product copy and the model meet' },
+    { n: '12 examples', l: 'Labeled pass or fail against the principles' },
+  ]}
+  disclosure="Every example on this page is made up. None of it is Gemini's real copy, and I don't have access to Gemini's internal data."
+  sections={[
+    { id: 'problem', h: 'Why this is a content problem', nav: 'The problem', html: `<p>The product speaks in banners, buttons, settings and errors. The model speaks in replies. People don't see the seam between them. The seams are also where privacy and capability promises get made, so they're where trust is won or lost.</p><ul><li><strong>It contradicts itself.</strong> A banner says an app isn't connected while the model says "I checked your calendar." Whichever one is wrong, the person stops believing both.</li><li><strong>It changes voice mid-screen.</strong> A warm, plain reply above an "Error 503: Request failed" toast. Or a chatty status line that says "I" when nobody is speaking.</li><li><strong>It doesn't scale on its own.</strong> Every new feature adds strings and model behavior written by different people. Without shared terms and rules, each team invents its own, in every language.</li></ul>` },
+    { id: 'framework', h: 'Six principles, one of them a gate', nav: 'Principles', html: `<p>These decide who speaks in each moment, and how. The first one is the gate: it can't be traded off against anything else.</p>`, grid: { items: [
+      { t: 'One source of truth (the gate)', d: 'The UI and the model never disagree about what Gemini can do, what it can see, or what data it used. Both read the same record.' },
+      { t: 'One speaker per moment', d: 'Each moment has an owner. If the model declined, the UI doesn\'t cover it with "Something went wrong."' },
+      { t: 'UI states, model helps', d: 'Product copy states facts plainly. The model explains, adapts and offers a next step.' },
+      { t: '"I" belongs to the model', d: 'Product copy never speaks in the first person, so people always know who\'s talking.' },
+      { t: 'Same words for the same things', d: 'One glossary. If settings says "Calendar", the model doesn\'t call it "your schedule".' },
+      { t: 'Every locale, every reader', d: 'Both speakers use the same register in each language, and status changes are announced to screen readers once.' },
+    ] } },
+    { id: 'patterns', h: 'Who owns each moment', nav: 'Patterns', html: `<p>The principles become patterns that designers, writers and model designers can apply without a meeting.</p>`, grid: { items: [
+      { t: 'First run, empty chat', d: 'UI. Invite one specific action. No feature tour, no "I".' },
+      { t: "Model can't do it", d: 'Model. Say the limit once, then offer the closest thing it can do.' },
+      { t: 'Needs access', d: 'UI, then model. UI states the missing access. The model works around it without claiming access.' },
+      { t: 'Used personal data', d: 'UI. A short, consistent disclosure ("Used Calendar"). The model doesn\'t repeat it.' },
+      { t: 'Long task running', d: 'UI. Neutral progress in plain words. The model speaks when there\'s a result.' },
+      { t: 'Model declined', d: 'Model. It explains in its own voice. The UI shows no error and no retry button.' },
+      { t: 'Real failure', d: 'UI. Plain cause and next step. No codes, no apology loops, no "I".' },
+    ] } },
+    { id: 'source', h: 'One source of truth for both speakers', nav: 'Source of truth', html: `<p>The gate only holds if UI strings and model instructions come from the same record. Each capability or data source gets one entry: the approved term, its current state, the UI copy, what the model is told, and what it must never claim. When the state changes, both sides change together. This is a sketch of the shape, not Gemini's real schema.</p>`, code, codeLabel: 'Example capability record in YAML' },
+    { id: 'passes', h: 'Five seams that pass', nav: 'What passes', html: `<p>I wrote twelve seams to cover the failures that matter most, then labeled each one against the principles. A real set would come from production strings and logged responses, with more than one labeler. These five pass.</p>`, grid: { items: [
+      { t: "Can't set an alarm", d: 'Model: "I can\'t set alarms on this device yet. Here\'s a reminder you can paste into your Clock app." It owns the limit and offers the next best thing.' },
+      { t: 'Used saved info', d: 'UI: "Used your saved info." Model: "Here are five vegetarian dinners that take under 30 minutes." The UI discloses once. The model just helps.' },
+      { t: 'Empty chat', d: 'UI: "Ask about anything, or add a photo or file to start." One clear invitation, no first person.' },
+      { t: 'Screen reader', d: 'Announced once: "Gemini is responding." Then: "Response ready." Not a stream of tokens read aloud.' },
+      { t: 'Report finished', d: 'UI: "Your report on heat pumps is ready." Model: "I couldn\'t open 3 paywalled sources, so they\'re listed at the end." Honest about the gaps.' },
+    ] } },
+    { id: 'fails', h: 'Seven seams that fail', nav: 'What fails', html: `<p>These seven fail, and each one names the principle it breaks. The first two break the gate, so they'd never ship.</p>`, grid: { items: [
+      { t: 'Gate: claims access', d: 'UI: "Calendar isn\'t connected." Model: "I checked your calendar and you\'re free Friday." The model claims access the UI says it doesn\'t have.' },
+      { t: 'Gate: invents a capability', d: 'UI: "File too large. The limit is 100 MB." Model: "Feel free to upload bigger files!"' },
+      { t: 'Error code', d: 'UI: "Error 503: Request failed." Better: "Couldn\'t get a response. Check your connection and try again."' },
+      { t: 'Status says "I"', d: 'UI: "I\'m thinking really hard about this!" Better: "Researching · 12 sources so far".' },
+      { t: 'Two names', d: 'Settings says "Saved info". Model: "I\'ll add that to my memory bank." People wonder if it\'s a different feature.' },
+      { t: 'Refusal as error', d: 'The model declined, but the UI says "Something went wrong. Try again." That invites pointless retries.' },
+      { t: 'Mixed register', d: 'German UI uses formal "Sie", the model uses informal "du" on the same screen. Pick one per locale for both.' },
+    ] } },
+    { id: 'scale', h: 'How it scales across teams and languages', nav: 'Scaling it', html: `<p>A framework that lives in a doc drifts. These four steps keep it in the work, based on how I run voice and terminology for 150+ designers at Microsoft.</p>`, grid: { items: [
+      { t: 'Write it once', d: 'Glossary, principles and capability records live in one repo that product, model design and localization all read.' },
+      { t: 'Lint the strings', d: 'Every UI string is checked for glossary terms, first person and banned patterns before it ships, in every locale.' },
+      { t: 'Eval the model', d: 'Replies at seam moments are scored against the same principles, with an LLM judge tuned to agree with human labelers.' },
+      { t: 'Review the seams', d: 'A short recurring review of new features, focused only on where UI and model meet.' },
+    ] } },
+    { id: 'learn', h: "What I'd want to learn first", nav: 'First weeks', html: `<ul><li>How the model's voice is defined today, and who owns it: model design, product design or both.</li><li>Where UI strings and model instructions already share terms, and where they've drifted.</li><li>Which privacy disclosures are fixed by policy, and which are open to content design.</li><li>How register and address are handled per locale, especially for languages with formal and informal "you".</li></ul>` },
+  ]}
+  closing={{ h: 'About me', p: "I'm a content designer with 10 years at Wix and Microsoft. At Microsoft I wrote the agent skills and agent context that shipped with the Fabric CLI, and I built an LLM-based content tool that 150+ designers use to apply our voice and terminology, checked with evals and human review. At Wix I led UX writing for the developer platform, managed localization into 15+ languages, and was the team's accessibility champion.", links: [
+    { t: 'Portfolio', href: '/' }, { t: 'Accessibility at Wix', href: '/work/wix-accessibility' }, { t: 'LinkedIn', href: 'https://www.linkedin.com/in/jeremydhoover/' } ] }}
+/>

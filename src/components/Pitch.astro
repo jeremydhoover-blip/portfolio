@@ -1,0 +1,91 @@
+---
+// Company page ("pitch"): an unlisted, one-page proposal written for one role at one company.
+// It renders the same case-study markup as src/pages/work/*, so the colour-block middleware
+// (src/theme/puzzle-case.mjs) turns it into the stained-glass layout the case studies use.
+// Add new pages with: node scripts/new-pitch.mjs <slug> "<Company>" "<Role>"
+// Every pitch slug must be listed in src/data/unlisted.ts so it stays out of the sitemap.
+import Base from '../layouts/Base.astro';
+
+interface Item { t: string; d: string }
+interface Section {
+  id: string;
+  h: string;                       // section heading
+  nav?: string;                    // short label for the section links, if h is long
+  html?: string;                   // reading text (trusted HTML written by hand)
+  code?: string;                   // optional code block, shown as plain text
+  codeLabel?: string;              // what the code block is, for screen readers
+  grid?: { cap?: string; capTitle?: string; items: Item[] }; // 2 to 8 numbered items
+}
+interface Props {
+  title: string;                   // browser tab
+  description: string;
+  company: string;
+  role: string;
+  h1: string;
+  lede: string;
+  outcomes: { n: string; l: string }[];   // three short stats or facts
+  glance?: { dt: string; dd: string }[];
+  disclosure?: string;
+  sections: Section[];
+  closing?: { h: string; p: string; links: { t: string; href: string }[] };
+}
+const p = Astro.props;
+const glance = p.glance ?? [
+  { dt: 'For', dd: `${p.company}, ${p.role}` },
+  { dt: 'What this is', dd: 'A one-page proposal written for this role' },
+  { dt: 'By', dd: 'Jeremy Hoover, senior content designer' },
+];
+const closing = p.closing ?? {
+  h: 'About me',
+  p: "I'm a content designer with 10 years at Wix and Microsoft. At Microsoft I wrote the agent skills and agent context that shipped with the Fabric CLI, and I built an LLM-based content tool that 150+ designers use, checked with evals and human review. I made this page with Claude Code to show how I'd approach the work, not just describe it.",
+  links: [
+    { t: 'Portfolio', href: '/' },
+    { t: 'Fabric CLI case study', href: '/work/fabric-cli' },
+    { t: 'LinkedIn', href: 'https://www.linkedin.com/in/jeremydhoover/' },
+  ],
+};
+---
+<Base title={p.title} description={p.description} noindex>
+  <article class="section case-study case-study--pitch">
+    <header class="case-hero">
+      <div class="container case-hero__grid">
+        <div class="case-hero__main">
+          <a href="/" class="back"><span>Jeremy Hoover's portfolio</span></a>
+          <h1>{p.h1}</h1>
+          <p class="lede">{p.lede}</p>
+          <div class="outcomes-strip" aria-label="At a glance">
+            {p.outcomes.map((o) => <div class="outcome"><span class="outcome__num">{o.n}</span><span class="outcome__label">{o.l}</span></div>)}
+          </div>
+        </div>
+        <aside class="glance-card">
+          <dl class="glance">{glance.map((g) => <div><dt>{g.dt}</dt><dd>{g.dd}</dd></div>)}</dl>
+        </aside>
+      </div>
+    </header>
+    <div class="case-body">
+      <div class="container case-shell">
+        <nav class="case-toc" aria-label="Sections"><ul>{p.sections.map((s) => <li><a href={`#${s.id}`}>{s.nav ?? s.h}</a></li>)}</ul></nav>
+        {p.disclosure && <aside class="disclosure"><p>{p.disclosure}</p></aside>}
+        {p.sections.map((s) => (
+          <section id={s.id} class="reading-column content-section">
+            <h2>{s.h}</h2>
+            {s.html && <Fragment set:html={s.html} />}
+            {s.code && <pre class="pitch-code" aria-label={s.codeLabel}><code>{s.code}</code></pre>}
+            {s.grid && (
+              <figure class="evidence-figure">
+                <div class="architecture">
+                  {s.grid.items.map((it, i) => <div class="architecture__item"><span class="architecture__number">{String(i + 1).padStart(2, '0')}</span><h3>{it.t}</h3><p>{it.d}</p></div>)}
+                </div>
+                {s.grid.cap && <figcaption>{s.grid.capTitle && <strong>{s.grid.capTitle}</strong>} {s.grid.cap}</figcaption>}
+              </figure>
+            )}
+          </section>
+        ))}
+        <aside class="inspect-work">
+          <div><h2>{closing.h}</h2><p>{closing.p}</p></div>
+          <div class="inspect-work__actions">{closing.links.map((l) => <a href={l.href} class="btn">{l.t}</a>)}</div>
+        </aside>
+      </div>
+    </div>
+  </article>
+</Base>
