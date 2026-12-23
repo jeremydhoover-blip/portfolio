@@ -6,9 +6,10 @@ import Icon from '../components/Icon.astro';
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = "Jeremy Hoover is a senior content designer for AI. He designs conversation, prompts, agent skills, and content for AI agents and developer tools at Microsoft." } = Astro.props;
+const { title, noindex = false, description = "Jeremy Hoover is a senior content designer for AI. He designs conversation, prompts, agent skills, and content for AI agents and developer tools at Microsoft." } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const favicon = `${base}/favicon.svg?v=5`;
 const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
@@ -73,6 +74,7 @@ const siteLd = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content="Jeremy Hoover: Product, Design, and AI Systems" />
 
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={pageUrl} />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <script type="application/ld+json" set:html={JSON.stringify(personLd)} />

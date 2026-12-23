@@ -13,7 +13,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
 const bg = (e, k) => { e.setAttribute('style', `${e.getAttribute('style') ? e.getAttribute('style') + ';' : ''}background-image:url("${ART[k]}")`); return e; };
 const path = pathname.replace(/\/$/, '').replace(/\.html$/, '').replace(/\/index$/, '');
-const page = path === '' ? 'home' : path.startsWith('/work/') ? 'case' : path.startsWith('/about') ? 'about' : 'other';
+const page = path === '' ? 'home' : path.startsWith('/work/') ? 'case' : path.startsWith('/about') ? 'about' : document.querySelector('article.case-study') ? 'case' : 'other';
 document.body.classList.add('cb', 'cb-' + page);
 const logo = $('.nav__logo');
   if (logo && !$('.cb-tag')) {

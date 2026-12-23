@@ -1172,3 +1172,7 @@ html body.cb-home .pz .pz-built > p:last-child { margin-top: auto !important; }
   html body.cb-home .pz .pz-built__facts { margin-top: 18px !important; align-self: start; }
   html body.cb-home .pz .pz-built > p:last-child { margin-top: 24px !important; align-self: end; }
 }
+
+/* Company pages (src/components/Pitch.astro): code blocks inside a reading piece */
+html body.pz-casepage .pz .pzc-prose pre { background: #141414; color: #f6efe2; border-radius: 0; border: 3px solid #141414; padding: 18px 20px; font: 13.5px/1.55 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; max-width: 100%; }
+html body.pz-casepage .pz .pzc-prose pre code { background: none; color: inherit; padding: 0; font: inherit; }
