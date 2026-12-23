@@ -1,0 +1,97 @@
+---
+import ShipIt from '../../layouts/ShipIt.astro';
+import Pres from '../../components/shipit/Pres.astro';
+import { ASSET, BASE } from '../../data/shipit';
+const A = `${ASSET}/img/announcer`;
+const views = [
+  ['front', 'Front', 'Mic up, smile on. His default for intros and sign-offs.', 'The Announcer from the front, smiling, holding a microphone'],
+  ['threequarter', 'Three-quarter', 'Interviews. He turns toward the racer but keeps the mic in shot.', 'The Announcer turned three-quarters to the right'],
+  ['side', 'Side', 'Walk-and-talks down pit row.', 'The Announcer in profile, facing right'],
+  ['back', 'Back', 'Walking off after the sign-off. The silver quiff gives him away.', 'The Announcer from behind'],
+  ['silhouette', 'Silhouette', 'Quiff, square head, boxy suit and mic. He has to read as a black shape.', 'The Announcer as a solid black silhouette'],
+];
+const faces = [
+  ['neutral', 'On air', 'Most of the show.'],
+  ['triumph', 'Big finish', 'Winners, launches, anything with confetti.'],
+  ['smug', 'Called it', 'When a racer does exactly what he said they would.'],
+  ['panic', 'Live TV', 'When the plan falls apart on camera. The smile stays.'],
+];
+const pal = [['Suit', '#1f3b73'], ['Tie', '#ff4fa3'], ['Mic flag', '#ffd23f'], ['Hair', '#e4e1d8'], ['Skin', '#e3b48c'], ['Trousers', '#3a3448'], ['Ink', '#1d1a2b']];
+const lines = ['Meet the racers!', 'Pixel Pete, Product Designer!', 'And watching from the shadows… Middle Manager Murk!', 'Racers… start your deploys!', 'And they’re OFF!', 'Well… most of them.'];
+---
+<ShipIt title="The Announcer | The Ship-It 500" description="The voice of The Ship-It 500 and host of Lap Tops All Access: his look, his voice and how to write for him." section="drivers" share="drivers" shareAlt="The Ship-It 500 racers">
+  <div class="lt-wrap lt-pagehead">
+    <span class="lt-chip">On the broadcast</span>
+    <h1 class="lt-h1" style="margin-top:14px">The Announcer</h1>
+    <p class="lt-lede">The voice of every race, and now the host of Lap Tops All Access. He’s thrilled about everything, including the things that are going badly.</p>
+  </div>
+
+  <div class="lt-wrap lt-sec lt-stack">
+    <section class="lt-box" aria-labelledby="h-views">
+      <div class="lt-boxh"><h2 id="h-views">Turnaround</h2><span>Full body, standing</span></div>
+      <ul class="lt-boxb lt-turn">{views.map(([k, n, cap, alt]) => <li><figure><div class="lt-turn__img"><img src={`${A}/${k}.png`} alt={alt} width="600" height="760" loading="lazy" /></div><figcaption><b>{n}.</b> {cap}</figcaption></figure></li>)}</ul>
+    </section>
+
+    <section class="lt-box" aria-labelledby="h-faces">
+      <div class="lt-boxh"><h2 id="h-faces">Expressions</h2></div>
+      <ul class="lt-boxb lt-faces">{faces.map(([k, n, cap]) => <li><figure><img src={`${A}/${k}.png`} alt="" width="400" height="400" loading="lazy" /><figcaption><b>{n}</b><span>{cap}</span></figcaption></figure></li>)}</ul>
+    </section>
+
+    <div class="lt-grid2 lt-grid2--half">
+      <section class="lt-box" aria-labelledby="h-vibe">
+        <div class="lt-boxh"><h2 id="h-vibe">Vibe</h2></div>
+        <div class="lt-boxb lt-prose">
+          <p>A bright 90s magazine-show host who wandered into a pit lane. Big smile, sharp suit, mic always in hand.</p>
+          <p>He treats every disaster like a highlight. The racers are the joke. He’s the one who sells it.</p>
+          <p><Pres what="Lap Tops All Access," /></p>
+        </div>
+      </section>
+      <section class="lt-box" aria-labelledby="h-pal">
+        <div class="lt-boxh"><h2 id="h-pal">Palette</h2></div>
+        <ul class="lt-boxb lt-swatches">{pal.map(([n, v]) => <li class="lt-sw" style={`--v:${v}`}><i></i><span>{n}<br /><code>{v}</code></span></li>)}</ul>
+      </section>
+    </div>
+
+    <section class="lt-box" aria-labelledby="h-voice">
+      <div class="lt-boxh"><h2 id="h-voice">Voice and tone</h2><span>How to write for him</span></div>
+      <div class="lt-boxb lt-grid2 lt-grid2--half">
+        <div class="lt-prose">
+          <h3 class="lt-cond lt-h3">His voice</h3>
+          <p>A big, warm game-show voice, the same one from the trailer. Fast and bright on intros, then a short beat before the punchline.</p>
+          <h3 class="lt-cond lt-h3">Principles</h3>
+          <ul class="lt-list">
+            <li><b>Hype first.</b> Every racer gets the full intro: name, then job, then an exclamation mark.</li>
+            <li><b>Never mean.</b> He doesn’t mock anyone. The facts do that for him.</li>
+            <li><b>Let the pause land it.</b> Say the big line, wait a beat, then undercut it.</li>
+            <li><b>Short and serious on All Access.</b> One question at a time, asked like it’s the evening news.</li>
+            <li><b>Racing words, software meanings.</b> Racers start their deploys, not their engines.</li>
+          </ul>
+        </div>
+        <div class="lt-prose">
+          <h3 class="lt-cond lt-h3">Lines from the show</h3>
+          <ul class="lt-quotes">{lines.map((l) => <li>“{l}”</li>)}</ul>
+          <h3 class="lt-cond lt-h3">Do and don’t</h3>
+          <ul class="lt-list">
+            <li><b>Do</b> keep lines under about ten words.</li>
+            <li><b>Do</b> use the racer’s full name the first time.</li>
+            <li><b>Don’t</b> explain the joke after the pause.</li>
+            <li><b>Don’t</b> use real companies, products or people.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="lt-box" aria-labelledby="h-rules">
+      <div class="lt-boxh"><h2 id="h-rules">Design rules</h2></div>
+      <ul class="lt-boxb lt-list lt-list--pad">
+        <li>The mic is always in his front hand, with the yellow Lap Tops Racing flag facing out.</li>
+        <li>Navy suit and pink tie in every scene, so you can spot him in a crowd shot.</li>
+        <li>Square head and silver quiff. No glasses and no hat.</li>
+        <li>Flat color and a thick ink outline, the same as the racers.</li>
+        <li>He’s drawn from the same model as the show, so the site and the videos always match.</li>
+      </ul>
+    </section>
+
+    <p><a class="lt-link" href={`${BASE}/drivers/`}>Meet the racers</a></p>
+  </div>
+</ShipIt>

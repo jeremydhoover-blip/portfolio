@@ -424,3 +424,22 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-lead p { max-width: 30ch; }
 @media (min-width: 1001px) { .lt-lead__art { width: 48%; max-width: 370px; } }
 @media (min-width: 621px) and (max-width: 1000px) { .lt-lead__art { width: 40%; } }
+
+/* The Announcer page */
+.lt-turn { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; list-style: none; }
+.lt-turn__img { background: #2bb3a7; border: var(--rule); }
+.lt-turn__img img { width: 100%; height: auto; display: block; }
+.lt-turn li:last-child .lt-turn__img { background: var(--W); }
+.lt-turn figcaption, .lt-faces figcaption { font-size: 14px; line-height: 1.4; margin-top: 8px; }
+.lt-faces { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; list-style: none; }
+.lt-faces img { width: 100%; height: auto; display: block; background: #2bb3a7; border: var(--rule); }
+.lt-faces figcaption b { display: block; font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: 20px; }
+.lt-prose > * + * { margin-top: 12px; }
+.lt-h3 { font-size: 22px; }
+.lt-list { list-style: disc; padding-left: 22px; display: grid; gap: 8px; }
+.lt-list--pad { padding-left: 40px; }
+.lt-quotes { list-style: none; display: grid; gap: 6px; font-family: var(--cond); font-style: italic; font-size: 22px; }
+.lt-annbox { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; }
+.lt-annbox img { width: 110px; height: auto; background: #2bb3a7; border: var(--rule); }
+@media (max-width: 900px) { .lt-turn { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .lt-turn, .lt-faces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

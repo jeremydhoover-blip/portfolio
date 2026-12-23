@@ -15,7 +15,7 @@ const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
 const all = [
   ['home', 'Home', `${BASE}/`], ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`],
   ['drivers', 'Drivers', `${BASE}/drivers/`], ['stats', 'Stats', `${BASE}/stats/`], ['news', 'News', `${BASE}/news/`],
-  ['watch', 'Watch', `${BASE}/watch/`], ['design', 'Design system', `${BASE}/design-system/`],
+  ['watch', 'Watch', `${BASE}/watch/`], ['announcer', 'The Announcer', `${BASE}/announcer/`], ['design', 'Design system', `${BASE}/design-system/`],
 ];
 const nav = all.filter(([k]) => ['standings', 'schedule', 'drivers', 'news', 'watch'].includes(k));
 ---
