@@ -1,0 +1,70 @@
+---
+// Work sample for Anthropic's Copywriter, Web role: Jeremy's approach to copywriting.
+// Draft copy written from Jeremy's portfolio for him to review and rewrite in his own voice
+// (Anthropic's candidate AI guidance asks applicants to write their own first draft).
+import Pitch from '../components/Pitch.astro';
+---
+<Pitch
+  title="Welcome: my approach to copywriting, for Anthropic | Jeremy Hoover"
+  description="A work sample for Anthropic's Copywriter, Web role that shows how Jeremy Hoover approaches copywriting, from structure to the button label."
+  company="Anthropic"
+  role="Copywriter, Web"
+  h1="Welcome. Here's how I approach copywriting."
+  lede="This is a work sample for the Copywriter, Web role. It shows how I work: I start from what the reader needs, give it a clear structure, and keep the voice intact down to the button label. The examples come from ten years of writing for websites, marketing, products and docs."
+  outcomes={[
+    { n: '10 years', l: 'Writing for websites, marketing, products and docs' },
+    { n: '15+ languages', l: 'Copy I managed through localization at Wix' },
+    { n: '150+ designers', l: 'Use the voice and terminology agent I built' },
+  ]}
+  glance={[
+    { dt: 'For', dd: 'Anthropic, Copywriter, Web' },
+    { dt: 'What this is', dd: 'A short tour of how I write, with examples' },
+    { dt: 'By', dd: 'Jeremy Hoover, content designer and UX writer' },
+  ]}
+  disclosure="The interface examples on this page are made up for this sample. None of them are quoted from anthropic.com or claude.com, and this is my own page, not an Anthropic one."
+  sections={[
+    { id: 'approach', h: 'Six habits behind everything I write', nav: 'My approach', html: `<p>Whether it's a landing page, an error message or a docs page, I work the same way. The reader is busy, they'll notice if something is wrong, and they'll leave if they can't find what they came for.</p>`, grid: { items: [
+      { t: 'Start with the reader', d: 'Before I write a word, I work out who is reading, what they already know and what they need first.' },
+      { t: 'Structure before sentences', d: 'I outline the page and agree the order with design. Good structure does half the writing.' },
+      { t: 'Plain words, kept precise', d: 'Dense material can be clear without losing its nuance. I cut jargon, not meaning.' },
+      { t: 'One voice, down to the button', d: 'Headlines, menus, tooltips and errors should sound like the same writer wrote them.' },
+      { t: 'Evidence over adjectives', d: 'A claim points to something real: a number, a source, a shipped result. No hype words.' },
+      { t: 'Test it with readers', d: 'Usability sessions, A/B tests and site data tell me where the copy works and where it does not.' },
+    ] } },
+    { id: 'range', h: 'Where I have written', nav: 'Range', html: `<p>I have moved between content types for my whole career, which is why I am comfortable switching between a brand headline and a filter label on the same day.</p>`, grid: { items: [
+      { t: 'Websites', d: 'At Natural Intelligence I wrote, edited and managed content across several comparison and review sites, using search data to decide what to publish and update.' },
+      { t: 'Marketing and campaigns', d: 'I joined Wix as a marketing writer and worked with marketing on major campaigns before moving into product.' },
+      { t: 'Product and UX writing', d: 'I led UX writing for Wix Code, and now own content design for developer tools in Microsoft Fabric, from onboarding to error states.' },
+      { t: 'Technical documentation', d: 'I have written docs and knowledge base content, and kept product, marketing and docs giving customers the same answer.' },
+      { t: 'Writing for AI', d: 'I wrote the agent skills and context that shipped with the Fabric CLI, so AI assistants use the product correctly.' },
+      { t: 'Research and editorial', d: 'I run contentdesignreport.com, original research on the content design field with its own dashboard, and write for UX Content Collective.' },
+    ] } },
+    { id: 'headlines', h: 'Headlines I have shipped', nav: 'Headlines', html: `<p>The case study titles on my portfolio follow one rule: a single sentence that says what I did, with the proof right under it. A few of them:</p><ul><li><strong>I built the AI skills that shipped with Fabric CLI</strong>, with "36 files in my main AI assets pull request" underneath.</li><li><strong>I took Wix's first accessibility checker from idea to product</strong>, with "The demo led to funding and a product team."</li><li><strong>I turned a requirements maze into an agent that starts from your PRD</strong>, with "Winner, Best Use of AI."</li><li><strong>I build the repos our teams use to design with AI</strong>, with "Required: the standard way our designers prototype."</li></ul><p>Each one names the result, uses the reader's words and avoids adjectives. The line underneath does the convincing.</p>` },
+    { id: 'small-words', h: 'The voice in the smallest places', nav: 'Interface copy', html: `<p>A site's voice is tested less by its headlines than by its filters, empty states, chart labels and errors. Here is a generic version of each, and how I would write it.</p>`, grid: { items: [
+      { t: 'Link: "Read more"', d: 'Read the full report (PDF, 32 pages). It says where the link goes and what the reader will get, and four of them in a row no longer sound the same to a screen reader.' },
+      { t: 'Download: "Click here"', d: 'Download the data (CSV, 2 MB). Format and size up front, so a reader on a phone knows what they are opening.' },
+      { t: 'Filter: "Category"', d: 'Topic. It names what readers are choosing between in their words, not the CMS\'s.' },
+      { t: 'Empty state: "No results found"', d: 'Nothing on this topic yet. Try another topic or see everything. It explains the gap and offers a way out.' },
+      { t: 'Chart label: "% change YoY"', d: 'Change since last year. Plain words in the label, with the precise definition in a note under the chart.' },
+      { t: 'Source: "Internal data"', d: 'Source: our analysis of 1 million anonymized conversations, January to June. Specific enough for a journalist to cite.' },
+      { t: 'Form error: "Invalid input"', d: 'Enter an email address, like name@example.com. It says how to fix the problem without blaming the reader.' },
+      { t: 'Page error: "404 Not Found"', d: 'We couldn\'t find that page. It may have moved when we reorganized the site. Then a search box and a link home.' },
+    ] } },
+    { id: 'process', h: 'How I take a page from brief to live', nav: 'Process', html: `<p>Most of my work is with designers and engineers in the same files, so content and layout grow up together instead of copy being poured in at the end.</p>`, grid: { items: [
+      { t: 'Map the readers', d: 'List who arrives, from where, and what each of them needs first.' },
+      { t: 'Outline in the wireframe', d: 'Agree the order and hierarchy with design before anyone polishes a sentence.' },
+      { t: 'Write the whole page', d: 'Headline to button label, in the shared voice, with sources from the experts.' },
+      { t: 'Review with experts', d: 'Take it through subject, editorial and legal review, and keep it readable on the way.' },
+      { t: 'Ship and measure', d: 'Watch search, site data and reader feedback, then fix what is not working.' },
+    ] } },
+    { id: 'claude', h: 'How I use Claude in my work', nav: 'Using Claude', html: `<p>I write the words, and I make the calls on structure and voice. I use Claude every day for the slow work around the writing.</p>`, grid: { items: [
+      { t: 'Audit', d: 'Inventory every title, label and link in a section of a site, so duplicates and gaps show up in an afternoon.' },
+      { t: 'Check', d: 'Turn voice and terminology rules into checks. My content-design agent at Microsoft does this for 150+ designers.' },
+      { t: 'Reader test', d: 'Give a fresh session only the page and ask what it says and what to do next. If it gets that wrong, a busy reader might too.' },
+      { t: 'Build', d: 'I built this page with Claude Code, from the layout to the quality checks, the same way I build prototypes at work.' },
+    ] } },
+    { id: 'learn', h: "What I'd want to learn first", nav: 'First weeks', html: `<ul><li>Which pages on anthropic.com and claude.com readers arrive at most, and where they leave.</li><li>How the copy team describes its shared voice, and which parts live only in people's heads.</li><li>How a page moves through expert, editorial and legal review today, and where content design can join earlier.</li><li>Where anthropic.com and claude.com should share patterns, and where they should differ.</li></ul>` },
+  ]}
+  closing={{ h: 'About me', p: "I'm a content designer and UX writer with 10 years of writing for the web. I started in history and journalism, wrote and managed content for comparison websites, joined Wix as a marketing writer and became lead UX writer for its developer platform. Today I design content for AI and developer tools at Microsoft. I made this page with Claude Code; the words and decisions are mine.", links: [
+    { t: 'Portfolio', href: '/' }, { t: 'Content Design Report', href: 'https://contentdesignreport.com' }, { t: 'LinkedIn', href: 'https://www.linkedin.com/in/jeremydhoover/' } ] }}
+/>
