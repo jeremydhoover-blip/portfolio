@@ -26,7 +26,7 @@ import Pitch from '../components/Pitch.astro';
   sections={[
     { id: 'journey', h: 'Today the customer explains it three times', nav: 'Today vs north star', html: `<p>The usual canceled-flight journey automates each step but keeps the old process: an email says the flight is canceled, the app lists flights with no seat held, a chatbot asks for the booking code again, then a phone queue, then an agent who asks what happened.</p><p><strong>The north star:</strong> the AI Agent already knows the booking, the cancellation and the open seats, so it acts first and the customer only decides. The notice arrives with a seat already held. One tap keeps it. Bags, seat and loyalty status move with the booking, the new boarding pass lands in the same thread, and a person steps in only for what needs one.</p>` },
     { id: 'phases', h: 'Getting there in three phases', nav: 'Phases', html: `<p>Each phase stands on its own, so customers get value before the north star is fully built.</p>`, grid: { items: [
-      { t: 'Rebook, same cabin', d: 'Notice with a held seat on the next flight. Keep it or see two others. A live agent for everything else.' },
+      { t: 'Rebook in the same cabin', d: 'Notice with a held seat on the next flight. Keep it or see two others. A live agent for everything else.' },
       { t: 'Everything moves with you', d: 'Bags, seats, special service requests and loyalty status move automatically. Vouchers where policy allows.' },
       { t: 'Before the customer knows', d: 'A proactive SMS or app message as soon as a cancellation is likely, with options ready. Voice for people who call anyway.' },
     ] } },
@@ -34,22 +34,22 @@ import Pitch from '../components/Pitch.astro';
     { id: 'conversations', h: 'Four sample conversations', nav: 'Sample conversations', html: `<p>Most demos only show the happy path. Here are all four, with the reason behind each design choice.</p>
 <h3>1. Happy path (in-app chat)</h3>
 <p><strong>Agent:</strong> Hi Dana. Your 7:40 am flight to Denver, FA 218, is canceled because of a storm. I'm sorry.<br><strong>Agent:</strong> I've held seats 14C and 14D on the 11:15 am flight, FA 224, for both of you. Same cabin, nonstop.<br><em>[Keep these seats] [See other flights] [Talk to someone]</em><br><strong>Dana:</strong> Keep these seats<br><strong>Agent:</strong> Done. You're both on FA 224 at 11:15 am. Your bags move with you, and your new boarding passes are in the app. Nothing else on your booking changed.</p>
-<p><em>Why:</em> the agent writes first because it already knows. It holds a seat before asking, so the first message is an answer, not a search. It ends by saying what didn't change, which answers the worry about bags and seats.</p>
+<p><em>Why:</em> the agent writes first because it already knows. It holds a seat before asking, so the first message already has an answer. It ends by saying what didn't change, which answers the worry about bags and seats.</p>
 <h3>2. Alternate path</h3>
 <p><strong>Dana:</strong> 11:15 is too early for us. Can we go tomorrow morning instead? And I paid for extra legroom on the canceled flight.<br><strong>Agent:</strong> I can help with both. First, flights tomorrow morning: <em>[7:40 am, nonstop] [9:05 am, nonstop] [See more]</em><br><strong>Dana:</strong> 9:05<br><strong>Agent:</strong> To confirm: move both of you to FA 230 tomorrow at 9:05 am, seats 12A and 12B with extra legroom. Shall I do that?<br><strong>Dana:</strong> Yes<br><strong>Agent:</strong> Done. Now the legroom: the $45 you paid goes back to your card, and the new seats are included at no charge.</p>
 <p><em>Why:</em> two asks in one message get handled in order, and the agent goes back to the second without being asked. It confirms in one sentence before changing a booking. In a real build every fee comes from the policy tool.</p>
 <h3>3. Error recovery</h3>
 <p><strong>Dana:</strong> Keep these seats<br><strong>Agent:</strong> I couldn't confirm those seats just now. Nothing on your booking has changed yet. I'm trying again.<br><strong>Agent:</strong> The 11:15 am flight just filled up. The next nonstop is at 1:30 pm, FA 226, with two seats together in row 9. Want those?<br><em>[Yes, book them] [See other flights] [Talk to someone]</em></p>
-<p><em>Why:</em> the first thing the customer hears is that nothing changed, which stops them refreshing or calling. The retry is a deterministic step, not something the model improvises, and the way to a person stays open.</p>
+<p><em>Why:</em> the first thing the customer hears is that nothing changed, which stops them refreshing or calling. The retry is a fixed rule that the model doesn't improvise, and the way to a person stays open.</p>
 <h3>4. Handoff to a person</h3>
 <p><strong>Dana:</strong> We'll take the 11:15. My mom needs a wheelchair at Denver though.<br><strong>Agent:</strong> You're both on FA 224 at 11:15 am. For the wheelchair, I'll connect you with our accessibility team so it's set up properly. It's about 3 minutes. I've shared your booking and what you need, so you won't have to explain it again.</p>
 <p><em>Why:</em> accessibility and medical requests go to a person by policy. The agent finishes the part it can do first, then says who is next, how long it takes, and that the customer won't repeat themselves.</p>` },
-    { id: 'channels', h: 'How the same message changes in chat, SMS and voice', nav: 'Chat, SMS, voice', html: `<p>The offer of a new seat, written for each channel. The facts stay the same; length, structure and timing change.</p>`, grid: { items: [
+    { id: 'channels', h: 'How the same message changes in chat, SMS and voice', nav: 'Chat, SMS, voice', html: `<p>The offer of a new seat, written for each channel. The facts stay the same, and the length, structure and timing change.</p>`, grid: { items: [
       { t: 'Chat', d: '"I\'ve held seats 14C and 14D on the 11:15 am flight, FA 224, for both of you. Same cabin, nonstop." Room for detail, quick replies for the likely answers, a person one tap away.' },
       { t: 'SMS', d: '"Fernway Air: FA 218 to Denver is canceled (storm). 2 seats held on FA 224 at 11:15am. Reply KEEP, OPTIONS or AGENT." One message that makes sense on a lock screen, brand first, one-word replies.' },
       { t: 'Voice', d: '"Your 7:40 flight was canceled because of the storm. I\'ve held two seats on the next nonstop, at eleven fifteen. Do you want to keep them? You can also say other flights, or agent." Short turns, times said the way people say them, options at the end so barge-in works.' },
     ] } },
-    { id: 'instructions', h: "The agent's instructions and guardrails", nav: 'Guardrails', html: `<p>An excerpt of the instructions I'd write for the rebooking agent. Deterministic rules handle anything that changes a booking; the model handles the wording.</p>`, codeLabel: 'Agent instructions excerpt', code: `Role: You help Fernway Air customers whose flight was canceled or delayed.
+    { id: 'instructions', h: "The agent's instructions and guardrails", nav: 'Guardrails', html: `<p>An excerpt of the instructions I'd write for the rebooking agent. Fixed rules handle anything that changes a booking, and the model handles the wording.</p>`, codeLabel: 'Agent instructions excerpt', code: `Role: You help Fernway Air customers whose flight was canceled or delayed.
 
 Always
 - Use only booking, flight and seat data returned by tools. Never state a
@@ -72,7 +72,7 @@ Hand off to a live agent when
 - A booking change fails twice.
 Send the summary, steps tried and reason with every handoff.` },
     { id: 'handoff', h: 'What the live agent sees', nav: 'Handoff summary', html: `<p>The customer should never repeat themselves, so the handoff carries a short case summary (sample data):</p><ul><li><strong>Customer:</strong> Gold member, booking K7Q2LM, 2 travelers</li><li><strong>What happened:</strong> FA 218 canceled (weather). Rebooked to FA 224 at 11:15 am, seats 14C and 14D.</li><li><strong>Asked for:</strong> Wheelchair assistance at Denver for one traveler</li><li><strong>Why handed off:</strong> Medical and accessibility requests go to a person by policy</li><li><strong>Sentiment:</strong> Calm, in a hurry</li></ul>` },
-    { id: 'measure', h: "How I'd know it's working", nav: 'Measurement', html: `<p>I'd agree these with the client before launch and review them with analytics every week. The targets are hypotheses to test, not results.</p>`, grid: { items: [
+    { id: 'measure', h: "How I'd know it's working", nav: 'Measurement', html: `<p>I'd agree these with the client before launch and review them with analytics every week. The targets are hypotheses to test. They aren't results.</p>`, grid: { items: [
       { t: 'Containment', d: 'Canceled-flight conversations resolved without a person, not counting handoffs policy requires. Start: 60% in phase 1.' },
       { t: 'Abandonment by step', d: 'Where customers leave, especially right after the seat offer. Start: under 10% there.' },
       { t: 'Offer acceptance', d: 'How often the held seat is kept. Start: over 50%.' },
@@ -82,7 +82,7 @@ Send the summary, steps tried and reason with every handoff.` },
     ] }, },
     { id: 'iterate', h: 'How a finding becomes a design change', nav: 'Iteration', html: `<p>An example with an invented finding. <strong>If</strong> abandonment is high right after the seat offer, transcripts would show whether customers are checking other flights themselves. <strong>Then</strong> I'd test showing the held seat plus two alternatives in the first message. <strong>Measured by</strong> abandonment at that step, offer acceptance and time to a new boarding pass, comparing similar disruption days.</p><p>No experience is finished. As the AI Agent gets better at reasoning, I'd go back and remove steps that only exist because of old limits.</p>` },
     { id: 'patterns', h: 'Reusable conversation patterns', nav: 'Patterns', html: `<p>Each one came out of this journey and works for others too. I'd add them to the shared pattern library.</p>`, grid: { items: [
-      { t: 'Act, then ask', d: 'Do the safe, reversible thing first (hold a seat) and offer it as the answer.' },
+      { t: 'Act first, then ask', d: 'Do the safe, reversible thing first (hold a seat) and offer it as the answer.' },
       { t: 'Confirm before it\'s permanent', d: 'One sentence that restates the change, then wait for yes.' },
       { t: 'Say what didn\'t change', d: 'After any change, list what stayed the same.' },
       { t: 'Fail out loud', d: 'When a tool fails, say nothing changed, retry once, then offer the next option.' },
@@ -95,6 +95,6 @@ Send the summary, steps tried and reason with every handoff.` },
       { t: 'Many languages and channels', d: 'At Wix I led Wix Code content and coordinated localization for 15+ languages. I now teach the Technical Content Designer program at UX Content Collective.' },
     ] } },
   ]}
-  closing={{ h: 'About me', p: "I'm a senior content designer at Microsoft, working on AI agents and developer tools since 2022, after four years as a UX writer at Wix. I design how AI talks to people and write the instructions behind it. I made this page with Claude Code to show how I'd approach the work, not just describe it.", links: [
+  closing={{ h: 'About me', p: "I'm a senior content designer at Microsoft, working on AI agents and developer tools since 2022, after four years as a UX writer at Wix. I design how AI talks to people and write the instructions behind it. I made this page with Claude Code to show how I'd do the work.", links: [
     { t: 'Portfolio', href: '/' }, { t: 'PRD agent case study', href: '/work/hackathon' }, { t: 'LinkedIn', href: 'https://www.linkedin.com/in/jeremydhoover/' } ] }}
 />
