@@ -424,3 +424,16 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-lead p { max-width: 30ch; }
 @media (min-width: 1001px) { .lt-lead__art { width: 48%; max-width: 370px; } }
 @media (min-width: 621px) and (max-width: 1000px) { .lt-lead__art { width: 40%; } }
+
+/* Lap Tops All Access: interview Shorts on racer pages, the Watch page and home */
+.lt-debsoon { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; background: #1f1f1f; padding: 16px; }
+.lt-debsoon img { width: 120px; height: auto; }
+.lt-debsoon b { font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: 22px; color: var(--Y); }
+.lt-deblist { list-style: none; margin: 0; padding: 0; }
+.lt-deblist li + li { border-top: 1px solid var(--line); }
+.lt-deblist a, .lt-deblist .lt-debrow { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 16px; min-height: 44px; text-decoration: none; color: inherit; }
+.lt-deblist a:hover { background: var(--zebra); }
+.lt-deblist img { width: 56px; height: 56px; object-fit: cover; object-position: top; background: var(--c, var(--C)); border: 2px solid var(--K); }
+.lt-deblist b { display: block; }
+@media (max-width: 420px) { .lt-deblist a, .lt-deblist .lt-debrow { grid-template-columns: 48px 1fr; } .lt-deblist img { width: 48px; height: 48px; } .lt-deblist .lt-chip { grid-column: 2; justify-self: start; } }
+@media (max-width: 760px) { .lt-tabs { flex-wrap: wrap; overflow: visible; border-bottom: 0; } .lt-tabs a { margin-bottom: -3px; border-bottom: var(--rule); } }
