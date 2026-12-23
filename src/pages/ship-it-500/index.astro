@@ -9,7 +9,7 @@ import Card from '../../components/shipit/Card.astro';
 import Sign from '../../components/shipit/Sign.astro';
 import NewsCard from '../../components/shipit/NewsCard.astro';
 import Who from '../../components/shipit/Who.astro';
-import { BASE, ASSET, BY, LAST, NEXT, NEWS, SEASON, STANDINGS, DRIVERS, DEBRIEFS, isOut, img, legPts, mostLed, panel } from '../../data/shipit';
+import { BASE, ASSET, BY, LAST, NEXT, NEWS, SEASON, STANDINGS, DRIVERS, INTERVIEWS, isOut, img, legPts, mostLed, panel } from '../../data/shipit';
 
 const lead = NEWS[0];
 const w = BY[lead.art[0]];
@@ -20,7 +20,7 @@ const leaders = [
   ['Average finish', [...STANDINGS].sort((a, b) => a.avg - b.avg)[0], 'avg'],
 ] as const;
 const crash = LAST.crash!;
-const deb = DEBRIEFS.filter(isOut).sort((a, b) => b.date.localeCompare(a.date))[0];
+const deb = INTERVIEWS.filter(isOut).sort((a, b) => b.date.localeCompare(a.date))[0];
 ---
 <ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software." section="home">
   <div class="lt-wrap">
@@ -89,8 +89,8 @@ const deb = DEBRIEFS.filter(isOut).sort((a, b) => b.date.localeCompare(a.date))[
         </section>
         {deb && (
           <section class="lt-box" aria-labelledby="h-deb-home">
-            <div class="lt-boxh"><h2 id="h-deb-home">New from The Debrief</h2><a href={`${BASE}/watch/#h-debrief`}>All interviews</a></div>
-            <ul class="lt-deblist"><li><a href={`${BASE}/drivers/${deb.id}/debrief/`}><img src={img(deb.id, 'neutral')} alt="" width="56" height="56" loading="lazy" style={`--c:${BY[deb.id].color}`} /><span><b>{BY[deb.id].name}</b><span class="lt-small lt-muted">{deb.blurb}</span></span><span class="lt-chip">Watch</span></a></li></ul>
+            <div class="lt-boxh"><h2 id="h-deb-home">New from Lap Tops All Access</h2><a href={`${BASE}/watch/#h-allaccess`}>All interviews</a></div>
+            <ul class="lt-deblist"><li><a href={`${BASE}/drivers/${deb.id}/all-access/`}><img src={img(deb.id, 'neutral')} alt="" width="56" height="56" loading="lazy" style={`--c:${BY[deb.id].color}`} /><span><b>{BY[deb.id].name}</b><span class="lt-small lt-muted">{deb.blurb}</span></span><span class="lt-chip">Watch</span></a></li></ul>
           </section>
         )}
         <section class="lt-box" aria-labelledby="h-crash">

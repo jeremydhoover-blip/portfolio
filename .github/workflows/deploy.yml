@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild at 3 PM Israel (13:00 UTC) so each Ship-It 500 Debrief goes live on its release day.
+  # Daily rebuild at 3 PM Israel (13:00 UTC) so each Ship-It 500 All Access interview goes live on its release day.
   schedule:
     - cron: '0 13 * * *'
 
