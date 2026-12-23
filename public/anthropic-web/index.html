@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32">
 <title>Policy pages that work at a glance and in depth</title>
-<meta name="claude:search" content="A one-page content design work sample for a web copywriter role. It shows reader needs, a toggle between a summary and an in-depth version of a made-up policy paper, a filterable table of interface copy rewrites, naming rules and a short workflow for using AI in writing. Deep blue hero with a page wireframe, white and cream bands.">
+<meta name="claude:search" content="A one-page content design work sample for a web copywriter role, shown as a design with numbered copy placeholders. It has reader cards, a toggle between a summary and an in-depth version of a made-up policy paper, a filterable table of interface copy rewrites, naming rules and a short AI workflow. Deep blue hero with a page wireframe, white and cream bands.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -107,20 +107,27 @@ th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px sol
 th{font-family:"Space Grotesk",sans-serif;font-size:14px;color:var(--mut);font-weight:600}
 td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
 @media(max-width:700px){table,thead,tbody,tr,th,td{display:block}thead{display:none}td{border:0;padding:4px 0}tr{border-bottom:1px solid var(--line);padding:10px 0;display:block}td::before{content:attr(data-h);display:block;font-size:12px;color:var(--mut);font-weight:600}}
+.ph{display:inline;background:repeating-linear-gradient(135deg,rgba(246,211,101,.35) 0 8px,rgba(246,211,101,.2) 8px 16px);outline:1.5px dashed #c9a227;border-radius:6px;padding:1px 6px;font-style:normal}
+.ph b{font:700 11px/1 ui-monospace,Menlo,monospace;background:#141726;color:#f6d365;border-radius:4px;padding:2px 5px;margin-right:6px;vertical-align:2px}
+.ph i{font-style:normal;opacity:.7;font-size:.85em}
+h1 .ph,h2 .ph,h3 .ph{font-size:.62em;line-height:1.5;font-family:Inter,sans-serif;font-weight:600}
+.hero .ph{color:#141726}
+.me .ph{color:#eef0f7;outline-color:#f6d365}
+p.phb{display:block}
 </style>
 </head>
 <body>
 
-<div class="draft" role="note">Draft for Jeremy. The structure and research are in place; every headline and line of copy here is a placeholder for Jeremy to rewrite in his own words. Remove this bar before sharing.</div>
+<div class="draft" role="note">Design preview with copy placeholders. Each yellow box is numbered (P1, P2…) and says what that spot needs to do and roughly how long it should be. Jeremy writes the copy; remove this bar before sharing.</div>
 
 <header class="band hero">
  <div class="in">
   <div>
-   <h1>Policy pages that work at a glance and in depth</h1>
-   <p style="margin-top:18px">A work sample for the Copywriter, Web role at Anthropic. It shows how I'd structure a policy page so a policymaker gets the point in ten seconds and a researcher can still find every footnote, plus the interface copy patterns and naming rules that keep many writers consistent.</p>
-   <p class="by">By Jeremy Hoover, content designer · <a href="https://jeremyhoover.ai">jeremyhoover.ai</a> · My own sample, not an Anthropic page</p>
+   <h1><span class="ph"><b>P1</b>Headline: the one claim this page makes about policy pages for busy readers <i>(5 to 9 words)</i></span></h1>
+   <p style="margin-top:18px"><span class="ph"><b>P2</b>Intro: say this is a work sample for the Copywriter, Web role and what the reader will see on the page (structure, interface copy, naming rules) <i>(35 to 50 words)</i></span></p>
+   <p class="by">By Jeremy Hoover, content designer · <a href="https://jeremyhoover.ai">jeremyhoover.ai</a> · <span class="ph"><b>P3</b>Note that this is your own sample, not an Anthropic page <i>(4 to 8 words)</i></span></p>
   </div>
-  <div class="wire" role="img" aria-label="A wireframe of a policy page. At the top, a three-line summary and a box saying what the paper recommends. Below, two columns: who it affects and what changes. At the bottom, a link to the full paper labeled with its format and length.">
+  <div class="wire" role="img" aria-label="A wireframe of a policy page, with a summary at the top, recommendations, two columns for who it affects and what changes, the evidence, and a link to the full paper.">
    <span class="lbl">Wireframe · policy paper page</span>
    <div class="blk key"><b>In brief:</b> what the paper argues, in three lines</div>
    <div class="blk">What we recommend · 3 bullets</div>
@@ -133,12 +140,12 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
 
 <section class="band">
  <div class="in">
-  <h2>Start from who's reading</h2>
-  <p>The same policy page has to serve readers with very different amounts of time and background. Each of them needs something different first, so the structure decides who gets served and who leaves.</p>
+  <h2><span class="ph"><b>P4</b>Section heading: start from who is reading <i>(3 to 6 words)</i></span></h2>
+  <p><span class="ph"><b>P5</b>Why reader needs drive structure: the same page serves readers with very different time and background <i>(30 to 45 words)</i></span></p>
   <div class="readers">
-   <div><h3>Policy staffer</h3><p class="q">"What is Anthropic asking for, and does it touch my committee's bill?"</p><p>Needs the recommendation and its scope above the fold, in words they can quote in a memo.</p></div>
-   <div><h3>Journalist on deadline</h3><p class="q">"What's new here, and what's the one number?"</p><p>Needs the date, what changed since last time, and a figure with its source, fast.</p></div>
-   <div><h3>Reader new to AI</h3><p class="q">"Why does this matter to me?"</p><p>Needs the stakes in plain language before any terms of art, and a way to go deeper if they want to.</p></div>
+   <div><h3><span class="ph"><b>P6</b>Reader 1, e.g. policy staffer <i>(2 to 3 words)</i></span></h3><p class="q"><span class="ph"><b>P7</b>A question they arrive with, in their voice <i>(10 to 18 words)</i></span></p><p><span class="ph"><b>P8</b>What they need first, and where it goes on the page <i>(15 to 25 words)</i></span></p></div>
+   <div><h3><span class="ph"><b>P9</b>Reader 2, e.g. journalist on deadline <i>(2 to 4 words)</i></span></h3><p class="q"><span class="ph"><b>P10</b>Their question <i>(10 to 18 words)</i></span></p><p><span class="ph"><b>P11</b>What they need first <i>(15 to 25 words)</i></span></p></div>
+   <div><h3><span class="ph"><b>P12</b>Reader 3, e.g. someone new to AI <i>(2 to 4 words)</i></span></h3><p class="q"><span class="ph"><b>P13</b>Their question <i>(8 to 15 words)</i></span></p><p><span class="ph"><b>P14</b>What they need first <i>(15 to 25 words)</i></span></p></div>
   </div>
  </div>
 </section>
@@ -146,9 +153,9 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
 <section class="band cream">
  <div class="in two">
   <div>
-   <h2>One page, two depths</h2>
-   <p>A dense paper usually lands on the web as a short teaser and a PDF link. Readers who skim get too little, and readers who want depth have to leave the site. I'd rather build one page with two layers: a summary that stands on its own, and the full argument underneath, with the PDF as an option rather than the only way in.</p>
-   <p>Switch between the layers to see how the same made-up paper reads at each depth.</p>
+   <h2><span class="ph"><b>P15</b>Section heading: one page that works at two depths <i>(3 to 6 words)</i></span></h2>
+   <p><span class="ph"><b>P16</b>The problem with teaser plus PDF, and your approach: a summary that stands alone with the full argument underneath <i>(50 to 70 words)</i></span></p>
+   <p><span class="ph"><b>P17</b>Instruction to use the toggle <i>(10 to 20 words)</i></span></p>
    <p class="small">The paper, its title and its figures are invented for this sample.</p>
   </div>
   <div>
@@ -158,24 +165,24 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
    </div>
    <div class="layer" id="glance">
     <span class="small">Policy paper · Updated March 2027</span>
-    <h3>Testing AI models before release: a framework for governments</h3>
-    <div class="meta"><span class="tag">Model safety</span><span class="tag">For policymakers</span><span class="tag">6 min read</span></div>
-    <p><b>In brief:</b> Governments should require independent safety testing for the most capable AI models before release. We propose a threshold for which models qualify, who runs the tests, and what gets published.</p>
-    <ul><li>Applies only to models above a set capability threshold.</li><li>Tests run by accredited third parties, not just the developer.</li><li>Results summarized publicly within 30 days.</li></ul>
-    <p class="ann">Why this order: the recommendation and its scope come first because that's what a staffer quotes. The tags say who it's for and how long it takes, so readers can decide whether to stay.</p>
+    <h3><span class="ph"><b>P18</b>Title of a made-up policy paper <i>(6 to 12 words)</i></span></h3>
+    <div class="meta"><span class="tag"><span class="ph"><b>P19</b>Topic tag <i>(1 to 2 words)</i></span></span><span class="tag"><span class="ph"><b>P20</b>Audience tag <i>(2 words)</i></span></span><span class="tag">6 min read</span></div>
+    <p><b>In brief:</b> <span class="ph"><b>P21</b>The paper's argument as a standalone summary a staffer could quote <i>(35 to 50 words)</i></span></p>
+    <ul><li><span class="ph"><b>P22</b>Recommendation 1 <i>(8 to 14 words)</i></span></li><li><span class="ph"><b>P23</b>Recommendation 2 <i>(8 to 14 words)</i></span></li><li><span class="ph"><b>P24</b>Recommendation 3 <i>(8 to 14 words)</i></span></li></ul>
+    <p class="ann">Why this order: <span class="ph"><b>P25</b>Your rationale for putting these elements first <i>(25 to 40 words)</i></span></p>
    </div>
    <div class="layer" id="depth" hidden>
     <span class="small">Policy paper · Updated March 2027</span>
-    <h3>Testing AI models before release: a framework for governments</h3>
+    <h3>Same title as the glance view</h3>
     <ul>
-     <li><b>The problem</b> · why voluntary testing leaves gaps, with two short examples</li>
-     <li><b>Which models qualify</b> · the threshold, and what we considered and rejected</li>
-     <li><b>Who tests</b> · how accreditation would work</li>
-     <li><b>What's published</b> · a sample public summary</li>
-     <li><b>Open questions</b> · where we're still unsure, and where we'd like feedback</li>
+     <li><span class="ph"><b>P26</b>Section heading + one-line description <i>(8 to 14 words)</i></span></li>
+     <li><span class="ph"><b>P27</b>Section heading + one-line description <i>(8 to 14 words)</i></span></li>
+     <li><span class="ph"><b>P28</b>Section heading + one-line description <i>(8 to 14 words)</i></span></li>
+     <li><span class="ph"><b>P29</b>Section heading + one-line description <i>(8 to 14 words)</i></span></li>
+     <li><span class="ph"><b>P30</b>Section heading + one-line description, e.g. open questions <i>(8 to 14 words)</i></span></li>
     </ul>
-    <p style="margin-top:12px"><a href="#depth">Read the full framework (PDF, 32 pages)</a></p>
-    <p class="ann">Why this order: section headings say what's in them, so a researcher can jump straight to the threshold. "Open questions" stays in, because naming uncertainty is part of a credible policy voice. The link says it's a PDF and how long it is.</p>
+    <p style="margin-top:12px"><a href="#depth"><span class="ph"><b>P31</b>Link label to the full PDF, with format and length <i>(5 to 8 words)</i></span></a></p>
+    <p class="ann">Why this order: <span class="ph"><b>P32</b>Your rationale for the in-depth structure <i>(30 to 45 words)</i></span></p>
    </div>
   </div>
  </div>
@@ -183,8 +190,8 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
 
 <section class="band">
  <div class="in">
-  <h2>Interface copy: small words, same voice</h2>
-  <p>The voice has to hold in the smallest places: filters, empty states, chart labels and errors. Pick a component to see a generic version, my version, and why.</p>
+  <h2><span class="ph"><b>P33</b>Section heading: interface copy keeps the voice in small places <i>(4 to 8 words)</i></span></h2>
+  <p><span class="ph"><b>P34</b>Why the voice must hold in filters, empty states, chart labels and errors; tell readers to pick a component <i>(25 to 40 words)</i></span></p>
   <div class="chips" role="group" aria-label="Choose a component" id="comp"></div>
   <table><thead><tr><th>Generic</th><th>Mine</th><th>Why</th></tr></thead><tbody id="ui"></tbody></table>
   <p class="small" style="margin-top:12px">All examples are made up for this sample. None are quoted from Anthropic's sites.</p>
@@ -193,28 +200,28 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
 
 <section class="band cream">
  <div class="in">
-  <h2>Naming rules that keep many writers consistent</h2>
-  <p>A web team publishes work from researchers, policy experts and editors. Short, checkable rules let all of them publish pages that look and sound like one site, and they're easy to turn into automated checks.</p>
+  <h2><span class="ph"><b>P35</b>Section heading: naming rules for many writers <i>(4 to 8 words)</i></span></h2>
+  <p><span class="ph"><b>P36</b>Why a web team publishing work from experts needs short, checkable rules <i>(25 to 40 words)</i></span></p>
   <div class="grid2" id="rules"></div>
  </div>
 </section>
 
 <section class="band">
  <div class="in">
-  <h2>How I use Claude in this work</h2>
-  <p>I write the words myself. I use Claude for the slow, mechanical parts around the writing, and to test a page with a reader who has none of my context.</p>
+  <h2><span class="ph"><b>P37</b>Section heading: how you use Claude in this work <i>(4 to 7 words)</i></span></h2>
+  <p><span class="ph"><b>P38</b>Your stance in one or two sentences: what you do yourself and what Claude helps with <i>(20 to 35 words)</i></span></p>
   <div class="steps" id="steps"></div>
  </div>
 </section>
 
 <section class="band cream">
  <div class="in">
-  <h2>What I'd want to learn in the first weeks</h2>
+  <h2><span class="ph"><b>P39</b>Section heading: what you'd want to learn first <i>(4 to 8 words)</i></span></h2>
   <ul>
-   <li>Which policy pages readers arrive at most, from where, and where they leave.</li>
-   <li>How a paper moves from experts through editorial and legal review today, and where content design can join earlier.</li>
-   <li>Which parts of the voice the copy team has written down, and which live in people's heads.</li>
-   <li>How anthropic.com and claude.com share patterns, and where they should differ.</li>
+   <li><span class="ph"><b>P40</b>Question about readers or site data <i>(12 to 20 words)</i></span></li>
+   <li><span class="ph"><b>P41</b>Question about the review process (expert, editorial, legal) <i>(12 to 20 words)</i></span></li>
+   <li><span class="ph"><b>P42</b>Question about the copy team's voice <i>(12 to 20 words)</i></span></li>
+   <li><span class="ph"><b>P43</b>Question about anthropic.com and claude.com <i>(12 to 20 words)</i></span></li>
   </ul>
  </div>
 </section>
@@ -223,13 +230,13 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
  <div class="in">
   <div>
    <h2>About me</h2>
-   <p>I'm a content designer and UX writer with 10 years making dense material clear, on comparison websites at Natural Intelligence, as a marketing writer and then lead UX writer at Wix, and on developer and AI products at Microsoft. I studied history and journalism, and I build content standards and checks that people and AI agents follow.</p>
-   <p>I built this page with Claude Code. The structure, examples and words are mine.</p>
+   <p><span class="ph"><b>P44</b>Your background: websites, Wix marketing and campaigns, technical docs, UX writing, Microsoft AI products, history and journalism <i>(45 to 65 words)</i></span></p>
+   <p><span class="ph"><b>P45</b>How you made this page and what's yours <i>(10 to 20 words)</i></span></p>
   </div>
   <div class="links">
    <a href="https://jeremyhoover.ai">Portfolio: jeremyhoover.ai</a>
-   <a href="https://contentdesignreport.com">Content Design Report: research site and dashboard</a>
-   <a href="https://github.com/jeremydhoover-blip/fievel-content-system">Fievel: content standards as checks</a>
+   <a href="https://contentdesignreport.com">Content Design Report</a>
+   <a href="https://github.com/jeremydhoover-blip/fievel-content-system">Fievel content standards</a>
    <a href="https://www.linkedin.com/in/jeremydhoover/">LinkedIn</a>
   </div>
  </div>
@@ -239,23 +246,20 @@ td.b{color:var(--fail)}td.a{color:var(--pass);font-weight:600}
 {
 const g=document.getElementById('glance'),d=document.getElementById('depth');
 for(const k of['glance','depth'])document.getElementById('d-'+k).addEventListener('click',()=>{g.hidden=k!=='glance';d.hidden=k!=='depth';for(const j of['glance','depth'])document.getElementById('d-'+j).setAttribute('aria-pressed',j===k)});
-
 const U={
- "Links":[["Read more","Read the framework (PDF, 32 pages)","Says where the link goes and what you'll get. Four \"Read more\" links in a row all sound the same to a screen reader."],["Click here to download","Download the data (CSV, 2 MB)","Format and size up front, so readers on a phone know what they're getting."]],
- "Filters":[["Category","Topic","Says what readers are choosing between, in their words, not the CMS's."],["No results found","No papers on this topic yet. Try Model safety or see all papers.","Explains the empty state and offers a way out instead of a dead end."]],
- "Chart labels":[["% change YoY","Change since last year","Plain words in the label. The precise definition goes in a note under the chart."],["Source: internal data","Source: Anthropic analysis of 1 million anonymized conversations, Jan to Jun 2027","A journalist can cite it without emailing anyone."]],
- "Forms":[["Submit","Send feedback","The button says what happens."],["Invalid input","Enter an email address, like name@example.com","Says how to fix it, with an example, without blaming the reader."]],
- "Errors":[["404 Not Found","We couldn't find that page. It may have moved when we reorganized our policy work. Search policy papers","Owns the problem, gives the likely reason, and points to the next step."]]};
+ "Links":[["Read more","<span class=\"ph\"><b>P46</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P47</b>Why <i>(12 to 25 words)</i></span>"],["Click here to download","<span class=\"ph\"><b>P48</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P49</b>Why <i>(12 to 25 words)</i></span>"]],
+ "Filters":[["Category","<span class=\"ph\"><b>P50</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P51</b>Why <i>(12 to 25 words)</i></span>"],["No results found","<span class=\"ph\"><b>P52</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P53</b>Why <i>(12 to 25 words)</i></span>"]],
+ "Chart labels":[["% change YoY","<span class=\"ph\"><b>P54</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P55</b>Why <i>(12 to 25 words)</i></span>"],["Source: internal data","<span class=\"ph\"><b>P56</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P57</b>Why <i>(12 to 25 words)</i></span>"]],
+ "Forms":[["Submit","<span class=\"ph\"><b>P58</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P59</b>Why <i>(12 to 25 words)</i></span>"],["Invalid input","<span class=\"ph\"><b>P60</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P61</b>Why <i>(12 to 25 words)</i></span>"]],
+ "Errors":[["404 Not Found","<span class=\"ph\"><b>P62</b>Your rewrite <i>(2 to 15 words)</i></span>","<span class=\"ph\"><b>P63</b>Why <i>(12 to 25 words)</i></span>"]]};
 const comp=document.getElementById('comp'),ui=document.getElementById('ui');
 const show=k=>{for(const b of comp.children)b.setAttribute('aria-pressed',b.textContent===k);ui.innerHTML=U[k].map(r=>`<tr><td class="b" data-h="Generic">${r[0]}</td><td class="a" data-h="Mine">${r[1]}</td><td data-h="Why">${r[2]}</td></tr>`).join('')};
 comp.innerHTML=Object.keys(U).map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');
 for(const b of comp.children)b.addEventListener('click',()=>show(b.textContent));
 show('Links');
-
-const R=[["Links say where they go","Every link names its destination and, for files, the format and length. No \"Read more\" or \"Click here\"."],["Pick one form and keep it","\"and\" or \"&\", \"policymakers\" or \"policy makers\": decide once, write it down, check it automatically."],["Sentence case everywhere","Headings, buttons, tabs and tags all use sentence case. Product and model names keep their capitals."],["Titles match","The page title, the H1 and the link that leads to the page use the same words, so readers know they've arrived."],["Dates mean something","Show when a page was last updated and what changed, not only when it was first published."],["Tags come from a fixed list","Topic tags come from a short, shared list so filters work and pages don't drift into near-duplicates."]];
+const R=[["<span class=\"ph\"><b>P64</b>Rule name <i>(3 to 6 words)</i></span>","<span class=\"ph\"><b>P65</b>What the rule says, with an example <i>(15 to 30 words)</i></span>"],["<span class=\"ph\"><b>P66</b>Rule name <i>(3 to 6 words)</i></span>","<span class=\"ph\"><b>P67</b>What the rule says, with an example <i>(15 to 30 words)</i></span>"],["<span class=\"ph\"><b>P68</b>Rule name <i>(3 to 6 words)</i></span>","<span class=\"ph\"><b>P69</b>What the rule says, with an example <i>(15 to 30 words)</i></span>"],["<span class=\"ph\"><b>P70</b>Rule name <i>(3 to 6 words)</i></span>","<span class=\"ph\"><b>P71</b>What the rule says, with an example <i>(15 to 30 words)</i></span>"],["<span class=\"ph\"><b>P72</b>Rule name <i>(3 to 6 words)</i></span>","<span class=\"ph\"><b>P73</b>What the rule says, with an example <i>(15 to 30 words)</i></span>"],["<span class=\"ph\"><b>P74</b>Rule name <i>(3 to 6 words)</i></span>","<span class=\"ph\"><b>P75</b>What the rule says, with an example <i>(15 to 30 words)</i></span>"]];
 document.getElementById('rules').innerHTML=R.map(r=>`<div><h3>${r[0]}</h3><p style="margin:6px 0 0">${r[1]}</p></div>`).join('');
-
-const S=[["Audit","Claude helps me inventory a section of the site: every title, label and link, so I can see duplicates and gaps in an afternoon, not a week."],["Check","I turn the naming rules into checks, and Claude flags pages that break them before review."],["Reader test","I give a fresh Claude session only the page and ask what it says and what to do next. If it gets it wrong, a busy reader might too."],["Decide","Claude can suggest, but I make the calls on structure and voice, and I write the final copy."]];
+const S=[["Audit","<span class=\"ph\"><b>P76</b>How Claude helps you inventory a site section <i>(15 to 30 words)</i></span>"],["Check","<span class=\"ph\"><b>P77</b>How you turn rules into checks <i>(15 to 30 words)</i></span>"],["Reader test","<span class=\"ph\"><b>P78</b>How you test a page with a fresh Claude session <i>(15 to 30 words)</i></span>"],["Decide","<span class=\"ph\"><b>P79</b>What stays your call <i>(15 to 30 words)</i></span>"]];
 document.getElementById('steps').innerHTML=S.map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join('');
 }
 </script>
