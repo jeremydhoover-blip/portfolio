@@ -1,0 +1,72 @@
+---
+import Pitch from '../components/Pitch.astro';
+const code = `- id: stream-basic
+  task: >
+    Write a script that streams a response and
+    prints each text chunk as it arrives.
+  docs: [/docs/streaming]       # the only context given
+  check:
+    runs: true                  # exits 0 against the live API
+    uses_current_model: true
+    must_not_contain: ["deprecated_param"]
+  source: support tickets
+
+- id: tool-use-first-call
+  task: Define one tool and handle the tool result.
+  docs: [/docs/tool-use/overview]
+  check: { runs: true, returns_tool_result: true }
+
+# Score = tasks passed / tasks run, per page.
+# A failure is labeled with the principle it broke.`;
+---
+<Pitch
+  title="Docs an agent can use on the first try | Jeremy Hoover"
+  description="A one-page proposal for Anthropic's Platform Docs Lead role: principles for developer docs that serve people and coding agents, and a task-based eval."
+  company="Anthropic"
+  role="Docs Lead, Platform"
+  h1="Docs an agent can use on the first try"
+  lede="More and more developers meet the docs through an agent. It fetches one page, trusts it literally and fills any gap from training data that may be a year old. This page sets out six principles for docs that serve people and agents from one source, and a task-based eval that shows which pages work for an agent."
+  outcomes={[
+    { n: '6 principles', l: 'One of them a gate: every example runs, today' },
+    { n: '1 eval', l: 'Can an agent finish the task with only this page?' },
+    { n: '12 patterns', l: 'Labeled against the principles. 5 pass, 7 fail' },
+  ]}
+  disclosure="Every example on this page is made up. None of it is quoted from the real Claude docs."
+  sections={[
+    { id: 'problem', h: 'Why this is a content problem', nav: 'The problem', html: `<p>A page that works fine for a person who can scroll, click tabs and ask a colleague can still fail an agent on every run.</p><ul><li><strong>Agents read one page.</strong> "As described above" and "using the client you set up earlier" point to context the agent never fetched.</li><li><strong>Agents miss what's hidden.</strong> Code in screenshots, in tabs rendered by script, or behind "expand" often doesn't reach the agent at all.</li><li><strong>Agents repeat old patterns.</strong> If the page doesn't say what changed and what not to do, the model falls back on the deprecated way it learned in training.</li></ul>` },
+    { id: 'principles', h: 'Six principles, one of them a gate', nav: 'Principles', html: `<p>These apply to every page, whether a person or an agent reads it. The gate is the one an agent can't recover from: if the example is wrong, a literal reader ships the bug.</p>`, grid: { items: [
+      { t: 'Every example runs, today (the gate)', d: 'Code samples run against the current API, with exact model names and versions, tested in CI.' },
+      { t: 'Each page stands alone', d: 'A page states its prerequisites and links them. No "as described above".' },
+      { t: 'Everything is text', d: 'Code, parameters and answers never live only in screenshots, diagrams or script-rendered tabs.' },
+      { t: 'Say what not to do', d: 'Common mistakes and deprecated patterns are named on the page, because a model will otherwise repeat them.' },
+      { t: 'Built to be found', d: 'One task per page, headings that say what\'s in them, stable anchors and an llms.txt index.' },
+      { t: 'One source for people and agents', d: 'Docs for agents are rendered from the same source as the human docs, so the two never disagree.' },
+    ] } },
+    { id: 'eval', h: 'The eval: can an agent finish the task with only this page?', nav: 'The eval', html: `<p>Reading a page for clarity catches a lot, but not what an agent gets wrong. So the core check is a task: give a coding agent a real developer task and the docs, with no web search, run the code it writes, and trace every failure back to the page and the principle it broke. The tasks come from support tickets and community questions, so the eval measures the confusion developers actually hit. This is a sketch of the format, not an existing internal tool.</p>`, code, codeLabel: 'Example eval tasks in YAML' },
+    { id: 'passes', h: 'Five doc patterns that pass', nav: 'What passes', html: `<p>I wrote twelve patterns to cover the failures I see most when agents use developer docs, then labeled each one against the principles. These five pass.</p>`, grid: { items: [
+      { t: 'Quickstart', d: 'A complete script: install, import, create the client from an environment variable, send one message, print the reply.' },
+      { t: 'Common mistakes box', d: 'Names the old parameter, the wrong place to return tool results, and what to do instead.' },
+      { t: 'Site index', d: 'An llms.txt listing every page with a one-line summary of the task it covers.' },
+      { t: 'Error reference', d: 'Each error code on its own anchor, with the cause, an example response and the fix.' },
+      { t: 'Migration note', d: 'A breaking rename, noted on every page that used the old name, with before and after code.' },
+    ] } },
+    { id: 'fails', h: 'Seven doc patterns that fail', nav: 'What fails', html: `<p>Each of these names the principle it breaks. The first one breaks the gate.</p>`, grid: { items: [
+      { t: 'Gate: retired model', d: 'A code sample uses a model name that was retired last quarter. A literal reader ships a 404.' },
+      { t: 'Screenshot install', d: '"Run the command shown in the screenshot below." An agent gets alt text at best.' },
+      { t: 'The previous section', d: '"Use the client you configured in the previous section." The agent fetched this page only.' },
+      { t: 'Hidden tabs', d: 'Python and TypeScript in tabs that need script. A plain fetch returns only the first.' },
+      { t: 'Empty headings', d: '"Overview", "Details" and "More". Useless for retrieval and anchors.' },
+      { t: 'Two rate limits', d: 'The agent-docs file says 100 requests a minute. The human page says 50.' },
+      { t: 'Ellipsis setup', d: 'A snippet with the setup replaced by "…". It invites the agent to invent the missing code.' },
+    ] } },
+    { id: 'run', h: "How I'd run it", nav: 'Running it', html: `<p>It builds on the evals and human review I run for the LLM content tool at Microsoft, applied to a docs site.</p>`, grid: { items: [
+      { t: 'Pick the tasks', d: 'Start with the 50 tasks developers ask about most, from tickets and community channels.' },
+      { t: 'Run the agent', d: 'Each task gets a coding agent with only the docs. Run its code against the live API on every docs change.' },
+      { t: 'Fix by principle', d: 'Trace each failure to a page and a principle, fix the pattern across the site, and add a check so it can\'t come back.' },
+      { t: 'Close the loop', d: 'Watch whether tickets on those tasks drop. If docs can\'t fix it, it goes to the API team as product feedback.' },
+    ] } },
+    { id: 'learn', h: "What I'd want to learn first", nav: 'First weeks', html: `<ul><li>Which pages agents fetch most, and which show up in support tickets after an agent got it wrong.</li><li>How docs for agents are produced today, and where they drift from the human docs.</li><li>What the docs-automation tooling already does well, and where people are still the bottleneck.</li><li>How launches reach docs today, and how early docs can join the PRD.</li></ul>` },
+  ]}
+  closing={{ h: 'About me', p: "I'm a content designer and technical writer with 10 years on developer products at Wix and Microsoft. At Microsoft I proposed and wrote the agent skills and agent context that shipped with the Fabric CLI, and I built an LLM-based content tool that 150+ designers use, checked with evals and human review. At Wix I led UX writing and content for the developer platform, across product, docs and the knowledge base. I made this page with Claude Code.", links: [
+    { t: 'Portfolio', href: '/' }, { t: 'Fabric CLI case study', href: '/work/fabric-cli' }, { t: "My site's llms.txt", href: '/llms.txt' }, { t: 'LinkedIn', href: 'https://www.linkedin.com/in/jeremydhoover/' } ] }}
+/>
