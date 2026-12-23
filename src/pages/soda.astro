@@ -1,0 +1,87 @@
+---
+// Company page for Soda's content role on the Growth team (Technical Content Lead, now listed
+// as AI Content Engineer; Workable, remote US or EU). Ported from the "Soda content engine"
+// concept built in the daily job search, on the welcome-led format used for /netomi.
+// The call, themes, drafts and scores are invented samples. Facts about Soda (Fabric data
+// source, Soda MCP clients, the verify command) come from docs.soda.io.
+import Pitch from '../components/Pitch.astro';
+---
+<Pitch
+  title="Welcome: the content engine I'd build, for Soda | Jeremy Hoover"
+  description="A work sample for Soda's content role: an AI content pipeline that turns one raw source into a draft in a named author's voice, with structured outputs, evals and a human review."
+  company="Soda"
+  role="Technical Content Lead (AI Content Engineer)"
+  h1="Welcome. Here's the content engine I'd build for Soda."
+  lede="This is a work sample for Soda's content role on the Growth team. It shows the pipeline I'd build: one raw source goes in, and a draft in a named engineer's voice comes out. Each step has structured outputs and evals, and a person reviews every draft before it's published."
+  outcomes={[
+    { n: 'GA', l: 'The AI skills I proposed and built shipped with Fabric CLI in March 2026' },
+    { n: '150+ designers', l: 'Use the content-design agent I built the foundation for' },
+    { n: 'Winner', l: 'Best Use of AI at a Microsoft hackathon' },
+  ]}
+  glance={[
+    { dt: 'For', dd: "Soda's content role on the Growth team (Technical Content Lead, now AI Content Engineer)" },
+    { dt: 'Now', dd: "Senior Content Designer at Microsoft since 2022, on Fabric's CLI, CI/CD and MCP tools" },
+    { dt: 'Why Soda', dd: 'Soda supports Microsoft Fabric as a data source and works from GitHub Copilot, Claude and Cursor through its MCP server. I build content and AI skills for that same stack every day.' },
+  ]}
+  disclosure="The customer call, themes, drafts and scores on this page are invented samples. They don't use any Soda internal data, and this is my own page, not a Soda one."
+  sections={[
+    { id: 'pipeline', h: 'The six steps from a raw source to a published draft', nav: 'The pipeline', html: `<p>The example source is an invented 38-minute call with a customer engineer, Priya. Your posting says this kind of expertise is already in the building, so the pipeline starts there.</p>`, grid: { items: [
+      { t: 'Ingest', d: 'Turn the recording into clean text. Remove filler and personal data, and keep who said what. Every later step traces back to these segments.' },
+      { t: 'Extract', d: 'Pull the core insight, the most surprising moment and each claim into structured output, so later steps can check every claim against a segment.' },
+      { t: 'Choose the angle', d: 'Pick the format, the story and the author. A person approves this before any drafting, because it is the cheapest place to say no.' },
+      { t: 'Draft', d: "Write in the author's voice, open on the surprising moment, and map every fact to a segment." },
+      { t: 'Run the evals', d: 'Hard checks fail a draft outright. Weighted scores decide whether it reaches a person at all.' },
+      { t: 'Review and learn', d: "The author reviews it, then it's published and measured. The author's edits go into their voice profile, and rejected openings become eval examples." },
+    ] } },
+    { id: 'extract', h: 'What the extraction step outputs', nav: 'Sample output', html: `<p>The output is structured, not prose. Each claim points to the transcript segment it came from, so a check can confirm it instead of trusting the model.</p>`, codeLabel: 'Sample structured output from the extraction step', code: `{
+  "core_insight": "A contract turned a silent bad deploy into a failed deploy",
+  "surprising_moment": { "text": "40% revenue drop that wasn't real", "segment": 14 },
+  "claims": [
+    { "text": "nulls written into order_total", "segment": 14, "verifiable": true },
+    { "text": "verify step failed the deploy", "segment": 17, "verifiable": true }
+  ],
+  "audience": "analytics engineers",
+  "angle_options": ["incident story", "how-to"]
+}` },
+    { id: 'draft', h: "A sample draft in the customer engineer's voice", nav: 'Sample draft', html: `<p>The draft opens on the surprising moment, uses Priya's short sentences, and includes the real command.</p>`, codeLabel: 'Sample draft opening', code: `The revenue dashboard said sales fell 40% on Monday. They hadn't.
+
+An upstream job had started writing nulls into order_total. The second
+time it happened, the deploy failed instead, because the team had put
+a data contract on that table two weeks earlier:
+
+  soda contract verify -ds ds_config.yml -c contract.yml
+
+Here's what that contract checked, and what we'd add to it now.` },
+    { id: 'evals', h: 'How each draft is scored before a person sees it', nav: 'Evals', html: `<p>Hard checks fail the draft outright. Scored checks are weighted, and I'd calibrate the weights against drafts the team has already published or rejected.</p><ul><li><strong>Hard:</strong> every claim traces to a source segment.</li><li><strong>Hard:</strong> commands and config match the current docs.</li><li><strong>Hard:</strong> no banned phrases or filler openings.</li><li><strong>30%:</strong> the voice matches the named author.</li><li><strong>30%:</strong> it's specific, with numbers, commands and real moments.</li><li><strong>25%:</strong> the reader can act on it today.</li><li><strong>15%:</strong> the opening wouldn't fit an article about another company.</li></ul>`, codeLabel: 'Sample scorecard', code: `HARD CHECKS
+  every claim traces to a segment   pass
+  commands match current docs       pass
+  no banned phrases                 pass
+
+SCORED (0 to 5, weighted)
+  voice match (Priya)               4
+  specificity                       5
+  opening could fit any company     no
+  reader can act on it              4
+
+  total 4.4 / 5  -> send to review` },
+    { id: 'fix', h: 'When a draft passes the evals but reads flat, I fix the pipeline', nav: 'Fixing the pipeline', html: `<p>A draft can pass every eval and still read like a press release. When that happens, I don't hand-edit it and move on, because the next draft would have the same problem. Here's an invented example.</p><ul><li><strong>What happened:</strong> draft 1 opened with "Data quality is more important than ever." It was accurate and competent, and nobody would remember it.</li><li><strong>Why:</strong> the drafting prompt asked for a hook but gave it nothing to build one from.</li><li><strong>The fix:</strong> the extraction step now pulls the single most surprising moment from the source, with its numbers, and the draft has to open on it.</li><li><strong>The guard:</strong> a new eval fails any opening line that would fit an article about another company.</li></ul>` },
+    { id: 'voices', h: 'How the same point sounds from two different authors', nav: 'Author voices', html: `<p>Each author gets a voice profile built from their own writing and talks: sentence length, the words they use and never use, and how they open.</p>`, grid: { items: [
+      { t: 'Founder voice', d: 'A point of view on the bigger shift. "Most data teams still find out about bad data from the CEO. That\'s the job a contract should be doing."' },
+      { t: 'Customer engineer voice', d: 'What happened, what we ran and what we\'d do next. "The dashboard showed a 40% drop. Sales were fine. An upstream job was writing nulls into order_total."' },
+    ] } },
+    { id: 'first', h: "What I'd publish first", nav: 'First pieces', html: `<p>These are pieces where I can add something specific on day one, alongside whatever the founders already have planned.</p>`, grid: { items: [
+      { t: 'Data contracts on Microsoft Fabric, end to end', d: "Soda supports Fabric as a data source. I know Fabric's SQL endpoints, workspaces and CI/CD well enough to write the tutorial Fabric teams need." },
+      { t: 'Checking a dashboard with your AI agent', d: 'Using Soda MCP from GitHub Copilot, Claude and Cursor, written by someone who builds skills and context files for those same tools.' },
+      { t: 'Moving from SodaCL to v4 contracts', d: 'A migration guide for teams still on v3 checks, since search results still mix the two.' },
+      { t: 'A monthly incident story', d: 'One customer engineer story a month, run through the pipeline above, each with the contract that would have caught it.' },
+    ] } },
+    { id: 'shipped', h: "What I've already shipped", nav: 'Shipped work', html: `<p>Your posting asks for writing a technical audience has read, LLM pipelines with evals, and shipped agent workflows. This is the real work behind those.</p>`, grid: { items: [
+      { t: 'AI skills that shipped with Fabric CLI', d: "I proposed the shared AI assets, which weren't in the original plan, and built them in one main pull request: context for GitHub Copilot, Claude and Cursor, an agent mode, a reusable prompt, skills and scripts. Shipped at GA in March 2026. I co-wrote the GA launch article with the PM." },
+      { t: 'A content-design agent for my org', d: 'I conceived it and built its foundation, and 150+ designers use it. I teach testing assistant quality with golden prompts, weighted rubrics and human review.' },
+      { t: 'An agent that starts from your PRD', d: "Winner, Best Use of AI at a Microsoft hackathon, with a three-person team. It pulls what it can from the document, asks only about what's missing, and waits for approval." },
+      { t: 'Shared repos for designing with AI', d: 'A governed repo connected to MCPs, agents and knowledge bases, with automated checks for content quality, accessibility and design tokens.' },
+    ] } },
+  ]}
+  closing={{ h: 'About me', p: "I'm a senior content designer at Microsoft, working on developer tools and AI since 2022, after four years as a UX writer at Wix. I write for technical readers and build the AI tools that help write for them. I'd be glad to build a working version of this on a real Soda source.", links: [
+    { t: 'Portfolio', href: '/' }, { t: 'Fabric CLI case study', href: '/work/fabric-cli' }, { t: 'LinkedIn', href: 'https://www.linkedin.com/in/jeremydhoover/' } ] }}
+/>
