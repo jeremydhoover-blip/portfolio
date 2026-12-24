@@ -6,6 +6,10 @@ import FullScreen from '../../../../components/shipit/FullScreen.astro';
 import { ASSET, BASE, BY, INTERVIEW_BY, DONE, interviewDay, isOut, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', 'all-access': 'All Access' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
+const PROP_SHEETS: Record<string, { title: string; file: string; note: string; alt: string; w: number; h: number }[]> = {
+  clara: [{ title: 'Editor’s notes and props', file: 'clara-editor-notes.png', w: 1800, h: 1300, note: 'From her All Access episode. Red pencil marks in #e0262b with Caveat handwriting, her red pencil, the one-button dash, and two signs she edits down.', alt: "Clara Fy editor’s notes and props sheet: red pencil marks (a circle around ALL with the note Some?, a strike-through rewritten as Fixes signs., a caret adding your, a check mark with keep, and the margin note Says who?), Clara’s one-button dash reading #4 · BE CLEAR with a big GO button, a yellow floor sign before (Caution: floor may be experiencing wetness) and after (Wet floor), Clara holding her red pencil, and her studio sign before (Clara’s Content Creation and Copy Center) and after (Clara’s Desk)" }],
+  pete: [{ title: 'The ladder (design sketch)', file: 'pete-ladder.png', w: 1600, h: 900, note: 'From his All Access episode. Pink wireframe lines in a blue selection box, simplified in four steps until the rails are soft pink #f9c6dc and nearly invisible.', alt: "Pixel Pete’s ladder design sketch in four stages, each drawn in pink wireframe lines inside a blue dashed selection box with square handles and a version tag: LADDER with six rungs (What about… a ladder?), LADDER V2 with two thinner rungs (Something minimal.), LADDER V3 with no rungs (Maybe no rungs…) and V3 SOFT PINK with pale pink rails that almost disappear (…in a soft pink.)" }],
+};
 const { d, tab } = Astro.props as { d: Driver; tab: keyof typeof TABS };
 const s = SEASON[d.id];
 const field = (k: 'pts' | 'led' | 'w' | 't5' | 'avg', low = false) => { const v = s ? (s as any)[k] : 0; const better = STANDINGS.filter((x) => (low ? (x as any)[k] < v : (x as any)[k] > v)).length; return ord(better + 1); };
@@ -146,12 +150,12 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
           <ul class="lt-boxb" style="display:grid;gap:8px;list-style:disc;padding-left:36px"><li>One signature color on both the car and the outfit.</li><li>The car’s shape tells you the job before anyone speaks: {d.silhouette.toLowerCase()}.</li><li>Big head and expressive eyebrows. Most of the comedy is in reaction shots.</li><li>Flat color and a thick ink outline, with no gradients.</li></ul>
         </section>
       </div>
-      {d.id === 'clara' && (
-        <section class="lt-box" aria-labelledby="h-notes">
-          <div class="lt-boxh"><h2 id="h-notes">Editor’s notes and props</h2><a href={`${ASSET}/img/clara-editor-notes.png`}>Open full size</a></div>
-          <div class="lt-boxb"><p class="lt-small" style="margin-bottom:12px">From her All Access episode. Red pencil marks in #e0262b with Caveat handwriting, her red pencil, the one-button dash, and two signs she edits down.</p><img src={`${ASSET}/img/clara-editor-notes.png`} alt="Clara Fy editor’s notes and props sheet: red pencil marks (a circle around ALL with the note Some?, a strike-through rewritten as Fixes signs., a caret adding your, a check mark with keep, and the margin note Says who?), Clara’s one-button dash reading #4 · BE CLEAR with a big GO button, a yellow floor sign before (Caution: floor may be experiencing wetness) and after (Wet floor), Clara holding her red pencil, and her studio sign before (Clara’s Content Creation and Copy Center) and after (Clara’s Desk)" width="1800" height="1300" style="width:100%;height:auto" loading="lazy" /></div>
+      {(PROP_SHEETS[d.id] ?? []).map((p, i) => (
+        <section class="lt-box" aria-labelledby={`h-prop-${i}`}>
+          <div class="lt-boxh"><h2 id={`h-prop-${i}`}>{p.title}</h2><a href={`${ASSET}/img/${p.file}`}>Open full size</a></div>
+          <div class="lt-boxb"><p class="lt-small" style="margin-bottom:12px">{p.note}</p><img src={`${ASSET}/img/${p.file}`} alt={p.alt} width={p.w} height={p.h} style="width:100%;height:auto" loading="lazy" /></div>
         </section>
-      )}
+      ))}
       <section class="lt-box" aria-labelledby="h-sheet">
         <div class="lt-boxh"><h2 id="h-sheet">Model sheet</h2><a href={`${ASSET}/sheets/${sheet}.png`}>Open full size</a></div>
         <div class="lt-boxb"><img src={`${ASSET}/sheets/${sheet}.png`} alt={`${d.name} model sheet: turnaround, car, expressions, silhouette and palette`} width="1920" height="1240" loading="lazy" /></div>
