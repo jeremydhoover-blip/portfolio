@@ -9,7 +9,7 @@ import { BASE, BY, LEGS, NEXT, mostLed } from '../../data/shipit';
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Schedule and results</h1>
-    <p class="lt-lede">Ten legs, one a week, all on the Startup Valley Interstate. The finish line is painted on a truck marked v2 that drives off whenever anyone gets close, so no result is ever truly final.</p>
+    <p class="lt-lede">Ten legs, one a week, all on the Startup Valley Interstate. The finish line is painted on a truck marked v2 that drives off whenever anyone gets close. When it does, Race Control calls the result where everyone was when it left.</p>
   </div>
   <div class="lt-wrap lt-sec">
     <ol class="lt-legs">
@@ -18,7 +18,7 @@ import { BASE, BY, LEGS, NEXT, mostLed } from '../../data/shipit';
           <Sign leg={l} tag="h2" />
           {l.order ? (
             <>
-              {l.void ? <p><b>No winner.</b> The finish line drove off on a truck marked v2.</p> : <Who id={l.order[0]} sub="Winner" />}
+              <Who id={l.order[0]} sub="Winner" />
               <p class="lt-small">Most laps led: <b>{BY[mostLed(l)].name}</b>, {l.led![mostLed(l)]} of {l.laps}</p>
               <a class="lt-btn lt-btn--light" href={`${BASE}/results/leg-${l.n}/`}>Full results</a>
             </>
