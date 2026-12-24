@@ -217,7 +217,7 @@ export const panel = (color: string) => {
 // into the build (see the all-access integration in astro.config.mjs). Video files live in media/all-access/.
 export type Interview = { id: string; date: string; title: string; blurb: string };
 export const INTERVIEWS: Interview[] = [
-  { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has thoughts. Mostly about the line.' },
+  { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
   { id: 'clara', date: '2027-01-07', title: 'Clara on the signs', blurb: 'Clara rewrote every sign on the course. She has one more thing to tell the fans.' },
   { id: 'chad', date: '2027-01-07', title: 'Chad on progress', blurb: 'The race hasn’t started. Chad says he’s halfway there, and he’d love to sell you the rest.' },
   { id: 'sue', date: '2027-01-12', title: 'Sue on deadlines', blurb: 'Sue knows exactly when the car will be race ready. Two weeks.' },
