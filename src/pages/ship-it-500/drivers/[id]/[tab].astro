@@ -146,6 +146,12 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
           <ul class="lt-boxb" style="display:grid;gap:8px;list-style:disc;padding-left:36px"><li>One signature color on both the car and the outfit.</li><li>The car’s shape tells you the job before anyone speaks: {d.silhouette.toLowerCase()}.</li><li>Big head and expressive eyebrows. Most of the comedy is in reaction shots.</li><li>Flat color and a thick ink outline, with no gradients.</li></ul>
         </section>
       </div>
+      {d.id === 'clara' && (
+        <section class="lt-box" aria-labelledby="h-notes">
+          <div class="lt-boxh"><h2 id="h-notes">Editor’s notes and props</h2><a href={`${ASSET}/img/clara-editor-notes.png`}>Open full size</a></div>
+          <div class="lt-boxb"><p class="lt-small" style="margin-bottom:12px">From her All Access episode. Red pencil marks in #e0262b with Caveat handwriting, her red pencil, the one-button dash, and two signs she edits down.</p><img src={`${ASSET}/img/clara-editor-notes.png`} alt="Clara Fy editor’s notes and props sheet: red pencil marks (a circle around ALL with the note Some?, a strike-through rewritten as Fixes signs., a caret adding your, a check mark with keep, and the margin note Says who?), Clara’s one-button dash reading #4 · BE CLEAR with a big GO button, a yellow floor sign before (Caution: floor may be experiencing wetness) and after (Wet floor), Clara holding her red pencil, and her studio sign before (Clara’s Content Creation and Copy Center) and after (Clara’s Desk)" width="1800" height="1300" style="width:100%;height:auto" loading="lazy" /></div>
+        </section>
+      )}
       <section class="lt-box" aria-labelledby="h-sheet">
         <div class="lt-boxh"><h2 id="h-sheet">Model sheet</h2><a href={`${ASSET}/sheets/${sheet}.png`}>Open full size</a></div>
         <div class="lt-boxb"><img src={`${ASSET}/sheets/${sheet}.png`} alt={`${d.name} model sheet: turnaround, car, expressions, silhouette and palette`} width="1920" height="1240" loading="lazy" /></div>
