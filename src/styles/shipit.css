@@ -482,4 +482,22 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-ba__no::before, .lt-ba__yes::before { position: absolute; left: 0; top: 0; font-weight: 700; text-decoration: none; display: inline-block; }
 .lt-ba__no::before { content: 'Before'; content: '✕' / 'Before:'; color: var(--R); }
 .lt-ba__yes::before { content: 'After'; content: '✓' / 'After:'; color: #2f7a1f; }
+/* AUTO-9's Closets (driver page, appears with his All Access episode) */
+.lt-closets { margin-top: 40px; }
+.lt-closets__group + .lt-closets__group { margin-top: 28px; }
+.lt-closets__h { font-family: 'Archivo Narrow', sans-serif; font-weight: 700; font-size: 22px; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.lt-closets__h::before { content: ''; width: 18px; height: 18px; background: var(--c); border: 2px solid var(--K); flex: none; }
+.lt-closets__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; align-items: start; }
+.lt-closets__item { background: var(--W); border: var(--rule); display: grid; }
+.lt-closets__item img { width: 100%; height: auto; aspect-ratio: 1; background: #f5e6c8; border-bottom: var(--rule); }
+.lt-closets__item div { padding: 12px 14px 14px; }
+.lt-closets__item h4 { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+.lt-closets__item p { font-size: 15px; line-height: 1.45; }
+@media (min-width: 1000px) { .lt-closets__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .lt-closets__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .lt-closets__item { grid-template-columns: 104px minmax(0, 1fr); align-items: center; }
+  .lt-closets__item img { border-bottom: 0; border-right: var(--rule); height: 100%; }
+  .lt-closets__item div { padding: 10px 12px; }
+}
 
