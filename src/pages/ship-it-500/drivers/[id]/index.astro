@@ -9,7 +9,7 @@ import { CLOSETS } from '../../../../data/auto9-closets';
 export function getStaticPaths() { return DRIVERS.map((d) => ({ params: { id: d.id }, props: { d } })); }
 const { d } = Astro.props as { d: Driver };
 const s = SEASON[d.id];
-// AUTO-9's Closets gives his All Access joke away, so it appears with that interview
+// AUTO-9's Closets gives its All Access joke away, so it appears with that interview
 const closets = d.id === 'auto9' && !!INTERVIEW_BY.auto9 && isOut(INTERVIEW_BY.auto9);
 const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
 ---

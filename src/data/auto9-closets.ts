@@ -1,5 +1,5 @@
-// "AUTO-9's Closets" on AUTO-9's page: what's in the two closets from his All Access episode, explained by AUTO-9
-// with total confidence. It gives the closet joke away, so it shows only once his interview is out (isOut), and the
+// "AUTO-9's Closets" on AUTO-9's page: what's in the two closets from its All Access episode, explained by AUTO-9
+// with total confidence. It gives the closet joke away, so it shows only once its interview is out (isOut), and the
 // pictures live in media/all-access/auto9-closet-<key>.png, copied into the build on release day.
 // Lines are a first draft (2026-12-25): change them here.
 export type ClosetItem = { key: string; name: string; line: string; alt: string };
