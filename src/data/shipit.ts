@@ -215,19 +215,23 @@ export const panel = (color: string) => {
 // Lap Tops All Access, presented by Synergy Cola: racer interview Shorts, one per racer. Each video goes live on its release day.
 // The site rebuilds every afternoon (see .github/workflows/deploy.yml), and only released videos are copied
 // into the build (see the all-access integration in astro.config.mjs). Video files live in media/all-access/.
-export type Interview = { id: string; date: string; title: string; blurb: string };
+// An interview with no date shows as "Coming soon" and never goes live by itself (the build only copies dated ones).
+export type Interview = { id: string; date?: string; title: string; blurb: string };
 export const INTERVIEWS: Interview[] = [
   { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
-  { id: 'clara', date: '2027-01-07', title: 'Clara on the signs', blurb: 'Clara rewrote every sign on the course. She has one more thing to tell the fans.' },
-  { id: 'chad', date: '2027-01-07', title: 'Chad on progress', blurb: 'The race hasn’t started. Chad says he’s halfway there, and he’d love to sell you the rest.' },
-  { id: 'sue', date: '2027-01-12', title: 'Sue on deadlines', blurb: 'Sue knows exactly when the car will be race ready. Two weeks.' },
-  { id: 'blaze', date: '2027-01-14', title: 'Blaze on crashing', blurb: 'Eleven crashes in testing. Blaze calls them eleven learnings.' },
-  { id: 'auto9', date: '2027-01-19', title: 'AUTO-9 on directions', blurb: 'AUTO-9 missed testing by one country. It is very sorry.' },
-  { id: 'murk', date: '2027-01-21', title: 'Murk on alignment', blurb: 'Murk isn’t technically racing. First, he’d like to level-set on what racing means.' },
+  { id: 'clara', date: '2027-01-07', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
+  { id: 'murk', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
+  { id: 'chad', title: 'Chad Closewell', blurb: 'The top salesman on the Interstate sits down for his All Access interview.' },
+  { id: 'sue', title: 'Sudo Sue', blurb: 'The senior engineer behind the Legacy Clunker sits down for her All Access interview.' },
+  { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with the plan sits down for an All Access interview.' },
+  { id: 'stella', title: 'Stella Stats', blurb: 'The data scientist in the Dashboard Dragster sits down for her All Access interview.' },
+  { id: 'pingpong', title: 'Ping and Pong', blurb: 'The DevOps twins sit down together for their All Access interview.' },
+  { id: 'blaze', title: 'Blaze Disrupto', blurb: 'The founder on the Hypercycle sits down for his All Access interview.' },
+  { id: 'auto9', title: 'AUTO-9', blurb: 'The AI agent in the Auto-Pilot sits down for its All Access interview.' },
 ];
 // Today's date in Israel, where the posts go out. For a local preview, SHIPIT_TODAY=2027-01-05 pretends it's that day.
 export const TODAY = process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
 // Out = its day has come AND its video is in media/all-access/, so a late video never shows a broken player.
-export const isOut = (b: Interview) => b.date <= TODAY && existsSync(`media/all-access/${b.id}.mp4`);
+export const isOut = (b: Interview) => !!b.date && b.date <= TODAY && existsSync(`media/all-access/${b.id}.mp4`);
 export const INTERVIEW_BY = Object.fromEntries(INTERVIEWS.map((b) => [b.id, b])) as Record<string, Interview>;
-export const interviewDay = (b: Interview) => new Date(b.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+export const interviewDay = (b: Interview) => !b.date ? 'soon' : new Date(b.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
