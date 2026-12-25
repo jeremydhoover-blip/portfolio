@@ -36,7 +36,7 @@ export const DRIVERS: Driver[] = [
     car: 'The Pixel Pusher', carDesc: 'A gorgeous concept car with no doors, because doors “cluttered the silhouette.”', silhouette: 'Teardrop concept car',
     power: 'Makes anything beautiful in one sweep of a stylus.', flaw: 'Stops every lap to nudge the hood ornament 2 pixels left.', quote: 'Can we just try it in the other blue?',
     arc: 'Learns that a car people can’t get into isn’t a good design. He adds doors in Episode 8, which is a huge emotional moment.',
-    voice: { voice: 'Soft, airy, slightly precious', pace: 'Dreamy and drawn out', settings: 'Designed voice with a dreamily tag' },
+    voice: { voice: 'Calm, dry, a little particular', pace: 'Deadpan and unhurried', settings: 'Designed voice. No dreamy or gushing tags' },
     sig: { label: 'Pixels nudged', value: '1,204' }, crew: 'The 8-point grid', sponsor: 'Kerning Wax', home: 'Pixelbrook, Netherlands',
     bio: 'The Pixel Pusher is the most beautiful car on the Interstate and the hardest to get into. Pete has not yet found a way in that does not ruin the silhouette.' },
   { id: 'clara', n: 4, first: 'Clara', last: 'Fy', name: 'Clara Fy', role: 'Content Designer', color: '#138f8a', ink: '#141414',
