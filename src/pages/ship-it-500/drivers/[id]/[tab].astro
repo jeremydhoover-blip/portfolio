@@ -147,6 +147,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
               <p>{v.jokes}</p>
             </div>
             <div class="lt-prose">
+              {v.catchphrase && (<><h3 class="lt-cond lt-h3">Catchphrase</h3><ul class="lt-quotes">{v.catchphrase.map((l) => { const m = l.match(/^(Ping|Pong|Recurring): (.*)$/); return <li>{m ? <><b>{m[1]}:</b> “{m[2]}”</> : `“${l}”`}</li>; })}</ul>{v.catchNote && <p class="lt-small">{v.catchNote} Once or twice an episode at most.</p>}{!v.catchNote && <p class="lt-small">Once or twice an episode at most.</p>}</>)}
               <h3 class="lt-cond lt-h3">Lines from the trailer</h3>
               <ul class="lt-quotes">{v.trailer.map((l) => <li>“{l}”</li>)}</ul>
               {v.allAccess && deb && isOut(deb) && (<><h3 class="lt-cond lt-h3">Lines from All Access</h3><ul class="lt-quotes">{v.allAccess.map((l) => <li>“{l}”</li>)}</ul></>)}
