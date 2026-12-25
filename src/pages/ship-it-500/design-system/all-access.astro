@@ -1,0 +1,15 @@
+---
+import ShipIt from '../../../layouts/ShipIt.astro';
+import { BASE } from '../../../data/shipit';
+import { Content, frontmatter } from '../../../data/all-access-guide.md';
+---
+<ShipIt share="design" shareAlt="The Ship-It 500 design system" title={`${frontmatter.title} | The Ship-It 500`} description={frontmatter.description} section="design">
+  <div class="lt-wrap lt-pagehead">
+    <a class="lt-chip" href={`${BASE}/design-system/`}>Design system</a>
+    <h1 class="lt-h1" style="margin-top:14px">{frontmatter.title}</h1>
+    <p class="lt-lede">{frontmatter.description}</p>
+  </div>
+  <section class="lt-wrap lt-sec">
+    <div class="lt-box"><div class="lt-boxb lt-prose lt-guide"><Content /></div></div>
+  </section>
+</ShipIt>

@@ -455,3 +455,19 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-deblist b { display: block; }
 @media (max-width: 420px) { .lt-deblist a, .lt-deblist .lt-debrow { grid-template-columns: 48px 1fr; } .lt-deblist img { width: 48px; height: 48px; } .lt-deblist .lt-chip { grid-column: 2; justify-self: start; } }
 @media (max-width: 760px) { .lt-tabs { flex-wrap: wrap; overflow: visible; border-bottom: 0; } .lt-tabs a { margin-bottom: -3px; border-bottom: var(--rule); } }
+
+/* All Access guide page (rendered from Markdown) */
+.lt-guide { max-width: 72ch; }
+.lt-guide h2 { font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: clamp(24px, 3.4vw, 32px); margin-top: 32px; }
+.lt-guide h2:first-child { margin-top: 0; }
+.lt-guide h3 { font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: 21px; margin-top: 22px; }
+.lt-guide ul, .lt-guide ol { padding-left: 24px; display: grid; gap: 8px; }
+.lt-guide ul { list-style: disc; }
+.lt-guide ol { list-style: decimal; }
+.lt-guide img { display: block; width: 100%; max-width: 560px; height: auto; border: 3px solid var(--ink, #141414); }
+.lt-guide a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.lt-guide table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15px; }
+.lt-guide th, .lt-guide td { border-bottom: 2px solid #141414; padding: 8px 6px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.lt-guide th { font-family: var(--cond); text-transform: uppercase; }
+.lt-guide th:nth-child(2), .lt-guide td:nth-child(2) { width: 22%; }
+.lt-guide th:first-child, .lt-guide td:first-child { width: 28%; }
