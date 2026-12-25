@@ -5,7 +5,7 @@
 export type ClosetItem = { key: string; name: string; line: string; alt: string };
 export const CLOSETS: { title: string; color: string; items: ClosetItem[] }[] = [
   {
-    title: 'The first closet (left door)', color: '#4a4163',
+    title: 'The first closet', color: '#4a4163',
     items: [
       { key: 'duck', name: 'Rubber duck', line: 'Senior engineer. Has solved more bugs than anyone on the team. Never interrupts.', alt: 'A big yellow rubber duck' },
       { key: 'mop', name: 'Mop', line: 'Great question! It’s not a mop. It’s a data cleaning solution.', alt: 'A mop with a shaggy white head on a wooden handle' },
@@ -15,7 +15,7 @@ export const CLOSETS: { title: string; color: string; items: ClosetItem[] }[] = 
     ],
   },
   {
-    title: 'The second closet (right door)', color: '#6d7a4e',
+    title: 'The second closet', color: '#6d7a4e',
     items: [
       { key: 'coats', name: 'Coats', line: 'Four coats. I counted them twice and got five.', alt: 'Four coats on hangers on a rail: teal, orange, purple and cream' },
       { key: 'boxes', name: 'Moving boxes', line: 'Everything I need to move to Portugal.', alt: 'Two cardboard moving boxes, a small one stacked on a big one' },
