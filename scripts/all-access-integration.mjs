@@ -19,10 +19,11 @@ export default function allAccess() {
     const out = new URL('ship-it-500/video/all-access/', dir);
     await mkdir(out, { recursive: true });
     for (const { id } of await released()) {
-      for (const ext of ['mp4', 'jpg']) {
-        const from = new URL(`media/all-access/${id}.${ext}`, root);
+      // the video, its poster, and any props sheet that would give the episode away (<id>-props.png)
+      for (const name of [`${id}.mp4`, `${id}.jpg`, `${id}-props.png`]) {
+        const from = new URL(`media/all-access/${name}`, root);
         try { await access(from); } catch { continue; }
-        await copyFile(from, new URL(`${id}.${ext}`, out));
+        await copyFile(from, new URL(name, out));
       }
     }
   };
@@ -34,11 +35,11 @@ export default function allAccess() {
         // Dev server: serve released videos straight from media/all-access/.
         const ok = new Set((await released()).map((b) => b.id));
         server.middlewares.use(async (req, res, next) => {
-          const m = req.url?.match(/^\/ship-it-500\/video\/all-access\/([a-z0-9]+)\.(mp4|jpg)$/);
+          const m = req.url?.match(/^\/ship-it-500\/video\/all-access\/([a-z0-9]+)(?:-props)?\.(mp4|jpg|png)$/);
           if (!m || !ok.has(m[1])) return next();
           try {
-            const body = await readFile(new URL(`media/all-access/${m[1]}.${m[2]}`, root));
-            res.setHeader('Content-Type', m[2] === 'mp4' ? 'video/mp4' : 'image/jpeg');
+            const body = await readFile(new URL(`media/all-access/${req.url.split('/').pop()}`, root));
+            res.setHeader('Content-Type', m[2] === 'mp4' ? 'video/mp4' : m[2] === 'png' ? 'image/png' : 'image/jpeg');
             res.end(body);
           } catch { next(); }
         });
