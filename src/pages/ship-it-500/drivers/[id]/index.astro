@@ -4,10 +4,13 @@ import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import NewsCard from '../../../../components/shipit/NewsCard.astro';
 import Poll from '../../../../components/shipit/Poll.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver, carNo, panel } from '../../../../data/shipit';
+import { ASSET, BASE, BY, DONE, DRIVERS, NEWS, SEASON, ord, type Driver, carNo, panel, INTERVIEW_BY, isOut } from '../../../../data/shipit';
+import { CLOSETS } from '../../../../data/auto9-closets';
 export function getStaticPaths() { return DRIVERS.map((d) => ({ params: { id: d.id }, props: { d } })); }
 const { d } = Astro.props as { d: Driver };
 const s = SEASON[d.id];
+// AUTO-9's Closets gives his All Access joke away, so it appears with that interview
+const closets = d.id === 'auto9' && !!INTERVIEW_BY.auto9 && isOut(INTERVIEW_BY.auto9);
 const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
 ---
 <ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name} | The Ship-It 500`} description={`${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`} section="drivers">
@@ -53,5 +56,22 @@ const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
         </section>
       </div>
     </div>
+    {closets && (
+      <section class="lt-sec lt-closets" aria-labelledby="h-closets">
+        <h2 id="h-closets" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">AUTO-9’s Closets</h2>
+        <p style="margin-bottom:20px">Two doors, two closets, zero cars. AUTO-9 explains what’s inside, with total confidence.</p>
+        {CLOSETS.map((c, ci) => (
+          <div class="lt-closets__group">
+            <h3 class="lt-closets__h" style={`--c:${c.color}`}>{c.title}</h3>
+            <ul class="lt-closets__grid">{c.items.map((it) => (
+              <li class="lt-closets__item">
+                <img src={`${ASSET}/video/all-access/auto9-closet-${it.key}.png`} alt={it.alt} width="480" height="480" loading="lazy" />
+                <div><h4>{it.name}</h4><p>“{it.line}”</p></div>
+              </li>
+            ))}</ul>
+          </div>
+        ))}
+      </section>
+    )}
   </div>
 </ShipIt>

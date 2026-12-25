@@ -2,7 +2,7 @@
 // Videos live in media/all-access/<id>.mp4 (+ <id>.jpg poster), outside public/, so an unreleased
 // video never gets a public URL. Release dates are in INTERVIEWS in src/data/shipit.ts.
 // The deploy workflow rebuilds every afternoon, so each one appears on its day without a new commit.
-import { copyFile, mkdir, readFile, access } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const today = () => process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
@@ -19,8 +19,9 @@ export default function allAccess() {
     const out = new URL('ship-it-500/video/all-access/', dir);
     await mkdir(out, { recursive: true });
     for (const { id } of await released()) {
-      // the video, its poster, and any props sheet that would give the episode away (<id>-props.png)
-      for (const name of [`${id}.mp4`, `${id}.jpg`, `${id}-props.png`]) {
+      // the video, its poster, and anything else that would give the episode away (<id>-props.png, <id>-closet-duck.png, ...)
+      const extras = (await readdir(new URL('media/all-access/', root))).filter((n) => n.startsWith(`${id}-`));
+      for (const name of [`${id}.mp4`, `${id}.jpg`, ...extras]) {
         const from = new URL(`media/all-access/${name}`, root);
         try { await access(from); } catch { continue; }
         await copyFile(from, new URL(name, out));
@@ -35,7 +36,7 @@ export default function allAccess() {
         // Dev server: serve released videos straight from media/all-access/.
         const ok = new Set((await released()).map((b) => b.id));
         server.middlewares.use(async (req, res, next) => {
-          const m = req.url?.match(/^\/ship-it-500\/video\/all-access\/([a-z0-9]+)(?:-props)?\.(mp4|jpg|png)$/);
+          const m = req.url?.match(/^\/ship-it-500\/video\/all-access\/([a-z0-9]+)(?:-[a-z0-9-]+)?\.(mp4|jpg|png)$/);
           if (!m || !ok.has(m[1])) return next();
           try {
             const body = await readFile(new URL(`media/all-access/${req.url.split('/').pop()}`, root));
