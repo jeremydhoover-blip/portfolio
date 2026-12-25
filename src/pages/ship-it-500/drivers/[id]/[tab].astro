@@ -3,7 +3,7 @@ import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
 import FullScreen from '../../../../components/shipit/FullScreen.astro';
-import { ASSET, BASE, BY, INTERVIEW_BY, DONE, interviewDay, isOut, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
+import { ASSET, BASE, BY, INTERVIEW_BY, DONE, interviewDay, isOut, DRIVERS, expressionsFor, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
 import { VOICE } from '../../../../data/shipit-voice';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', 'all-access': 'All Access' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
@@ -121,7 +121,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
     <div class="lt-stack">
       <section class="lt-box" aria-labelledby="h-ex">
         <div class="lt-boxh"><h2 id="h-ex">Expressions</h2><span>Select one to try it in the header</span></div>
-        <div class="lt-boxb lt-ex">{EXPRESSIONS.map((e, i) => <button type="button" data-ex={img(d.id, e)} aria-pressed={i === 0 ? 'true' : 'false'}><img src={img(d.id, e)} alt="" width="120" height="120" loading="lazy" />{e[0].toUpperCase() + e.slice(1)}</button>)}</div>
+        <div class={`lt-boxb lt-ex${expressionsFor(d.id).length === 7 ? ' lt-ex--7' : ''}`}>{expressionsFor(d.id).map((e, i) => <button type="button" data-ex={img(d.id, e)} aria-pressed={i === 0 ? 'true' : 'false'}><img src={img(d.id, e)} alt="" width="120" height="120" loading="lazy" />{e[0].toUpperCase() + e.slice(1)}</button>)}</div>
       </section>
       <section class="lt-box" aria-labelledby="h-carviews">
         <div class="lt-boxh"><h2 id="h-carviews">Car views</h2><span>{d.car}</span></div>

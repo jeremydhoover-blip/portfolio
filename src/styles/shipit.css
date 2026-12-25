@@ -261,6 +261,8 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-ex button { background: var(--W); border: var(--rule); padding: 8px 4px 6px; font-weight: 700; font-size: 14px; }
 .lt-ex button[aria-pressed="true"] { background: var(--Y); box-shadow: 4px 4px 0 var(--K); }
 .lt-ex img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 0; }
+.lt-ex--7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 900px) { .lt-ex--7 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .lt-ex { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .lt-type { font-family: var(--cond); font-style: italic; font-weight: 700; font-size: clamp(52px, 8vw, 88px); line-height: .9; color: var(--c); -webkit-text-stroke: 3px var(--K); paint-order: stroke; }
 
