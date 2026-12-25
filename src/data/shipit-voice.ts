@@ -93,6 +93,6 @@ export const VOICE: Record<string, Voice> = {
     jokes: 'Meeting invites that run long. His sidekick Recurring answers with “Heh-heh-heh. Ding!”',
     dos: ['Use the same meeting invite card every time he calls a meeting.', 'Every pivot needs a ridiculous reason.'],
     donts: ['Play him as a real villain. He’s annoying, not scary.'],
-    trailer: ['Per my last email…', 'Recurring: Heh-heh-heh. Ding!'],
+    trailer: ['Before we start the race… let’s schedule the pre-race.', 'Recurring: Heh-heh-heh. Ding!'],
   },
 };

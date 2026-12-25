@@ -90,7 +90,7 @@ export const DRIVERS: Driver[] = [
   { id: 'murk', n: 0, first: 'Middle Manager', last: 'Murk', name: 'Middle Manager Murk', role: 'Villain', color: '#a89d84', ink: '#141414',
     pal: [['Beige', '#b8ad94'], ['Gray', '#8c8a86'], ['Skin', '#e9d9b8'], ['Comb-over', '#7d7466']],
     car: 'The Synergy Saboteur', carDesc: 'A beige minivan with tinted windows and a whiteboard bolted to the roof.', silhouette: 'Boxy minivan',
-    power: 'Pulls a lever marked ALIGNMENT and every car on the track freezes mid-air.', flaw: 'Nobody reads the pre-read, including Murk. His traps backfire because he never understood the road.', quote: 'Per my last email…',
+    power: 'Pulls a lever marked ALIGNMENT and every car on the track freezes mid-air.', flaw: 'Nobody reads the pre-read, including Murk. His traps backfire because he never understood the road.', quote: 'Before we start the race… let’s schedule the pre-race.',
     arc: 'His traps escalate from a meeting to a reorg that swaps everyone’s cars. In the finale he’s defeated by something he can’t schedule: the racers deciding without him. He gets promoted.',
     voice: { voice: 'Nasal, flat', pace: 'Monotone and slow, like he’s reading from a slide', settings: 'Designed voice with a bored tag' },
     sig: { label: 'Meetings called', value: '47' }, crew: 'Recurring, a calendar with legs', sponsor: 'Under review', home: 'Lower Agenda, United Kingdom',
