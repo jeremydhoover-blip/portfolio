@@ -1,9 +1,11 @@
 ---
 import { BASE, BY, SEASON, DONE, INTERVIEW_BY, img, carNo } from '../../data/shipit';
+import { VOICE } from '../../data/shipit-voice';
 interface Props { id: string; tab: string }
 const { id, tab } = Astro.props;
 const d = BY[id], s = SEASON[id];
-const facts = [['Role', d.role], ['Car', d.car], ['Hometown', d.home], ['Crew chief', d.crew], ['Sponsor', d.sponsor]];
+const cp = VOICE[id]?.catchphrase;
+const facts = [['Role', d.role], ['Car', d.car], ['Hometown', d.home], ['Crew chief', d.crew], ['Sponsor', d.sponsor], ...(cp ? [['Catchphrase', (id === 'pingpong' ? cp : cp.slice(0, 1)).map((l) => `“${l.replace(/^(Ping|Pong): /, '')}”`).join(' ')]] : [])];
 const season = s
   ? [['Rank', s.rank], ['Points', s.pts], ['Behind', s.behind || 'Leader'], ['Legs', s.legPts.length], ['Wins', s.w], ['Top 5', s.t5], ['Laps led', s.led], ['DNF', s.dnf], ['Avg finish', s.avg]]
   : [['Rank', 'NC'], ['Legs started', DONE.length], ['Legs finished', 0], ['Traps set', DONE.length], ['Traps that worked', 0], ['Meetings called', 47]];
