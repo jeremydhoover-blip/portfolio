@@ -34,7 +34,7 @@ export const DRIVERS: Driver[] = [
   { id: 'pete', n: 3, first: 'Pixel', last: 'Pete', name: 'Pixel Pete', role: 'Product Designer', color: '#e2338a', ink: '#141414',
     pal: [['Signature', '#e2338a'], ['Shade', '#9e2461'], ['Skin', '#f1d9c0'], ['Hair', '#e8c25a']],
     car: 'The Pixel Pusher', carDesc: 'A gorgeous concept car with no doors, because doors “cluttered the silhouette.”', silhouette: 'Teardrop concept car',
-    power: 'Makes anything beautiful in one sweep of a stylus.', flaw: 'Stops every lap to nudge the hood ornament 2 pixels left.', quote: 'Can we just try it in the other blue?',
+    power: 'Makes anything beautiful in one sweep of a stylus.', flaw: 'Stops every lap to nudge the hood ornament 2 pixels left.', quote: 'Can we just try it in the other pink?',
     arc: 'Learns that a car people can’t get into isn’t a good design. He adds doors in Episode 8, which is a huge emotional moment.',
     voice: { voice: 'Calm, dry, a little particular', pace: 'Deadpan and unhurried', settings: 'Designed voice. No dreamy or gushing tags' },
     sig: { label: 'Pixels nudged', value: '1,204' }, crew: 'The 8-point grid', sponsor: 'Kerning Wax', home: 'Pixelbrook, Netherlands',

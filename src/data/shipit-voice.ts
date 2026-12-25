@@ -35,7 +35,7 @@ export const VOICE: Record<string, Voice> = {
     jokes: 'His design work: a beautiful car with no doors, one more round of notes, a softer pink.',
     dos: ['Keep him still and plain. The joke is in what he says, not how he moves.', 'Let him take a real problem as a note about color.'],
     donts: ['Gushing reads, limp wrists or any pose that plays on a stereotype. Every joke comes from the job, never from who he is.'],
-    trailer: ['Can we just… try it in the other blue?'],
+    trailer: ['Can we just… try it in the other pink?'],
     allAccess: ['It’s looking stunning. But I still have a few notes about the design.', 'The pink. It’s a little too pink.', 'What about… a ladder?'],
   },
   clara: {
