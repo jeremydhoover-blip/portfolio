@@ -103,7 +103,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
         ) : (
           <div class="lt-debsoon">
             <img src={img(d.id, 'neutral')} alt="" width="360" height="480" loading="lazy" style={`background:${d.color}`} />
-            <p><b>Coming {interviewDay(deb)}</b><br />Check back then for the full interview.</p>
+            <p><b>Coming {interviewDay(deb)}</b><br />{deb.date ? 'Check back then for the full interview.' : 'It’s being made now. Check back soon.'}</p>
           </div>
         )}
         <p class="lt-small">{deb.blurb}</p>

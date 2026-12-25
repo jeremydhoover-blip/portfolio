@@ -20,7 +20,7 @@ const leaders = [
   ['Average finish', [...STANDINGS].sort((a, b) => a.avg - b.avg)[0], 'avg'],
 ] as const;
 const crash = LAST.crash!;
-const deb = INTERVIEWS.filter(isOut).sort((a, b) => b.date.localeCompare(a.date))[0];
+const deb = INTERVIEWS.filter(isOut).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
 ---
 <ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software." section="home">
   <div class="lt-wrap">
