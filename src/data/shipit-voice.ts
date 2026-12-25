@@ -45,6 +45,7 @@ export const VOICE: Record<string, Voice> = {
     dos: ['Let her marks write themselves. Her only pencil is the yellow one behind her ear.', 'Give the Announcer a follow-up after her dry line, so the scene lands.'],
     donts: ['Put a red pencil in her hand.', 'Make her preachy. She asks, she doesn’t lecture.'],
     trailer: ['Actually, that sign…'],
+    allAccess: ['Clara Fy. English major.', 'It said “wet floor.”', 'Feedback noted. I’ll pass that along to the product team.', '…But were the words clear?'],
   },
   chad: {
     personality: 'Huge, sunny and says yes to everything. He sold it before anyone built it.',
