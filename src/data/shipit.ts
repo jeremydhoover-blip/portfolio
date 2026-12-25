@@ -222,7 +222,7 @@ export type Interview = { id: string; date?: string; title: string; blurb: strin
 export const INTERVIEWS: Interview[] = [
   { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
   { id: 'clara', date: '2027-01-07', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
-  { id: 'murk', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
+  { id: 'murk', date: '2027-01-12', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
   { id: 'chad', title: 'Chad Closewell', blurb: 'The top salesman on the Interstate sits down for his All Access interview.' },
   { id: 'sue', title: 'Sudo Sue', blurb: 'The senior engineer behind the Legacy Clunker sits down for her All Access interview.' },
   { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with the plan sits down for an All Access interview.' },
