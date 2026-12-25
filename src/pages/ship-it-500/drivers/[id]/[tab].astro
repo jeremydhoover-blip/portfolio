@@ -113,7 +113,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-deb-about">
           <div class="lt-boxh"><h2 id="h-deb-about">About Lap Tops All Access</h2><a href={`${BASE}/watch/#h-allaccess`}>All interviews</a></div>
-          <p class="lt-boxb">Go behind the pits with the racers. Before the season starts, each one sits down for a quick, very honest chat about their car, their plan and what went wrong in testing. Presented by Synergy Cola.</p>
+          <p class="lt-boxb">The racers, off the track and a little too honest. Get to know who they really are before the green flag drops. Presented by Synergy Cola.</p>
         </section>
         <Ad line={2} />
       </div>
@@ -122,7 +122,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
   {tab === 'design' && (
     <div class="lt-stack">
       <section class="lt-box" aria-labelledby="h-ex">
-        <div class="lt-boxh"><h2 id="h-ex">Expressions</h2><span>Select one to try it in the header</span></div>
+        <div class="lt-boxh"><h2 id="h-ex">Expressions</h2><span>Tap one to try it on</span></div>
         <div class={`lt-boxb lt-ex${expressionsFor(d.id).length === 7 ? ' lt-ex--7' : ''}`}>{expressionsFor(d.id).map((e, i) => <button type="button" data-ex={img(d.id, e)} aria-pressed={i === 0 ? 'true' : 'false'}><img src={img(d.id, e)} alt="" width="120" height="120" loading="lazy" />{e[0].toUpperCase() + e.slice(1)}</button>)}</div>
       </section>
       <section class="lt-box" aria-labelledby="h-carviews">

@@ -473,3 +473,13 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-guide th { font-family: var(--cond); text-transform: uppercase; }
 .lt-guide th:nth-child(2), .lt-guide td:nth-child(2) { width: 22%; }
 .lt-guide th:first-child, .lt-guide td:first-child { width: 28%; }
+
+/* Before and after copy examples (design system, Writing for the site) */
+.lt-ba { display: grid; gap: 16px; }
+.lt-ba li { display: grid; gap: 6px; }
+.lt-ba__no, .lt-ba__yes { display: block; padding-left: 30px; position: relative; }
+.lt-ba__no { color: #5c5f66; text-decoration: line-through; text-decoration-thickness: 1px; }
+.lt-ba__no::before, .lt-ba__yes::before { position: absolute; left: 0; top: 0; font-weight: 700; text-decoration: none; display: inline-block; }
+.lt-ba__no::before { content: 'Before'; content: '✕' / 'Before:'; color: var(--R); }
+.lt-ba__yes::before { content: 'After'; content: '✓' / 'After:'; color: #2f7a1f; }
+

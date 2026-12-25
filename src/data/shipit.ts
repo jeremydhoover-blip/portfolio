@@ -223,13 +223,13 @@ export const INTERVIEWS: Interview[] = [
   { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
   { id: 'clara', date: '2027-01-07', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
   { id: 'murk', date: '2027-01-12', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
-  { id: 'chad', title: 'Chad Closewell', blurb: 'The top salesman on the Interstate sits down for his All Access interview.' },
-  { id: 'sue', title: 'Sudo Sue', blurb: 'The senior engineer behind the Legacy Clunker sits down for her All Access interview.' },
-  { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with the plan sits down for an All Access interview.' },
-  { id: 'stella', title: 'Stella Stats', blurb: 'The data scientist in the Dashboard Dragster sits down for her All Access interview.' },
-  { id: 'pingpong', title: 'Ping and Pong', blurb: 'The DevOps twins sit down together for their All Access interview.' },
-  { id: 'blaze', title: 'Blaze Disrupto', blurb: 'The founder on the Hypercycle sits down for his All Access interview.' },
-  { id: 'auto9', title: 'AUTO-9', blurb: 'The AI agent in the Auto-Pilot sits down for its All Access interview.' },
+  { id: 'chad', title: 'Chad Closewell', blurb: 'The top salesman on the Interstate, and he already has a deal for you.' },
+  { id: 'sue', title: 'Sudo Sue', blurb: 'She built the Legacy Clunker, and she’s the only one who can keep it running.' },
+  { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with a plan. Ask him about the plan.' },
+  { id: 'stella', title: 'Stella Stats', blurb: 'She can’t decide until the data is perfect. The data is never perfect.' },
+  { id: 'pingpong', title: 'Ping and Pong', blurb: 'Two twins, one interview, and twice the people to blame.' },
+  { id: 'blaze', title: 'Blaze Disrupto', blurb: 'Endless confidence, a brand-new Hypercycle and someone else’s money.' },
+  { id: 'auto9', title: 'AUTO-9', blurb: 'Very fast, very polite and very sure of itself. Usually.' },
 ];
 // Today's date in Israel, where the posts go out. For a local preview, SHIPIT_TODAY=2027-01-05 pretends it's that day.
 export const TODAY = process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
