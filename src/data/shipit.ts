@@ -17,12 +17,12 @@ export type Driver = {
 export const DRIVERS: Driver[] = [
   { id: 'pat', n: 1, first: 'Pat', last: 'Roadmap', name: 'Pat Roadmap', role: 'Product Manager', color: '#2456c9', ink: '#fff',
     pal: [['Signature', '#2456c9'], ['Shade', '#193c8d'], ['Skin', '#f6cfa6'], ['Hair', '#4a2f1d']],
-    car: 'The Roadmap Rover', carDesc: 'A sleek convertible with a steering wheel, a laser pointer and no engine. Pat drives while everyone else pushes.', silhouette: 'Long convertible, no hood',
+    car: 'The Roadmap Rover', carDesc: 'A long blue convertible with tailfins and a laser pointer on the dash, for showing everyone the way.', silhouette: 'Long convertible with tailfins',
     power: 'Can redraw the course mid-race. It’s a pivot.', flaw: 'Promises every racer they’re the top priority.', quote: 'Let’s align offline.',
     arc: 'Learns that a roadmap nobody helped draw is just a wish list. In the finale, Pat finally asks the others where the road should go.',
     voice: { voice: 'Bright, confident mid-range', pace: 'Upbeat and smooth, never pauses for questions', settings: 'Younger, chipper designed voice, recast so it sits apart from the Announcer' },
     sig: { label: 'Pivots', value: '14' }, crew: 'Everyone, allegedly', sponsor: 'Gantt & Sons Timelines', home: 'Gantford, Canada',
-    bio: 'Pat runs the Roadmap Rover on vision alone. The car has a steering wheel, a laser pointer and a beautiful paint job. It does not have an engine, which is why three small figures can usually be seen pushing it from behind.' },
+    bio: 'Pat runs the Roadmap Rover on vision. The car has a laser pointer, a beautiful paint job and a roadmap that unrolls from the back seat. Pat is sure the route is the right one, whichever route it is today.' },
   { id: 'sue', n: 2, first: 'Sudo', last: 'Sue', name: 'Sudo Sue', role: 'Senior Engineer', color: '#c4561c', ink: '#141414',
     pal: [['Signature', '#c4561c'], ['Shade', '#893c14'], ['Skin', '#b87b4f'], ['Hair', '#2b1d17']],
     car: 'The Legacy Clunker', carDesc: 'Held together with duct tape and stickers that say DON’T TOUCH. The fastest car on the track, and only Sue knows how it works.', silhouette: 'Boxy jalopy with patches',
@@ -143,6 +143,8 @@ export const SEASON = S;
 export const ord = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 export const img = (id: string, e = 'neutral') => `${ASSET}/img/${id}_${e}.png`;
 export const EXPRESSIONS = ['neutral', 'smug', 'panic', 'triumph', 'dizzy'];
+// AUTO-9 also has 'wonder' and 'worried' (added for his All Access episode)
+export const expressionsFor = (id: string): string[] => (id === 'auto9' ? ['neutral', 'smug', 'wonder', 'worried', 'panic', 'triumph', 'dizzy'] : EXPRESSIONS);
 
 const standLine = () => { const [a, b] = STANDINGS, gap = a.pts - b.pts; return gap ? `${BY[a.id].name} leads the standings by ${gap} point${gap === 1 ? '' : 's'} over ${BY[b.id].name}.` : `${BY[a.id].name} and ${BY[b.id].name} are tied on points at the top, and ${BY[a.id].name} leads on the tiebreak.`; };
 export type Story = { slug: string; kind: string; title: string; dek: string; art: [string, string]; drivers: string[]; leg?: number; body: string[] };
