@@ -4,6 +4,7 @@ import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
 import FullScreen from '../../../../components/shipit/FullScreen.astro';
 import { ASSET, BASE, BY, INTERVIEW_BY, DONE, interviewDay, isOut, DRIVERS, EXPRESSIONS, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
+import { VOICE } from '../../../../data/shipit-voice';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', 'all-access': 'All Access' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
 const PROP_SHEETS: Record<string, { title: string; file: string; note: string; alt: string; w: number; h: number }[]> = {
@@ -16,6 +17,7 @@ const field = (k: 'pts' | 'led' | 'w' | 't5' | 'avg', low = false) => { const v 
 const max = STANDINGS[0].pts;
 const sheet = d.id;
 const deb = INTERVIEW_BY[d.id];
+const v = d.id in VOICE ? VOICE[d.id] : undefined;
 const cap = d.first === 'Ping and' ? 'The twins' : d.name;
 ---
 <ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name}: ${TABS[tab]} | The Ship-It 500`} description={`${TABS[tab]} for ${d.name}, ${d.role}, in The Ship-It 500.`} section="drivers">
@@ -132,6 +134,28 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
           <li><figure><div class="lt-views__img"><img class="lt-views__sil" src={`${ASSET}/img/${d.id}_car.png`} alt={`${d.car} as a solid black silhouette`} width="1120" height="600" loading="lazy" /></div><figcaption>Silhouette. It has to read as a black shape.</figcaption></figure></li>
         </ul>
       </section>
+      {v && (
+        <section class="lt-box" id="voice" aria-labelledby="h-talk" style="scroll-margin-top:24px">
+          <div class="lt-boxh"><h2 id="h-talk">{d.id === 'pingpong' ? 'How Ping and Pong talk' : `How ${d.name} talks`}</h2><span>Writing for {d.name}</span></div>
+          <div class="lt-boxb lt-grid2 lt-grid2--half">
+            <div class="lt-prose">
+              <h3 class="lt-cond lt-h3">Personality</h3>
+              <p>{v.personality}</p>
+              <h3 class="lt-cond lt-h3">How they sound</h3>
+              <p>{v.talk}</p>
+              <h3 class="lt-cond lt-h3">Where the jokes come from</h3>
+              <p>{v.jokes}</p>
+            </div>
+            <div class="lt-prose">
+              <h3 class="lt-cond lt-h3">Lines from the trailer</h3>
+              <ul class="lt-quotes">{v.trailer.map((l) => <li>“{l}”</li>)}</ul>
+              {v.allAccess && deb && isOut(deb) && (<><h3 class="lt-cond lt-h3">Lines from All Access</h3><ul class="lt-quotes">{v.allAccess.map((l) => <li>“{l}”</li>)}</ul></>)}
+              <h3 class="lt-cond lt-h3">Do and don’t</h3>
+              <ul class="lt-list">{v.dos.map((t) => <li><b>Do:</b> {t}</li>)}{v.donts.map((t) => <li><b>Don’t:</b> {t}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+      )}
       <div class="lt-grid2 lt-grid2--half">
         <section class="lt-box" aria-labelledby="h-pal">
           <div class="lt-boxh"><h2 id="h-pal">Palette</h2></div>
@@ -142,12 +166,12 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
           <div class="lt-boxb" style={`--c:${d.color}`}><p class="lt-type" aria-hidden="true">{`#${carNo(d)}`}</p><p class="lt-cond" style="font-size:42px;margin:8px 0">{d.name}</p><p class="lt-small">The show uses Bungee for numbers and signs, Lilita One for names and Nunito for captions. This site uses Archivo Narrow for every headline and Inter for reading.</p></div>
         </section>
         <section class="lt-box" aria-labelledby="h-voice">
-          <div class="lt-boxh"><h2 id="h-voice">Voice</h2></div>
+          <div class="lt-boxh"><h2 id="h-voice">Recorded voice</h2></div>
           <dl class="lt-boxb" style="display:grid;gap:10px"><div><dt class="lt-cond">Voice</dt><dd>{d.voice.voice}</dd></div><div><dt class="lt-cond">Pace and energy</dt><dd>{d.voice.pace}</dd></div><div><dt class="lt-cond">Settings</dt><dd>{d.voice.settings}</dd></div></dl>
         </section>
         <section class="lt-box" aria-labelledby="h-rules">
           <div class="lt-boxh"><h2 id="h-rules">Design rules</h2></div>
-          <ul class="lt-boxb" style="display:grid;gap:8px;list-style:disc;padding-left:36px"><li>One signature color on both the car and the outfit.</li><li>The car’s shape tells you the job before anyone speaks: {d.silhouette.toLowerCase()}.</li><li>Big head and expressive eyebrows. Most of the comedy is in reaction shots.</li><li>Flat color and a thick ink outline, with no gradients.</li></ul>
+          <ul class="lt-boxb" style="display:grid;gap:8px;list-style:disc;padding-left:36px"><li>One signature color on both the car and the outfit.</li><li>The car’s shape tells you the job before anyone speaks: {d.silhouette.toLowerCase()}.</li><li>Big head and expressive eyebrows. Most of the comedy is in reaction shots.</li><li>Flat color and a thick ink outline, with no gradients.</li><li>Both ears always show. No arms: hands are simple skin-colored ovals.</li><li>Car numbers and stickers sit fully inside one flat panel of the car.</li></ul>
         </section>
       </div>
       {(PROP_SHEETS[d.id] ?? []).map((p, i) => (

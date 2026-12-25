@@ -26,6 +26,46 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
     </ul>
   </section>
 
+  <section class="lt-wrap lt-sec" aria-labelledby="h-style" id="style-guide" style="scroll-margin-top:24px">
+    <h2 id="h-style" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">Show style guide</h2>
+    <p class="lt-lede" style="margin-bottom:20px !important">The rules every episode, interview, trailer and page follows, so the show looks and sounds like one world.</p>
+    <div class="lt-grid2 lt-grid2--half">
+      <div class="lt-box"><div class="lt-boxh"><h3>Drawing the cast</h3></div><ul class="lt-boxb lt-list lt-list--pad">
+        <li>Flat color and a thick ink outline. No gradients.</li>
+        <li>Both ears always show, even under hair or from the side.</li>
+        <li>No arms. Hands are simple skin-colored ovals, small and still, and only when there’s something to hold. <a class="lt-link" href="#h-hands">Hands</a></li>
+        <li>Pins, badges and pockets sit where no hand covers them.</li>
+        <li>A crash face is dizzy: spiral eyes and 404 stars. Nothing ever darkens the skin.</li>
+        <li>Anyone in glasses gets curved lids. Square smug lids are only for faces without glasses.</li>
+        <li>Names are exactly as on the model sheets, like Clara Fy.</li>
+      </ul></div>
+      <div class="lt-box"><div class="lt-boxh"><h3>Cars and props</h3></div><ul class="lt-boxb lt-list lt-list--pad">
+        <li>Numbers and stickers sit fully inside one flat panel of the car. <a class="lt-link" href="#h-decals">Car numbers and stickers</a></li>
+        <li>Props sit on the road or in a hand. Nothing floats.</li>
+        <li>A prop reads as one smooth piece, like Pat’s roadmap: one strip of paper, no box.</li>
+        <li>The finish truck and its checkered line are always one piece, and the v2 plate is always in the same spot.</li>
+        <li>Recurring things look the same every time. Reuse the same art across episodes.</li>
+        <li>Nothing covers the steering wheel in a close-up, and the close-up matches the car’s current look.</li>
+      </ul></div>
+      <div class="lt-box"><div class="lt-boxh"><h3>Text on screen</h3></div><ul class="lt-boxb lt-list lt-list--pad">
+        <li>No comic words like CRUNCH or BONK, and no icons or screens floating over cars.</li>
+        <li>Title plates and cards are straight. Signs tilt one degree at most.</li>
+        <li>No mirrored text or cars in wide shots.</li>
+        <li>Text fits its sign and is held long enough to read. A joke that lives on a sign gets a close-up or the Announcer reads it.</li>
+        <li>Captions stay at two lines and clear of the bottom edge.</li>
+      </ul></div>
+      <div class="lt-box"><div class="lt-boxh"><h3>Writing the jokes</h3></div><ul class="lt-boxb lt-list lt-list--pad">
+        <li>Every joke comes from the job, never from who someone is. No pose, gesture or line plays on a stereotype.</li>
+        <li>Clear at a glance, even if you’ve never written code.</li>
+        <li>Every racer gets a moment in every episode.</li>
+        <li>A scene never ends on a flat line. The Announcer gets the button.</li>
+        <li>Nobody wins on screen. The finish line drives away, and Race Control posts the official results here.</li>
+        <li>Made-up companies only. The in-car AI is an “AI assistant.”</li>
+      </ul></div>
+    </div>
+    <p style="margin-top:16px">How each character talks is on their Design tab: <span>{DRIVERS.map((d, i) => <>{i > 0 && ', '}<a class="lt-link" href={`${BASE}/drivers/${d.id}/design/#voice`}>{d.name}</a></>)}</span>, and <a class="lt-link" href={`${BASE}/announcer/#h-voice`}>the Announcer</a>.</p>
+  </section>
+
   <section class="lt-wrap lt-sec" aria-labelledby="h-col">
     <div class="lt-grid2 lt-grid2--half">
       <div class="lt-box"><div class="lt-boxh"><h2 id="h-col">Site colors</h2></div><ul class="lt-boxb lt-swatches">{site.map(([n, v]) => <li class="lt-sw" style={`--v:${v}`}><i></i><span>{n}<br /><code>{v}</code></span></li>)}</ul></div>
