@@ -7,9 +7,11 @@ import { ASSET, BASE, BY, INTERVIEW_BY, DONE, interviewDay, isOut, DRIVERS, expr
 import { VOICE } from '../../../../data/shipit-voice';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', 'all-access': 'All Access' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
-const PROP_SHEETS: Record<string, { title: string; file: string; note: string; alt: string; w: number; h: number }[]> = {
+// gated: true = the sheet gives the episode away, so it lives in media/all-access/<id>-props.png and only ships (and shows) once the interview is out
+const PROP_SHEETS: Record<string, { title: string; file: string; note: string; alt: string; w: number; h: number; gated?: boolean }[]> = {
   clara: [{ title: 'Editor’s notes and props', file: 'clara-editor-notes.png', w: 1800, h: 1300, note: 'From her All Access episode. Red marks in #e0262b with Caveat handwriting that write themselves, and two signs she edits down.', alt: "Clara Fy editor’s notes and props sheet: red marks that write themselves (a circle around ALL with the note Some?, four hundred signs struck through and rewritten as 401, a caret adding your, a check mark with keep, and the margin note Says who?), a yellow floor sign before (Caution: floor may be experiencing wetness) and after (Wet floor), Clara with her hands at her sides, her teal Microcopy Mobile, and her studio sign before (Clara’s Content Creation and Copy Center) and after (Clara’s Desk)" }],
   pete: [{ title: 'The ladder (design sketch)', file: 'pete-ladder.png', w: 1600, h: 900, note: 'From his All Access episode. Pink wireframe lines in a blue selection box, simplified in four steps until the rails are soft pink #f9c6dc and nearly invisible.', alt: "Pixel Pete’s ladder design sketch in four stages, each drawn in pink wireframe lines inside a blue dashed selection box with square handles and a version tag: LADDER with six rungs (What about… a ladder?), LADDER V2 with two thinner rungs (Something minimal.), LADDER V3 with no rungs (Maybe no rungs…) and V3 SOFT PINK with pale pink rails that almost disappear (…in a soft pink.)" }],
+  murk: [{ title: 'Meeting props and flashback', file: 'murk-props.png', gated: true, w: 1800, h: 2050, note: 'From his All Access episode. The meeting room, young Murk and his old race car for the flashback, and the two title plates: ALL-HANDS the first time, WEEKLY ALL-HANDS the week after.', alt: 'Murk meeting props and flashback sheet: a blue office chair, a wooden meeting table with a #1 MGR mug, young Murk with long windswept brown hair, his old cream #00 race car with a purple stripe, a dark company convertible driven by his old boss, the boss on his own in a green jacket, a plain email ad from Synergy Cola with a synergy.pdf attachment, a roadside FINISH sign with an arrow, and two yellow title plates reading Lap Tops ALL-HANDS and Lap Tops WEEKLY ALL-HANDS' }],
 };
 const { d, tab } = Astro.props as { d: Driver; tab: keyof typeof TABS };
 const s = SEASON[d.id];
@@ -175,10 +177,10 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
           <ul class="lt-boxb" style="display:grid;gap:8px;list-style:disc;padding-left:36px"><li>One signature color on both the car and the outfit.</li><li>The car’s shape tells you the job before anyone speaks: {d.silhouette.toLowerCase()}.</li><li>Big head and expressive eyebrows. Most of the comedy is in reaction shots.</li><li>Flat color and a thick ink outline, with no gradients.</li><li>Both ears always show. No arms: hands are simple skin-colored ovals.</li><li>Car numbers and stickers sit fully inside one flat panel of the car.</li></ul>
         </section>
       </div>
-      {(PROP_SHEETS[d.id] ?? []).map((p, i) => (
+      {(PROP_SHEETS[d.id] ?? []).filter((p) => !p.gated || (deb && isOut(deb))).map((p, i) => (
         <section class="lt-box" aria-labelledby={`h-prop-${i}`}>
-          <div class="lt-boxh"><h2 id={`h-prop-${i}`}>{p.title}</h2><a href={`${ASSET}/img/${p.file}`}>Open full size</a></div>
-          <div class="lt-boxb"><p class="lt-small" style="margin-bottom:12px">{p.note}</p><img src={`${ASSET}/img/${p.file}`} alt={p.alt} width={p.w} height={p.h} style="width:100%;height:auto" loading="lazy" /></div>
+          <div class="lt-boxh"><h2 id={`h-prop-${i}`}>{p.title}</h2><a href={`${ASSET}/${p.gated ? 'video/all-access' : 'img'}/${p.file}`}>Open full size</a></div>
+          <div class="lt-boxb"><p class="lt-small" style="margin-bottom:12px">{p.note}</p><img src={`${ASSET}/${p.gated ? 'video/all-access' : 'img'}/${p.file}`} alt={p.alt} width={p.w} height={p.h} style="width:100%;height:auto" loading="lazy" /></div>
         </section>
       ))}
       <section class="lt-box" aria-labelledby="h-sheet">

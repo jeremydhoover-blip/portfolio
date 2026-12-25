@@ -4,7 +4,8 @@ import Card from '../../components/shipit/Card.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Sign from '../../components/shipit/Sign.astro';
 import Pres from '../../components/shipit/Pres.astro';
-import { BASE, DRIVERS, NEXT, panel } from '../../data/shipit';
+import { BASE, DRIVERS, NEXT, panel, INTERVIEW_BY, isOut } from '../../data/shipit';
+const murkOut = !!INTERVIEW_BY.murk && isOut(INTERVIEW_BY.murk);
 const site = [['Ink', '#141414'], ['Concrete', '#e8e9ec'], ['Blue', '#2d62c9'], ['Red', '#d63e2c'], ['Yellow', '#f4c21b'], ['Green', '#78b13b']];
 const syn = [['Synergy red', '#d6392d'], ['Can silver', '#cfd4da'], ['Fizz white', '#ffffff'], ['Sunset peach', '#ffe1c4']];
 const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zero calories. Zero deliverables.', 'Let’s take this offline. With a Synergy.', 'Same alignment, fewer action items.'];
@@ -228,6 +229,22 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
       <li><b>Four stages:</b> LADDER (six rungs), LADDER V2 (two thinner rungs), LADDER V3 (no rungs) and V3 SOFT PINK, with rails in <code>#f9c6dc</code> that almost vanish.</li>
     </ul>
   </section>
+
+  {murkOut && (
+  <section class="lt-wrap lt-sec" aria-labelledby="h-murk-props" style="scroll-margin-top:24px">
+    <h2 id="h-murk-props" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">All Access: Murk’s meeting</h2>
+    <p style="margin-bottom:16px">Murk turns his interview into a meeting, and Recurring makes it a weekly.</p>
+    <div class="lt-box">
+      <div class="lt-boxh"><h3>Meeting props and flashback</h3><a href="/ship-it-500/video/all-access/murk-props.png">Open full size</a></div>
+      <div class="lt-boxb"><img src="/ship-it-500/video/all-access/murk-props.png" alt="Murk meeting props and flashback sheet: a blue office chair, a wooden meeting table with a #1 MGR mug, young Murk with long windswept brown hair, his old cream #00 race car with a purple stripe, a dark company convertible driven by his old boss, the boss on his own in a green jacket, a plain email ad from Synergy Cola with a synergy.pdf attachment, a roadside FINISH sign with an arrow, and two yellow title plates reading Lap Tops ALL-HANDS and Lap Tops WEEKLY ALL-HANDS" width="1800" height="2050" style="width:100%;height:auto" loading="lazy" /></div>
+    </div>
+    <ul class="lt-list" style="margin-top:16px">
+      <li><b>Title plates:</b> the same straight yellow plate as All Access, reading ALL-HANDS the first time and WEEKLY ALL-HANDS the week after.</li>
+      <li><b>Flashback:</b> young Murk had long hair and a cream #00 race car with a purple stripe, before the promotion.</li>
+      <li><b>The ad:</b> a plain email from Synergy Cola replaces the loud commercial.</li>
+    </ul>
+  </section>
+  )}
 
   <section class="lt-wrap lt-sec" aria-labelledby="synergy-cola" style="scroll-margin-top:24px">
     <h2 id="synergy-cola" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">Synergy Cola</h2>
