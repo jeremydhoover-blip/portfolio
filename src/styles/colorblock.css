@@ -1282,3 +1282,5 @@ html body.pz-filmpage .pz .pc .pz-char__quote--B p { color: #f6eedf !important; 
 html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 48px !important; padding-bottom: 44px !important; }
 html body.pz-filmpage .pz .pz-char__name { margin-bottom: 12px !important; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 104px !important; padding-bottom: 40px !important; } }
+/* /film: How I made it is the heading and the tool columns only */
+html body.pz-filmpage .pz .pc.pz-filmhow .pz-stack { margin-top: 26px; }

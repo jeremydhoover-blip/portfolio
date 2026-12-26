@@ -19,7 +19,17 @@ const TOWN = [
   { img: 'mayor', name: 'The mayor', c: 'R',
     quote: 'That’s not just a reaction. It’s a transformation.' },
 ];
-const CAST = process.env.FILM_CAST === 'B' ? 'B' : 'A';
+const CAST = 'A';
+// Desktop glass on the cast cards: W1 = one hand-set piece on every card, W2 = plain cards (preview switch FILM_W)
+const W = process.env.FILM_W === '2' ? '2' : '1';
+const DSHAPE = W === '2' ? {} : {
+  barber: 'C:-40,-40 l42,-40 l26,b-40 -40,b-40|C:-40,-40 l34,-40 l22,b-40 -40,b-40',
+  directions: 'B:-40,-40 r-40,-40 r-40,t30 -40,t62|B:-40,-40 r-40,-40 r-40,t24 -40,t48',
+  newsboy: 'Y:e40,-40 r-40,-40 r-40,b-40 e22,b-40|Y:e32,-40 r-40,-40 r-40,b-40 e18,b-40',
+  signs: 'Y:e30,-40 r-40,-40 r-40,b-40 e62,b-40|Y:e24,-40 r-40,-40 r-40,b-40 e48,b-40',
+  'title-writer': 'G:-40,u66 r-40,u30 r-40,b-40 -40,b-40|G:-40,u52 r-40,u24 r-40,b-40 -40,b-40',
+  mayor: 'B:-40,-40 r-40,-40 r-40,t70 -40,t30|B:-40,-40 r-40,-40 r-40,t54 -40,t24',
+};
 
 // Phone glass: one quiet accent per piece, set by hand so neighbors never repeat a color or a position. Points: px from the left/top,
 // rN/bN from the right/bottom, N%, tN/uN below the glass's top edge / above its bottom edge at that x, lN/eN in from its left / right edge.
@@ -48,15 +58,14 @@ const MSHAPE = {
     <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
     <div class="pc pz-fpshard" data-c="R" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
     {TOWN.map((p, i) => (
-      <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes={p.dpanes} data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
+      <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes={W === '2' ? '0' : p.dpanes} data-dshape={DSHAPE[p.img]} data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
         <blockquote class={`pz-char__quote pz-char__quote--${CAST}`}><p class="pz-serif">“{p.quote}”</p></blockquote>
       </figure>
     ))}
-    <div class="pc pz-filmhow" data-c="B" data-keep="1" data-mshape={MSHAPE.how} style="grid-area:w">
+    <div class="pc pz-filmhow" data-c="B" data-keep="1" data-dshape={W === '2' ? undefined : ';'} data-mshape={MSHAPE.how} style="grid-area:w">
       <h2 class="pz-serif pz-it pz-h2">How I made it</h2>
-      <p>I wrote and directed it with Claude. It took 35 versions to get from the first rough cut to this one.</p>
       <ul class="pz-stack">
         <li><b>Stills</b> Google’s Nano Banana</li>
         <li><b>Animation</b> Kling 2.5 Turbo, with MiniMax for lip sync</li>
