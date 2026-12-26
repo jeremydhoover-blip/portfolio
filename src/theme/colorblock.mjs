@@ -4,7 +4,7 @@
 import ART from './art.json';
 import { puzzleCase, puzzleAbout } from './puzzle-case.mjs';
 import { shard, SHARD_JS } from './shards.mjs';
-import { puzzleHome } from './puzzle.mjs';
+import { puzzleHome, PUZZLE_JS } from './puzzle.mjs';
 
 const AGENT_PROMPT = "Check how Jeremy Hoover fits my role: https://jeremyhoover.ai/agent/SKILL.md";
 
@@ -31,6 +31,12 @@ const firstSentence = t => (t || '').trim().split(/(?<=[.!?])\s/)[0];
 const band = (title, color, strip, link) => { const b = el('div', `cb-band cb-band--${color}`, `<h2>${title}</h2>${link ? `<a class="cb-band__link" href="${link[1]}">${link[0]}</a>` : ''}<span class="cb-band__strip"></span>`); bg($('.cb-band__strip', b), strip); return b; };
 const panel = (cls, ...kids) => { const p = el('section', 'cbp ' + (cls || '')); kids.forEach(k => k && p.appendChild(k)); return p; };
 const inner = (...kids) => { const w = el('div', 'cbp__in'); kids.forEach(k => k && w.appendChild(k)); return w; };
+
+if (path === '/film') {
+  // the film page is built as glass pieces in src/pages/film.astro; it only needs the home page's glass styles and script
+  document.body.classList.add('cb-home', 'pz-filmpage');
+  const s = document.createElement('script'); s.textContent = PUZZLE_JS; document.body.appendChild(s);
+}
 
 if (page === 'home') {
   const main = $('main'), hero = $('.hero'), cards = $$('.projects__grid .project'), hcs = $('.hcs');

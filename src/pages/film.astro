@@ -1,0 +1,76 @@
+---
+// The Silent Treatment: the film's own page, for links from LinkedIn, applications and festivals.
+// The color-block middleware turns this into glass pieces (body.pz-filmpage); the film block is shared with the home page.
+import Base from '../layouts/Base.astro';
+import { FILM, filmBlock } from '../data/film.mjs';
+// Meet the town: each character talks like a different bad AI habit. Quotes are word for word from the film (v35):
+// spoken lines from the film's line list, sign and title card text as it appears on screen.
+const TOWN = [
+  { img: 'barber', name: 'The barber', habit: 'Answers a hello with a history lesson.', c: 'R',
+    before: 'Good morning! Barbershops have a rich and fascinating history, dating back to ancient Egypt. Would you like me to start with the razor, or the origins of the striped pole?',
+    after: 'Haircut, mister? Have a seat, won’t take but a minute.' },
+  { img: 'directions', name: 'The woman with directions', habit: 'Won’t pick a direction.', c: 'Y',
+    before: 'Both directions offer unique benefits!',
+    after: 'Just head that way and take a left at the corner.' },
+  { img: 'newsboy', dpanes: '0', name: 'The newsboy', habit: 'Asks if you want the answer instead of giving it.', c: 'G',
+    before: 'Would you like me to tell you how much it costs?',
+    after: 'Two cents, mister!' },
+  { img: 'signs', name: 'The shop signs', habit: 'Everything is “not just” something.', c: 'B',
+    before: 'Eggs. Not just breakfast. A testament to the rich tapestry of farm life.',
+    after: 'Eggs are thirty cents a dozen.', afterBy: 'the grocer' },
+  { img: 'title-writer', name: 'The title cards', habit: 'Uses eleven words where five will do.', c: 'C',
+    before: 'The gentleman commences ambulatory transit in the direction of the locomotive.',
+    after: 'He runs for the train.' },
+  { img: 'mayor', name: 'The mayor', habit: 'Turns everything into a transformation.', c: 'R',
+    before: 'That’s not just a reaction. It’s a transformation. And it raises several important questions.' },
+];
+
+// Phone glass: one quiet accent per piece, set by hand so neighbors never repeat a color or a position. Points: px from the left/top,
+// rN/bN from the right/bottom, N%, tN/uN below the glass's top edge / above its bottom edge at that x, lN/eN in from its left / right edge.
+const MSHAPE = {
+  head: 'B:-40,u140 r-40,u60 r-40,b-40 -40,b-40|B:-40,u110 r-40,u50 r-40,b-40 -40,b-40',
+  'title-writer': ';',
+  town: 'C:-40,-40 r-40,-40 r-40,t30 -40,t84',
+  barber: 'B:-40,b112 55%,b78 r-40,b48 r-40,b-40 -40,b-40',
+  directions: 'C:-40,-40 l30,-40 l64,b-40 -40,b-40',
+  newsboy: 'R:-40,-40 r-40,-40 r-40,t110 -40,t34',
+  signs: 'Y:r34,-40 r-40,-40 r-40,b-40 r84,b-40 r56,52%',
+  mayor: 'C:-40,b150 r-40,b56 r-40,b-40 -40,b-40',
+  how: 'G:-40,-40 r-40,-40 r-40,t30 -40,t74',
+};
+---
+<Base title={`${FILM.title}: a short film by Jeremy Hoover`} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
+  <div class="pz pz--film" data-seed="11">
+    <div class="pc pz-filmhead" data-c="Y" data-keep="1" data-mshape={MSHAPE.head} style="grid-area:h">
+      <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
+      <p class="pz-filmhead__p">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p>
+    </div>
+    <Fragment set:html={filmBlock()} />
+    <div class="pc pz-townhead" data-c="G" data-keep="1" data-mshape={MSHAPE.town} style="grid-area:t">
+      <h2 class="pz-serif pz-it pz-h2">Meet the town</h2>
+      <p>Everyone in town talks like an AI chatbot with a different bad habit. Once the guidelines are fixed, they say what they mean.</p>
+    </div>
+    <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
+    <div class="pc pz-fpshard" data-c="R" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
+    {TOWN.map((p, i) => (
+      <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes={p.dpanes} data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
+        <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
+        <h3 class="pz-serif pz-char__name">{p.name}</h3>
+        <p class="pz-char__habit">{p.habit}</p>
+        <p class="pz-char__q"><b>{p.after ? 'Before' : 'What he says'}</b> “{p.before}”</p>
+        {p.after ? <p class="pz-char__q"><b>After</b> “{p.after}”{p.afterBy ? <span class="pz-char__by"> ({p.afterBy})</span> : null}</p> : null}
+      </figure>
+    ))}
+    <div class="pc pz-filmhow" data-c="B" data-keep="1" data-mshape={MSHAPE.how} style="grid-area:w">
+      <h2 class="pz-serif pz-it pz-h2">How I made it</h2>
+      <p>I wrote and directed it with Claude. It took 35 versions to get from the first rough cut to this one.</p>
+      <ul class="pz-stack">
+        <li><b>Stills</b> Google’s Nano Banana</li>
+        <li><b>Animation</b> Kling 2.5 Turbo, with MiniMax for lip sync</li>
+        <li><b>Voices</b> ElevenLabs, including a clone of my own voice</li>
+        <li><b>Editing, film look, and sound</b> Claude, with ffmpeg and Python</li>
+      </ul>
+      <p><a class="pz-btn pz-btn--y" href="/">Back to my work</a></p>
+    </div>
+  </div>
+</Base>

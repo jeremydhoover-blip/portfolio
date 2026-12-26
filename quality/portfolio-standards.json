@@ -30,7 +30,8 @@
       "ship-it-500/news/clara-wins-requirements/index.html",
       "ship-it-500/watch/index.html",
       "ship-it-500/announcer/index.html",
-      "ship-it-500/design-system/index.html"
+      "ship-it-500/design-system/index.html",
+      "film/index.html"
     ],
     "forbiddenDomains": [
       "jeremyhoover.io"
