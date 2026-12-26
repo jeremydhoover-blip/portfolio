@@ -49,9 +49,9 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
     // the film: plays in its own block, above "More case studies"
     filmBlock(),
     // beside the film: a link to the film page and a colored shard
-    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
-    `<div class="pc pz-filmshard" data-c="R" style="grid-area:fs" aria-hidden="true"></div>`,
-    `<div class="pc pz-title" data-mw="r" data-c="B" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
+    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dcut="${process.env.FILM_FLCUT === '2' ? 'tr,170,150,G' : (process.env.FILM_FLSPEC || 'br,130,300,G|br,110,250,G|br,90,200,G')}" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
+    `<div class="pc pz-filmshard" data-c="R" data-dmerge="1" style="grid-area:fs" aria-hidden="true"></div>`,
+    `<div class="pc pz-title" data-mw="r" data-c="B" data-dcut="0.78,0.86,-0.45,C" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
     ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}" style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
     `<div class="pc pz-group pz-group--prog" data-c="Y" style="grid-area:P" id="program"><div class="z pz-zone pz-zone--prog" data-z="Y" data-mpanes="1" style="grid-area:P"><h2 class="pz-serif pz-prog__h">Technical Content Designer Program</h2><p class="pz-small"><b>${esc(orgRole)}</b> · ${esc(orgName)}</p>
       <p class="pz-sub">${esc(txt('.program__summary', prog))}</p><p class="pz-tags">${topics.map((t) => `<span class="pz-tag">${esc(t)}</span>`).join('')}</p><p class="pz-prog__more"><a class="pz-btn" href="${esc(progLink)}" ${ext}>Explore the program ↗</a></p></div>
@@ -186,7 +186,7 @@ function draw(comp) {
     return [[part, zz[0]]];
   };
   // 1) cut every piece into panes
-  const all = [], outlines = [];
+  const all = [], outlines = [], outlineMerged = new Set();
   pcs.forEach((p, idx) => {
     const P = outline(p); p.el.dataset.poly = JSON.stringify(P); outlines.push(P);
     // keep the case study chip well inside the glass: nudge it in from the corner until all its corners clear the outline
@@ -211,6 +211,27 @@ function draw(comp) {
       if (!zp) return all.push({ idx, q, c: z ? z.c : p.el.dataset.c, img: z && z.el.dataset.img });
       const zb = boxes.filter((bx) => bx[0] >= z.x0 - 4 && bx[2] <= z.x1 + 4 && bx[1] >= z.y0 - 4 && bx[3] <= z.y1 + 4);
       panes(q, z.c, +zp, zb, true, z.el.dataset.alt, +z.el.dataset.thick || 46).forEach((o) => all.push({ idx, ...o })); });
+    else if ((p.el.dataset.dcut && innerWidth > 900) || (p.el.dataset.mcut && innerWidth <= 900)) {
+      // a fixed accent on desktop: the usual random cut is still made and colored (hidden), so every other piece keeps the same shapes and colors
+      panes(P, p.el.dataset.c, 1, boxes, !!p.el.dataset.keep, p.el.dataset.alt).forEach((o) => all.push({ idx, ...o, ghost: true }));
+      // dcut (desktop): x and y as fractions of the piece, angle, color. mcut (phone): side, two offsets in px, color
+      // a piece marked data-dmerge joins the piece before it on desktop: one outline, one accent, no lead between them
+      const nx = pcs[idx + 1], merge = innerWidth > 900 && nx && nx.el.dataset.dmerge != null && nx.x0 === p.x0 && nx.x1 === p.x1 && nx.y0 === p.y1;
+      let Q = P, y1 = p.y1;
+      if (merge) { const N = outline(nx), at = (x, y) => moved.get(x + ',' + y), iBR = P.indexOf(at(p.x1, p.y1)), iBL = P.indexOf(at(p.x0, p.y1)), j = N.indexOf(at(nx.x1, nx.y0));
+        if (iBR > 0 && iBL > iBR && j > 0) { Q = [...P.slice(0, iBR + 1), ...N.slice(j + 1), ...P.slice(iBL)]; outlines[idx] = Q; outlineMerged.add(idx); y1 = nx.y1; } }
+      // several specs may be given, split by |: the first one that clears the text is used
+      const w = p.x1 - p.x0, h = y1 - p.y0; let done = false;
+      for (const sp of (innerWidth > 900 ? p.el.dataset.dcut : p.el.dataset.mcut).split('|')) { const spec = sp.split(','); let o, t, fc;
+        if (!isNaN(+spec[0])) { o = [p.x0 + w * +spec[0], p.y0 + h * +spec[1]]; t = +spec[2]; fc = spec[3]; }
+        else { const [sd, a0, b0, c] = spec, a = +a0, b = +b0; fc = c;
+          const L = { top: [[0, a], [w, b]], bottom: [[0, h - a], [w, h - b]], left: [[a, 0], [b, h]], right: [[w - a, 0], [w - b, h]], tl: [[a, 0], [0, b]], tr: [[w - a, 0], [w, b]], bl: [[0, h - a], [b, h]], br: [[w - a, h], [w, h - b]] }[sd];
+          o = [p.x0 + (L[0][0] + L[1][0]) / 2, p.y0 + (L[0][1] + L[1][1]) / 2]; t = Math.atan2(L[1][1] - L[0][1], L[1][0] - L[0][0]); }
+        const [A, B, seg] = cut(Q, o, t);
+        if (A.length > 2 && B.length > 2 && seg.length === 2 && !boxes.some((bx) => segHits(seg[0], seg[1], bx))) { const big = area(A) > area(B) ? A : B; all.push({ idx, q: big, c: p.el.dataset.c, fixed: true }, { idx, q: big === A ? B : A, c: fc, fixed: true }); all.forEach((o) => { if (o.idx === idx && o.ghost) o.hide = true; }); done = true; break; } }
+      if (done);
+      else { console.warn('pz: fixed accent skipped, it would cross the text', p.el.style.gridArea); if (Q !== P) all.push({ idx, q: Q, c: p.el.dataset.c, fixed: true }), all.forEach((o) => { if (o.idx === idx && o.ghost) o.hide = true; }); else all.forEach((o) => { if (o.idx === idx) o.ghost = false; }); }
+    }
     else panes(P, p.el.dataset.c, (innerWidth > 900 && p.el.dataset.dpanes != null) ? +p.el.dataset.dpanes : p.el.dataset.panes != null ? +p.el.dataset.panes : 1, boxes, !!p.el.dataset.keep, p.el.dataset.alt, +p.el.dataset.thick || 46, !!p.el.dataset.steep && innerWidth > 900).forEach((o) => all.push({ idx, ...o }));
   });
   // 2) color the free panes so no two touching panes share a color, and the colors stay evenly spread
@@ -220,9 +241,9 @@ function draw(comp) {
         for (let j = 0; j < b.length; j++) { const p1 = b[j], p2 = b[(j + 1) % b.length], dx = p2[0] - p1[0], dy = p2[1] - p1[1], l2 = dx * dx + dy * dy || 1;
           const s2 = Math.max(0, Math.min(1, ((x - p1[0]) * dx + (y - p1[1]) * dy) / l2)); if (Math.hypot(x - p1[0] - s2 * dx, y - p1[1] - s2 * dy) < 9) { hits++; break; } } } }
     return hits >= 4; };
-  const used = { B: 0, R: 0, Y: 0, G: 0, C: 0 }; all.forEach((o) => { if (o.c && used[o.c] != null) used[o.c] += area(o.q); });
+  const used = { B: 0, R: 0, Y: 0, G: 0, C: 0 }; all.forEach((o) => { if (o.c && !o.fixed && used[o.c] != null) used[o.c] += area(o.q); });
   all.filter((o) => !o.c).sort((u, v) => cen(u.q)[1] - cen(v.q)[1]).forEach((o) => {
-    const taken = new Set(all.filter((x) => x !== o && x.c && near(o.q, x.q)).map((x) => x.c));
+    const taken = new Set(all.filter((x) => x !== o && x.c && !x.fixed && near(o.q, x.q)).map((x) => x.c));
     const ok = o.fam.filter((c) => !taken.has(c));
     const pick = o.alt && !taken.has(o.alt) ? o.alt : (ok.length ? ok : ['C']).slice().sort((u, v) => used[u] - used[v])[0];
     o.c = pick; used[pick] += area(o.q);
@@ -230,7 +251,8 @@ function draw(comp) {
   // 3) draw
   let svg = '';
   pcs.forEach((p, idx) => { let g = '';
-    all.filter((o) => o.idx === idx).forEach((o) => { g += o.img ? imgPane(o.q, o.img, idx, o.mid) : poly(o.q, o.c, 3); });
+    if (p.el.dataset.dmerge != null && idx > 0 && outlines[idx - 1] !== outlines[idx] && innerWidth > 900 && pcs[idx - 1].el.dataset.dcut && outlineMerged.has(idx - 1)) return;
+    all.filter((o) => o.idx === idx && !o.hide).forEach((o) => { g += o.img ? imgPane(o.q, o.img, idx, o.mid) : poly(o.q, o.c, 3); });
     svg += unit(p, idx, outlines[idx], g); });
   comp.insertAdjacentHTML('afterbegin', '<svg class="pz-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">' + svg + '</svg>');
   // line the header up with the glass: its left with the first piece's top-left corner, its right with the sheet's top-right corner

@@ -1251,3 +1251,15 @@ html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
   html body.cb-home .pz .pz-filmshard { display: none !important; }
   html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
 }
+/* /film on the phone: each piece's accent is set by hand (data-mcut), so the text keeps clear of it */
+@media (max-width: 900px) {
+  html body.pz-filmpage .pz .pc.pz-filmhead { padding-right: 100px !important; }
+  html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 128px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c1"] { padding-bottom: 132px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c2"] { padding-right: 108px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c3"] { padding-top: 96px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c4"] { padding-bottom: 150px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c5"] { padding-top: 136px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c6"] { padding-bottom: 136px !important; }
+  html body.pz-filmpage .pz .pc.pz-filmhow { padding-bottom: 112px !important; }
+}
