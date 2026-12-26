@@ -1180,10 +1180,6 @@ html body.pz-casepage .pz .pzc-prose pre code { background: none; color: inherit
 html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M M M M M'
     'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
-html body.cb-home .pz.pz--sep { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 's1 s1 s1 s1 s1 s1 s1 s1 s1 s1 s1 s1' 'M M M M M M M M M M M M' 's2 s2 s2 s2 s2 s2 s2 s2 s2 s2 s2 s2'
-    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
-    'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
-html body.cb-home .pz > .pc.pz-sep.pz-sep.pz-sep { padding: 0 !important; min-height: 46px; }
 html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; cursor: default; }
 /* the poster is the glass itself (drawn by the puzzle script); the film plays in a 16:9 box set just inside the lead */
 html body.cb-home .pz .pz-film__box { position: relative; width: 100%; aspect-ratio: 16 / 9; }
@@ -1206,13 +1202,10 @@ html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y)
 @media (max-width: 900px) {
   html body.cb-home .pz.pz--mA { grid-template-areas: 'N' 'M' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
   html body.cb-home .pz.pz--mB { grid-template-areas: 'N' 'F' 'M' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz.pz--sep.pz--mA { grid-template-areas: 'N' 's1' 'M' 's2' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz.pz--sep.pz--mB { grid-template-areas: 'N' 'F' 's1' 'M' 's2' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
   html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
   html body.cb-home .pz .pz-film__v { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
   html body.cb-home .pz .pz-film__fs { right: 14px; top: 14px; }
   html body.cb-home .pz .pz-film__len svg { display: none; }
-  html body.cb-home .pz > .pc.pz-sep.pz-sep.pz-sep { padding: 0 !important; min-height: 34px; }
   html body.cb-home .pz .pz-film__big { left: 27%; top: 76%; width: 60px; height: 60px; border-width: 3px; box-shadow: 4px 4px 0 var(--K); }
   html body.cb-home .pz .pz-film__big svg { width: 32px; height: 32px; margin-left: 5px; }
   html body.cb-home .pz .pz-film__len { right: 12px; bottom: 12px; font-size: 13px; padding: 5px 8px 4px; }
@@ -1245,3 +1238,25 @@ html body.pz-filmpage .pz .pz-stack { list-style: none; padding: 0; margin: 22px
 html body.pz-filmpage .pz .pz-stack li { font-size: 16px; line-height: 1.45; border-top: 3px solid currentColor; padding-top: 10px; }
 html body.pz-filmpage .pz .pz-stack b { display: block; font: 800 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pz-stack { grid-template-columns: 1fr 1fr; } }
+/* film block, layout 1: the film takes two thirds of a row, with a link piece and a shard beside it */
+html body.cb-home .pz.pz--film1 { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M fl fl fl fl' 'M M M M M M M M fs fs fs fs'
+    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+    'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
+/* layout 2: the film sits in the case studies group, bigger than the cards around it */
+html body.cb-home .pz.pz--film2 { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A'
+    'T T T T M M M M M M M M' 'm1 m1 m1 m1 M M M M M M M M' 'm2 m2 m2 m2 m3 m3 m3 m3 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+    'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
+html body.cb-home .pz.pz--film2 > .pc.pz-title { padding-top: 56px !important; padding-bottom: 40px !important; }
+html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 0 56px !important; }
+html body.cb-home .pz .pz-filmlink { padding: 56px 56px 60px !important; }
+html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
+@media (max-width: 900px) {
+  html body.cb-home .pz.pz--mA { grid-template-areas: 'N' 'M' 'fl' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz.pz--mB { grid-template-areas: 'N' 'F' 'M' 'fl' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz.pz--film2.pz--mA { grid-template-areas: 'N' 'M' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz.pz--film2.pz--mB { grid-template-areas: 'N' 'F' 'M' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz .pz-filmshard { display: none !important; }
+  html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 0 64px !important; }
+}
+/* phone preview option: the film block without the colored shards under it */
+@media (max-width: 900px) { html body.cb-home .pz.pz--noshard > .pc.pz-film.pz-film.pz-film { padding: 0 !important; } }

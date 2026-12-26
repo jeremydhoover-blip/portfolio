@@ -46,10 +46,12 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
       <div class="pz-agent__row"><div class="z pz-agent__tag" data-z="Y">Give this to<br>your AI agent</div><div class="z pz-agent__icons" data-z="B"><span class="pz-agent__works">Works with</span>${icons}</div></div>
       <div class="pz-agent__row pz-agent__row--cmd"><div class="z pz-agent__cmd" data-z="C"><code class="pz-agent__code"><span class="pz-agent__dollar" aria-hidden="true">$</span> <span class="pz-agent__line">${esc(prompt.replace('https://', ''))}</span></code></div><div class="z pz-agent__copy" data-z="R"><i class="pz-agent__key"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8h11v13H8zM5 3h11v3H8a3 3 0 0 0-3 3v9H5z" fill="currentColor"/></svg><span>Copy</span></i></div></div>
     </div>`,
-    // the film: plays in its own block. Separator pieces (white glass) are a preview option.
-    ...(process.env.FILM_SEP === '1' ? [`<div class="pc pz-sep" data-c="W" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>`] : []),
+    // the film: plays in its own block, above "More case studies"
     filmBlock(),
-    ...(process.env.FILM_SEP === '1' ? [`<div class="pc pz-sep" data-c="W" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>`] : []),
+    ...(process.env.FILM_LAYOUT === '2' ? [] : [
+      `<a class="pc pz-filmlink" data-c="Y" data-keep="1" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">Everyone in the film talks like an AI chatbot with a different bad habit.</p><span class="pz-link">See the film page ↗</span></a>`,
+      `<div class="pc pz-filmshard" data-c="R" style="grid-area:fs" aria-hidden="true"></div>`,
+    ]),
     `<div class="pc pz-title" data-mw="r" data-c="B" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
     ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}" style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
     `<div class="pc pz-group pz-group--prog" data-c="Y" style="grid-area:P" id="program"><div class="z pz-zone pz-zone--prog" data-z="Y" data-mpanes="1" style="grid-area:P"><h2 class="pz-serif pz-prog__h">Technical Content Designer Program</h2><p class="pz-small"><b>${esc(orgRole)}</b> · ${esc(orgName)}</p>
@@ -68,7 +70,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
   ];
 
   const pz = document.createElement('div');
-  pz.className = 'pz' + (process.env.FILM_SEP === '1' ? ' pz--sep' : '') + (process.env.FILM_MOBILE === 'A' ? ' pz--mA' : ' pz--mB'); pz.dataset.seed = '7';
+  pz.className = 'pz' + (process.env.FILM_MOBILE === 'A' ? ' pz--mA' : ' pz--mB') + (process.env.FILM_LAYOUT === '2' ? ' pz--film2' : ' pz--film1') + (process.env.FILM_SHARDS === '0' ? ' pz--noshard' : ''); pz.dataset.seed = '7';
   pz.innerHTML = pieces.join('\n');
   // blocks that belong together become one piece: each block turns into a zone (one pane) of a shared piece
   [['K', 'L'], ['V', 'S', 'U']].forEach((names) => {
@@ -89,8 +91,8 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
 // Browser side: measure each piece, move every shared corner once so neighbors stay locked,
 // then cut each piece into a few panes of its color family with lines that stay off the words.
 export const PUZZLE_JS = `(() => {
-const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf', W: '#ffffff' };
-const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'], W: ['W'] };
+const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
+const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'] };
 const rng = (s) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 const area = (P) => Math.abs(P.reduce((s, q, i) => { const n = P[(i + 1) % P.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0)) / 2;
 const cen = (P) => [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
@@ -107,13 +109,15 @@ function draw(comp) {
   const r = rng(+comp.dataset.seed || 1), cr = comp.getBoundingClientRect();
   const W = Math.round(cr.width), H = Math.round(cr.height), k = Math.min(1, W / 1280), narrow = W < 760;
   const jx = narrow ? 36 : 130 * k, jy = narrow ? 44 : 100;
-  const pcs = [...comp.querySelectorAll(':scope > .pc')].map((el) => { const b = el.getBoundingClientRect(); return { el, x0: Math.round(b.left - cr.left), y0: Math.round(b.top - cr.top), x1: Math.round(b.right - cr.left), y1: Math.round(b.bottom - cr.top) }; });
+  const pcs = [...comp.querySelectorAll(':scope > .pc')].filter((el) => el.getClientRects().length).map((el) => { const b = el.getBoundingClientRect(); return { el, x0: Math.round(b.left - cr.left), y0: Math.round(b.top - cr.top), x1: Math.round(b.right - cr.left), y1: Math.round(b.bottom - cr.top) }; });
   const moved = new Map(), corners = [];
   pcs.forEach((p) => corners.push([p.x0, p.y0], [p.x1, p.y0], [p.x1, p.y1], [p.x0, p.y1]));
   // a calm piece (the agent piece) keeps its corners near level, so its panes hug the content with no empty glass
   const calm = new Set(); pcs.filter((p) => p.el.dataset.calm).forEach((p) => corners.forEach(([x, y]) => { if ((y === p.y0 || y === p.y1) && x >= p.x0 && x <= p.x1) calm.add(x + ',' + y); }));
-  corners.forEach(([x, y]) => { const key = x + ',' + y; if (moved.has(key)) return; const ex = x <= 0 || x >= W, ey = y <= 0 || y >= H, cy = calm.has(key) ? 0.2 : 1;
-    moved.set(key, [x + (r() - 0.5) * (ex ? (narrow ? 12 : 50) : jx), y + (r() - 0.5) * (ey ? 40 : jy) * cy]); });
+  // a still piece (the film) keeps its outline nearly square, so the lead never cuts into the picture
+  const still = new Set(); pcs.filter((p) => p.el.dataset.still).forEach((p) => corners.forEach(([x, y]) => { if (((y === p.y0 || y === p.y1) && x >= p.x0 && x <= p.x1) || ((x === p.x0 || x === p.x1) && y >= p.y0 && y <= p.y1)) still.add(x + ',' + y); }));
+  corners.forEach(([x, y]) => { const key = x + ',' + y; if (moved.has(key)) return; const ex = x <= 0 || x >= W, ey = y <= 0 || y >= H, st = still.has(key) ? 0.12 : 1, cy = calm.has(key) ? 0.2 : 1;
+    moved.set(key, [x + (r() - 0.5) * (ex ? (narrow ? 12 : 50) : jx) * st, y + (r() - 0.5) * (ey ? 40 : jy) * Math.min(cy, st)]); });
   const outline = (p) => { const c = [[p.x0, p.y0], [p.x1, p.y0], [p.x1, p.y1], [p.x0, p.y1]], out = [];
     for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4]; out.push(a);
       const on = corners.filter(([x, y]) => (a[1] === b[1] ? y === a[1] && x > Math.min(a[0], b[0]) && x < Math.max(a[0], b[0]) : x === a[0] && y > Math.min(a[1], b[1]) && y < Math.max(a[1], b[1])));
@@ -195,12 +199,20 @@ function draw(comp) {
     const boxes = textBoxes(p.el);
     const zs = [...p.el.querySelectorAll('.z')].map((e) => { const q = e.getBoundingClientRect(); return { el: e, c: e.dataset.z, x0: q.left - cr.left, y0: q.top - cr.top, x1: q.right - cr.left, y1: q.bottom - cr.top }; });
     const pimg = p.el.dataset.img && (innerWidth <= 900 && p.el.dataset.imgM ? p.el.dataset.imgM : p.el.dataset.img);
-    if (pimg) all.push({ idx, q: P, c: 'C', img: pimg, mid: true });
+    const fbox = pimg && p.el.querySelector('.pz-film__box'), fb = fbox && fbox.getBoundingClientRect();
+    if (pimg && fb && p.y1 - (fb.bottom - cr.top) > 30) {
+      // the poster fills the glass over the picture; the room under it becomes two colored shards, like the other pieces
+      const yb = fb.bottom - cr.top, mid = yb + 2, tilt = 0; // a level cut right under the picture keeps the poster at 16:9, uncropped
+      const [A, B] = cut(P, [(p.x0 + p.x1) / 2, mid], tilt), top = cen(A)[1] < cen(B)[1] ? A : B, bot = top === A ? B : A;
+      all.push({ idx, q: top, c: 'C', img: pimg, mid: true });
+      const [b1, b2] = cut(bot, [p.x0 + (p.x1 - p.x0) * (0.3 + r() * 0.4), (yb + p.y1) / 2], Math.PI / 2 + (r() - 0.5) * 0.9);
+      (b1.length > 2 && b2.length > 2 ? [b1, b2] : [bot]).forEach((q) => all.push({ idx, q, c: null, fam: ['B', 'R', 'Y', 'G'] }));
+    } else if (pimg) all.push({ idx, q: P, c: 'C', img: pimg, mid: true });
     else if (zs.length) zoneSplit(P, zs, boxes).forEach(([q, z]) => { const zp = z && (z.el.dataset.panes || (innerWidth <= 900 && z.el.dataset.mpanes));
       if (!zp) return all.push({ idx, q, c: z ? z.c : p.el.dataset.c, img: z && z.el.dataset.img });
       const zb = boxes.filter((bx) => bx[0] >= z.x0 - 4 && bx[2] <= z.x1 + 4 && bx[1] >= z.y0 - 4 && bx[3] <= z.y1 + 4);
       panes(q, z.c, +zp, zb, true, z.el.dataset.alt, +z.el.dataset.thick || 46).forEach((o) => all.push({ idx, ...o })); });
-    else panes(P, p.el.dataset.c, p.el.dataset.panes != null ? +p.el.dataset.panes : 1, boxes, !!p.el.dataset.keep, p.el.dataset.alt, +p.el.dataset.thick || 46, !!p.el.dataset.steep && innerWidth > 900).forEach((o) => all.push({ idx, ...o }));
+    else panes(P, p.el.dataset.c, (innerWidth > 900 && p.el.dataset.dpanes != null) ? +p.el.dataset.dpanes : p.el.dataset.panes != null ? +p.el.dataset.panes : 1, boxes, !!p.el.dataset.keep, p.el.dataset.alt, +p.el.dataset.thick || 46, !!p.el.dataset.steep && innerWidth > 900).forEach((o) => all.push({ idx, ...o }));
   });
   // 2) color the free panes so no two touching panes share a color, and the colors stay evenly spread
   const near = (a, b) => { let hits = 0;
@@ -209,7 +221,7 @@ function draw(comp) {
         for (let j = 0; j < b.length; j++) { const p1 = b[j], p2 = b[(j + 1) % b.length], dx = p2[0] - p1[0], dy = p2[1] - p1[1], l2 = dx * dx + dy * dy || 1;
           const s2 = Math.max(0, Math.min(1, ((x - p1[0]) * dx + (y - p1[1]) * dy) / l2)); if (Math.hypot(x - p1[0] - s2 * dx, y - p1[1] - s2 * dy) < 9) { hits++; break; } } } }
     return hits >= 4; };
-  const used = { B: 0, R: 0, Y: 0, G: 0, C: 0, W: 0 }; all.forEach((o) => { if (o.c && used[o.c] != null) used[o.c] += area(o.q); });
+  const used = { B: 0, R: 0, Y: 0, G: 0, C: 0 }; all.forEach((o) => { if (o.c && used[o.c] != null) used[o.c] += area(o.q); });
   all.filter((o) => !o.c).sort((u, v) => cen(u.q)[1] - cen(v.q)[1]).forEach((o) => {
     const taken = new Set(all.filter((x) => x !== o && x.c && near(o.q, x.q)).map((x) => x.c));
     const ok = o.fam.filter((c) => !taken.has(c));
@@ -236,7 +248,7 @@ let tm; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTime
 // hover (or keyboard focus): the whole piece, glass and words together, lights up and grows a little.
 // Both scale around the piece's own center, so the glass and the text stay lined up; neighbors don't move.
 const hover = matchMedia('(hover: hover)').matches;
-document.querySelectorAll('.pz > .pc:not(.pz-film):not(.pz-sep)').forEach((u) => {
+document.querySelectorAll('.pz > .pc:not(.pz-film)').forEach((u) => {
   const g = () => document.getElementById(u.dataset.g);
   const on = (v) => { const e = g(); if (!e) return; if (v) e.parentNode.appendChild(e); e.classList.toggle('on', v); u.classList.toggle('on', v); };
   if (hover) { u.addEventListener('mouseenter', () => on(true)); u.addEventListener('mouseleave', () => on(false)); }
