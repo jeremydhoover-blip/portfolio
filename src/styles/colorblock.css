@@ -1205,14 +1205,14 @@ html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y)
   html body.cb-home .pz .pz-film__len { right: 12px; bottom: 12px; font-size: 13px; padding: 5px 8px 4px; }
 }
 /* /film: title, film, how it was made */
-html body.pz-filmpage .pz.pz--film { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'h h h' 'M M M' 't t t' 'c1 c2 c3' 'c4 c5 c6' 'w w w'; }
+html body.pz-filmpage .pz.pz--film { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: 'h h h h h h h h h h h h' 'M M M M M M M M M M M M' 't t t t t t t t t t t t' 'c1 c1 c1 c1 c2 c2 c2 c2 c3 c3 c3 c3' 'c4 c4 c4 c5 c5 c5 c6 c6 c6 c7 c7 c7' 'c8 c8 c8 c8 c9 c9 c9 c9 c10 c10 c10 c10' 'w w w w w w w w w w w w'; }
 html body.pz-filmpage .pz .pc.pz-filmhead { padding: 70px 84px 56px; }
 html body.pz-filmpage .pz .pz-filmhead__kick { font: 700 15px var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
 html body.pz-filmpage .pz .pz-filmhead__h { font-size: 72px; line-height: 1; }
 html body.pz-filmpage .pz .pz-filmhead__p { font-size: 20px; line-height: 1.5; max-width: 680px; margin-top: 16px; }
 html body.pz-filmpage .pz .pc.pz-filmhow p { font-size: 18px; line-height: 1.6; max-width: 720px; margin-top: 14px; }
 @media (max-width: 900px) {
-  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 's1' 'c1' 'c2' 'c3' 'c4' 's2' 'c5' 'c6' 'w'; }
+  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 's1' 'c1' 'c2' 'c3' 'c4' 's2' 'c5' 'c6' 'c7' 'c8' 'c9' 'c10' 'w'; }
   html body.pz-filmpage .pz .pz-filmhead__h { font-size: 44px; }
   html body.pz-filmpage .pz .pz-filmhead__p { font-size: 17px; }
 }
@@ -1220,7 +1220,6 @@ html body.pz-filmpage .pz .pc.pz-filmhow p { font-size: 18px; line-height: 1.6; 
 html body.cb-home .pz.pz--filmon .pz-poster { opacity: 0; }
 html body.pz-filmpage .pz .pc.pz-townhead p { font-size: 19px; line-height: 1.55; max-width: 720px; margin-top: 12px; }
 html body.pz-filmpage .pz .pc.pz-char { padding: 56px 60px 64px; }
-html body.pz-filmpage .pz .pc.pz-char[style*="c6"], html body.pz-filmpage .pz .pc.pz-char[style*="c3"] { padding-left: 92px; }
 html body.pz-filmpage .pz .pz-char__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 4px solid var(--K); box-shadow: 6px 6px 0 var(--K); margin-bottom: 22px; }
 html body.pz-filmpage .pz .pz-char__name { font-size: 28px; line-height: 1.1; }
 html body.pz-filmpage .pz .pz-char__habit { font-weight: 700; font-size: 16px; margin: 6px 0 14px !important; }
@@ -1258,11 +1257,10 @@ html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
   html body.pz-filmpage .pz .pc.pz-filmhead { padding-bottom: 170px !important; }
   html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 120px !important; }
   html body.pz-filmpage .pz .pc.pz-filmhow { padding-top: 112px !important; }
-  html body.pz-filmpage .pz .pc.pz-char[style*="c1"] { padding-bottom: 140px !important; }
-  html body.pz-filmpage .pz .pc.pz-char[style*="c2"] { padding-left: 92px !important; }
-  html body.pz-filmpage .pz .pc.pz-char[style*="c3"] { padding-top: 148px !important; }
-  html body.pz-filmpage .pz .pc.pz-char[style*="c4"] { padding-right: 92px !important; }
-  html body.pz-filmpage .pz .pc.pz-char[style*="c6"] { padding-bottom: 170px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c1"] { padding-bottom: 140px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c2"] { padding-left: 92px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c3"] { padding-top: 148px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c6"] { padding-bottom: 170px !important; }
 }
 /* /film: thin wedges between some cards on the phone; hidden on desktop */
 html body.pz-filmpage .pz .pc.pz-fpshard { display: none; }
@@ -1273,11 +1271,21 @@ html body.pz-filmpage .pz .pc.pz-fpshard { display: none; }
   html body.cb-home .pz > .pc.pz-case[style*="grid-area:m2"] { padding-left: 76px !important; }
 }
 /* /film cast cards: a dry line, then the character's own words as the star of the card */
-html body.pz-filmpage .pz .pz-char__quote { margin: 0; }
-html body.pz-filmpage .pz .pz-char__quote p { font-size: 24px; line-height: 1.22; font-weight: 900; }
 /* /film: Meet the town is a heading only, so its piece stays compact */
 html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 48px !important; padding-bottom: 44px !important; }
 html body.pz-filmpage .pz .pz-char__name { margin-bottom: 12px !important; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-townhead.pz-townhead.pz-townhead { padding-top: 104px !important; padding-bottom: 48px !important; } }
 /* /film: How I made it is the heading and the tool columns only */
 html body.pz-filmpage .pz .pc.pz-filmhow .pz-stack { margin-top: 26px; }
+/* /film cast cards: the line about each character is the main text */
+html body.pz-filmpage .pz .pz-char__about { font-size: 19px; line-height: 1.45; margin: 4px 0 0 !important; }
+@media (max-width: 900px) {
+  html body.pz-filmpage .pz > .pc.pz-char[style*="grid-area:c5"], html body.pz-filmpage .pz > .pc.pz-char[style="grid-area:c10"] { padding-left: 60px !important; }
+  html body.pz-filmpage .pz > .pc.pz-char[style*="grid-area:c7"], html body.pz-filmpage .pz > .pc.pz-char[style*="grid-area:c9"] { padding-right: 60px !important; }
+}
+/* /film desktop: the row of four cards gets less padding so the words keep a readable width */
+@media (min-width: 901px) {
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c4"], html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c5"],
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c6"], html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c7"] { padding-left: 58px; padding-right: 50px; }
+}
+@media (min-width: 901px) { html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c5"] { padding-right: 80px; } }

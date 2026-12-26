@@ -5,19 +5,18 @@ import Base from '../layouts/Base.astro';
 import { FILM, filmBlock } from '../data/film.mjs';
 // Meet the town: each character with something they really say or show in the film (v35):
 // spoken lines from the film's line list, sign and title card text as it appears on screen.
+// Meet the town: picture, name and one line about each character (lines approved by Jeremy, Dec 26)
 const TOWN = [
-  { img: 'barber', name: 'The barber', c: 'R',
-    quote: 'Would you like me to start with the razor, or the origins of the striped pole?' },
-  { img: 'directions', name: 'The woman with directions', c: 'Y',
-    quote: 'Both directions offer unique benefits!' },
-  { img: 'newsboy', name: 'The newsboy', c: 'G',
-    quote: 'Would you like me to tell you how much it costs?' },
-  { img: 'signs', name: 'The shop signs', c: 'B',
-    quote: 'Pie: it’s not just dessert, it’s a game-changer.' },
-  { img: 'title-writer', name: 'The title writer', c: 'C',
-    quote: 'The gentleman commences ambulatory transit in the direction of the locomotive.' },
-  { img: 'mayor', name: 'The mayor', c: 'R',
-    quote: 'That’s not just a reaction. It’s a transformation.' },
+  { img: 'barber', name: 'The barber', c: 'R', about: 'Loves to explain the history of barbers, even if no one asks.' },
+  { img: 'directions', name: 'The woman with directions', c: 'Y', about: 'Knows the way to Main Street, but takes a while to get to it.' },
+  { img: 'newsboy', name: 'The newsboy', c: 'G', about: 'Shouts the headlines all day, but there’s no news in them.' },
+  { img: 'title-writer', name: 'The title writer', c: 'C', about: 'Writes title cards so long that nobody can follow the movie.' },
+  { img: 'bearded', name: 'The bearded man', c: 'B', about: 'Never walks out on a movie, no matter how long it gets or how boring it is.' },
+  { img: 'mayor', name: 'The mayor', c: 'R', about: 'Gives a speech every time he opens his mouth.' },
+  { img: 'cowboy', name: 'The cowboy', c: 'Y', about: 'Always finds himself running late, and always thinks he should have left earlier.' },
+  { img: 'train-woman', name: 'The woman on the train', c: 'G', about: 'Loves a long goodbye, especially when someone’s chasing after her.' },
+  { img: 'fire', name: 'The man in the burning house', c: 'Y', about: 'Always the last to notice when something’s wrong, even in his own living room.' },
+  { img: 'narrator', name: 'The narrator', c: 'C', about: 'Always moves the story forward, but never tells you enough to ruin the ending.' },
 ];
 
 
@@ -30,8 +29,12 @@ const MSHAPE = {
   barber: 'B:-40,b112 55%,b78 r-40,b48 r-40,b-40 -40,b-40',
   directions: 'C:-40,-40 l30,-40 l64,b-40 -40,b-40',
   newsboy: 'R:-40,-40 r-40,-40 r-40,t110 -40,t34',
-  signs: 'Y:r34,-40 r-40,-40 r-40,b-40 r84,b-40 r56,52%',
-  mayor: 'C:-40,b150 r-40,b56 r-40,b-40 -40,b-40',
+  mayor: 'C:-40,b110 r-40,b50 r-40,b-40 -40,b-40|C:-40,b90 r-40,b44 r-40,b-40 -40,b-40',
+  bearded: 'Y:-40,-40 l24,-40 l12,b-40 -40,b-40|Y:-40,-40 l18,-40 l10,b-40 -40,b-40',
+  narrator: 'R:-40,-40 l24,-40 l12,b-40 -40,b-40|R:-40,-40 l18,-40 l10,b-40 -40,b-40',
+  cowboy: 'B:r26,-40 r-40,-40 r-40,b-40 r12,b-40|B:r20,-40 r-40,-40 r-40,b-40 r10,b-40',
+  'train-woman': 'B:-40,b64 r-40,b104 r-40,b-40 -40,b-40|B:-40,b50 r-40,b84 r-40,b-40 -40,b-40',
+  fire: 'R:r26,-40 r-40,-40 r-40,b-40 r12,b-40|R:r20,-40 r-40,-40 r-40,b-40 r10,b-40',
   how: 'G:-40,-40 r-40,-40 r-40,t30 -40,t74',
 };
 ---
@@ -42,17 +45,17 @@ const MSHAPE = {
       <p class="pz-filmhead__p">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p>
     </div>
     <Fragment set:html={filmBlock()} />
-    <div class="pc pz-townhead" data-c="G" data-keep="1" data-mshape={MSHAPE.town} style="grid-area:t">
+    <div class="pc pz-townhead" data-c="G" data-keep="1" data-dshape="R:44%,b-40 r-40,t28 r-40,b-40|R:50%,b-40 r-40,t36 r-40,b-40" data-mshape={MSHAPE.town} style="grid-area:t">
       <h2 class="pz-serif pz-it pz-h2">Meet the town</h2>
       <p>Learn more about the characters in the film.</p>
     </div>
     <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
-    <div class="pc pz-fpshard" data-c="R" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
+    <div class="pc pz-fpshard" data-c="G" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
     {TOWN.map((p, i) => (
       <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes="0" data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
-        <blockquote class="pz-char__quote"><p class="pz-serif">“{p.quote}”</p></blockquote>
+        <p class="pz-char__about">{p.about}</p>
       </figure>
     ))}
     <div class="pc pz-filmhow" data-c="B" data-keep="1" data-dshape="G:r150,-40 r-40,-40 r-40,b-40 r60,b-40|G:r120,-40 r-40,-40 r-40,b-40 r40,b-40" data-mshape={MSHAPE.how} style="grid-area:w">

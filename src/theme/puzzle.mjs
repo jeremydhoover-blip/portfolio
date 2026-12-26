@@ -124,8 +124,10 @@ function draw(comp) {
   const calm = new Set(); pcs.filter((p) => p.el.dataset.calm).forEach((p) => corners.forEach(([x, y]) => { if ((y === p.y0 || y === p.y1) && x >= p.x0 && x <= p.x1) calm.add(x + ',' + y); }));
   // a still piece (the film) keeps its outline nearly square, so the lead never cuts into the picture
   const still = new Set(); pcs.filter((p) => p.el.dataset.still).forEach((p) => corners.forEach(([x, y]) => { if (((y === p.y0 || y === p.y1) && x >= p.x0 && x <= p.x1) || ((x === p.x0 || x === p.x1) && y >= p.y0 && y <= p.y1)) still.add(x + ',' + y); }));
-  corners.forEach(([x, y]) => { const key = x + ',' + y; if (moved.has(key)) return; const ex = x <= 0 || x >= W, ey = y <= 0 || y >= H, st = still.has(key) ? 0.12 : 1, cy = calm.has(key) ? 0.2 : 1;
-    moved.set(key, [x + (r() - 0.5) * (ex ? (narrow ? 12 : 50) : jx) * st, y + (r() - 0.5) * (ey ? 40 : jy) * Math.min(cy, st)]); });
+  // a piece with data-xcalm keeps its side cuts gentle, so slanted lines stay clear of its words and pictures
+  const xcalm = new Set(); pcs.filter((p) => p.el.dataset.xcalm && !narrow).forEach((p) => corners.forEach(([x, y]) => { if ((x === p.x0 || x === p.x1) && y >= p.y0 && y <= p.y1) xcalm.add(x + ',' + y); }));
+  corners.forEach(([x, y]) => { const key = x + ',' + y; if (moved.has(key)) return; const ex = x <= 0 || x >= W, ey = y <= 0 || y >= H, st = still.has(key) ? 0.12 : 1, cy = calm.has(key) ? 0.2 : 1, cx = xcalm.has(key) ? 0.25 : 1;
+    moved.set(key, [x + (r() - 0.5) * (ex ? (narrow ? 12 : 50) : jx) * st * cx, y + (r() - 0.5) * (ey ? 40 : jy) * Math.min(cy, st)]); });
   const outline = (p) => { const c = [[p.x0, p.y0], [p.x1, p.y0], [p.x1, p.y1], [p.x0, p.y1]], out = [];
     for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4]; out.push(a);
       const on = corners.filter(([x, y]) => (a[1] === b[1] ? y === a[1] && x > Math.min(a[0], b[0]) && x < Math.max(a[0], b[0]) : x === a[0] && y > Math.min(a[1], b[1]) && y < Math.max(a[1], b[1])));
