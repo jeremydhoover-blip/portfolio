@@ -49,7 +49,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
     // the film: plays in its own block, above "More case studies"
     filmBlock(),
     // beside the film: a link to the film page and a colored shard
-    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dshape=";" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
+    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dshape=";" data-jg="film" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
     `<div class="pc pz-filmshard" data-c="R" data-dmerge="1" style="grid-area:fs" aria-hidden="true"></div>`,
     `<div class="pc pz-title" data-mw="r" data-c="B" data-dcut="0.78,0.86,-0.45,C" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
     ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}"${CASE_SHAPE[i] ? ' data-dshape="' + CASE_SHAPE[i] + '"' : ''}${i === 2 ? ' data-gshift="40"' : ''} style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
@@ -133,7 +133,15 @@ function draw(comp) {
   const unit = (p, idx, P, inner) => { p.el.dataset.g = 'pzu' + idx;
     const ox = (p.x0 + p.x1) / 2, oy = (p.y0 + p.y1) / 2;
     return '<g id="pzu' + idx + '" class="pz-unit" style="transform-origin:' + ox + 'px ' + oy + 'px"><polygon class="lift" points="' + pts(P) + '" fill="#141414" transform="translate(9,9)"/>' + inner
-      + '<polygon points="' + pts(P) + '" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></g>'; };
+      + edges(p, idx, P) + '</g>'; };
+  // the outside lead is thick; where two pieces of one group (data-jg, desktop) meet, that edge is thin, like the lead inside a piece
+  const edges = (p, idx, P) => { const jg = innerWidth > 900 && p.el.dataset.jg;
+    const mates = jg ? pcs.map((q, i) => (i !== idx && q.el.dataset.jg === jg ? outlines[i] : null)).filter(Boolean) : [];
+    const shared = (a, b) => mates.some((M) => M.some((u, i) => { const v = M[(i + 1) % M.length]; return (u === a && v === b) || (u === b && v === a); }));
+    if (!mates.length) return '<polygon points="' + pts(P) + '" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round"/>';
+    let thick = '', thin = '';
+    P.forEach((a, i) => { const b = P[(i + 1) % P.length], d = 'M' + a[0].toFixed(1) + ' ' + a[1].toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + b[1].toFixed(1); if (shared(a, b)) thin += d; else thick += d; });
+    return '<path d="' + thick + '" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>' + (thin ? '<path d="' + thin + '" fill="none" stroke="#141414" stroke-width="3" stroke-linecap="round"/>' : ''); };
   // a pane filled with a photo instead of a color
   const imgPane = (q, src, idx, mid) => { const xs = q.map((v) => v[0]), ys = q.map((v) => v[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, id = 'pzimg' + idx;
     return '<clipPath id="' + id + '"><polygon points="' + pts(q) + '"/></clipPath><image' + (mid ? ' class="pz-poster"' : '') + ' href="' + src + '" x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidY' + (mid ? 'Mid' : 'Min') + ' slice" clip-path="url(#' + id + ')"/>'
