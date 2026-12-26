@@ -39,7 +39,7 @@ const MSHAPE = {
 };
 ---
 <Base title={`${FILM.title}: a short film by Jeremy Hoover`} image={{ src: FILM.og, alt: 'Poster for The Silent Treatment: cartoon Jeremy Hoover walks down an old western main street, with the Flatirons behind him', type: 'image/jpeg' }} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
-  <div class={`pz pz--film${process.env.FILM_L === '2' ? ' pz--l2' : ''}`} data-seed="11">
+  <div class="pz pz--film" data-seed="11">
     <div class="pc pz-filmhead" data-c="Y" data-keep="1" data-mshape={MSHAPE.head} style="grid-area:h">
       <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
       <p class="pz-filmhead__p">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p>
@@ -52,7 +52,7 @@ const MSHAPE = {
     <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
     <div class="pc pz-fpshard" data-c="G" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
     {TOWN.map((p, i) => (
-      <figure class="pc pz-char" data-xcalm={process.env.FILM_L === '2' && i >= 3 ? '1' : undefined} data-c={p.c} data-keep="1" data-dpanes="0" data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
+      <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes="0" data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
         <p class="pz-char__about">{p.about}</p>
