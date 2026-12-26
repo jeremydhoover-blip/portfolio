@@ -16,7 +16,7 @@ An episode runs about 90 to 100 seconds. The garage takes about half of that.
 | 1. Cold open | 6 s | The Announcer makes a statement about this racer while the lights come up |
 | 2. Title | 8 to 10 s | The title lands, and the racer interferes with it |
 | 3. Player card | 11 s | Stats, a line from the Announcer, and the racer's introduction |
-| 4. Garage | 45 to 50 s | The interview, the car, one physical gag and one honest moment |
+| 4. Garage | 45 to 50 s | A look at the whole garage, then the interview, the car, one physical gag and one honest moment |
 | 5. Synergy Cola ad | 12 to 14 s | The loud ad starts, the racer interrupts, and the ad comes back |
 | 6. End card | 10 to 15 s | One last question about the racer, then the premiere date |
 
@@ -40,7 +40,9 @@ Stat bars are colored by score: under 30 is red, 30 to 69 is orange, and 70 and 
 
 ![The blank garage set, with the Announcer and a racer standing in front of a car on a round platform](/ship-it-500/img/all-access/garage-wide.jpg)
 
-These are parts to choose from, not a fixed order:
+Every garage scene opens the same way, with a 3 second shot of the whole Lap Tops Garage. All the racers have their own spot, and nobody ever changes places. The camera moves in on the one that's lit, so you know whose garage you're visiting.
+
+After that, these are parts to choose from, not a fixed order:
 
 - A simple question from the Announcer.
 - An answer that shows what the racer can't stop thinking about.
