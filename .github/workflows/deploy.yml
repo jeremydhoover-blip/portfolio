@@ -4,9 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Daily rebuild at 3 PM Israel (13:00 UTC) so each Ship-It 500 All Access interview goes live on its release day.
+  # Rebuilds so each Ship-It 500 All Access interview goes live early on its release day (Israel date, see TODAY in
+  # src/data/shipit.ts), well before Jeremy's morning posts. 22:20 UTC is just after midnight in Israel (UTC+2 winter,
+  # UTC+3 summer); 02:20 UTC (4:20 or 5:20 AM Israel) is a backup in case a scheduled run starts late or is skipped.
   schedule:
-    - cron: '0 13 * * *'
+    - cron: '20 22 * * *'
+    - cron: '20 2 * * *'
 
 permissions:
   contents: read
