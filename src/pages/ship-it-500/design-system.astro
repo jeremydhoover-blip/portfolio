@@ -6,6 +6,7 @@ import Sign from '../../components/shipit/Sign.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import { BASE, DRIVERS, NEXT, panel, INTERVIEW_BY, isOut } from '../../data/shipit';
 const murkOut = !!INTERVIEW_BY.murk && isOut(INTERVIEW_BY.murk);
+const blazeOut = !!INTERVIEW_BY.blaze && isOut(INTERVIEW_BY.blaze);
 const site = [['Ink', '#141414'], ['Concrete', '#e8e9ec'], ['Blue', '#2d62c9'], ['Red', '#d63e2c'], ['Yellow', '#f4c21b'], ['Green', '#78b13b']];
 const syn = [['Synergy red', '#d6392d'], ['Can silver', '#cfd4da'], ['Fizz white', '#ffffff'], ['Sunset peach', '#ffe1c4']];
 const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zero calories. Zero deliverables.', 'Let’s take this offline. With a Synergy.', 'Same alignment, fewer action items.'];
@@ -280,6 +281,20 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
       <li><b>Title plates:</b> the same straight yellow plate as All Access, reading ALL-HANDS the first time and WEEKLY ALL-HANDS the week after.</li>
       <li><b>Flashback:</b> young Murk had long hair and a cream #00 race car with a purple stripe, before the promotion.</li>
       <li><b>The ad:</b> a plain email from Synergy Cola replaces the loud commercial.</li>
+    </ul>
+  </section>
+  )}
+  {blazeOut && (
+  <section class="lt-wrap lt-sec" aria-labelledby="h-blaze-props" style="scroll-margin-top:24px">
+    <h2 id="h-blaze-props" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">All Access: Blaze’s Hypercycle</h2>
+    <p style="margin-bottom:16px">Blaze moves fast, and the garage wall has the holes to prove it.</p>
+    <div class="lt-box">
+      <div class="lt-boxh"><h3>Hypercycle, wall holes and burning bills</h3><a href="/ship-it-500/video/all-access/blaze-props.png">Open full size</a></div>
+      <div class="lt-boxb"><img src="/ship-it-500/video/all-access/blaze-props.png" alt="Blaze’s All Access props sheet: his Hypercycle, a single big wheel with car number 8 under a jet engine and handlebar, shown parked, fallen over, with the jet on, and ridden by Blaze grinning in his red vest; a Blaze-shaped hole in the garage wall boarded up with three planks, and a new open one, both showing blue sky and a green hill; and burning dollar bills, just lit, burning and nearly gone, then a cloud of crash smoke full of burning bills." width="1800" height="1500" loading="lazy" style="width:100%;height:auto" /></div>
+    </div>
+    <ul class="lt-list" style="margin-top:16px">
+      <li><b>Wall holes:</b> always blue sky and a green hill behind, never black. Old holes are boarded up with three planks.</li>
+      <li><b>Burning bills:</b> every big Blaze crash or blast-off has burning bills in the smoke.</li>
     </ul>
   </section>
   )}
