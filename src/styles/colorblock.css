@@ -1212,7 +1212,7 @@ html body.pz-filmpage .pz .pz-filmhead__h { font-size: 72px; line-height: 1; }
 html body.pz-filmpage .pz .pz-filmhead__p { font-size: 20px; line-height: 1.5; max-width: 680px; margin-top: 16px; }
 html body.pz-filmpage .pz .pc.pz-filmhow p { font-size: 18px; line-height: 1.6; max-width: 720px; margin-top: 14px; }
 @media (max-width: 900px) {
-  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 'c1' 'c2' 'c3' 'c4' 'c5' 'c6' 'w'; }
+  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 's1' 'c1' 'c2' 'c3' 'c4' 's2' 'c5' 'c6' 'w'; }
   html body.pz-filmpage .pz .pz-filmhead__h { font-size: 44px; }
   html body.pz-filmpage .pz .pz-filmhead__p { font-size: 17px; }
 }
@@ -1238,7 +1238,6 @@ html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F 
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
 html body.cb-home .pz .pz-filmlink { padding: 48px 52px 52px !important; }
 @media (min-width: 901px) {
-  html body.cb-home .pz .pz-filmlink > * { position: relative; left: 32px; }
   html body.cb-home .pz > .pc[style*="grid-area:m3"] > * { position: relative; left: 40px; }
 }
 html body.cb-home .pz .pz-filmshard { padding: 0 !important; min-height: 64px !important; }
@@ -1255,21 +1254,17 @@ html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
   html body.cb-home .pz .pz-filmshard { display: none !important; }
   html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
 }
-/* /film on the phone: each piece's glass is set by hand (data-mshape); padding keeps the words clear of it */
+/* /film on the phone: one quiet accent per piece, set by hand (data-mshape); padding keeps the words clear of it */
 @media (max-width: 900px) {
-  html body.pz-filmpage .pz .pc.pz-filmhead { padding-right: 104px !important; }
-  html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 132px !important; }
-  html body.pz-filmpage .pz .pc.pz-filmhow { padding-bottom: 120px !important; }
-  html body.pz-filmpage .pz.pz--msA .pc.pz-char[style*="c1"] { padding-bottom: 140px !important; }
-  html body.pz-filmpage .pz.pz--msA .pc.pz-char[style*="c2"] { padding-left: 124px !important; }
-  html body.pz-filmpage .pz.pz--msA .pc.pz-char[style*="c3"] { padding-top: 156px !important; }
-  html body.pz-filmpage .pz.pz--msA .pc.pz-char[style*="c4"] { padding-right: 64px !important; padding-bottom: 164px !important; }
-  html body.pz-filmpage .pz.pz--msA .pc.pz-char[style*="c5"] { padding-top: 168px !important; }
-  html body.pz-filmpage .pz.pz--msA .pc.pz-char[style*="c6"] { padding-bottom: 180px !important; }
-  html body.pz-filmpage .pz.pz--msB .pc.pz-char[style*="c1"] { padding-right: 112px !important; }
-  html body.pz-filmpage .pz.pz--msB .pc.pz-char[style*="c2"] { padding-bottom: 144px !important; }
-  html body.pz-filmpage .pz.pz--msB .pc.pz-char[style*="c3"] { padding-top: 186px !important; }
-  html body.pz-filmpage .pz.pz--msB .pc.pz-char[style*="c4"] { padding-top: 116px !important; }
-  html body.pz-filmpage .pz.pz--msB .pc.pz-char[style*="c5"] { padding-bottom: 184px !important; }
-  html body.pz-filmpage .pz.pz--msB .pc.pz-char[style*="c6"] { padding-bottom: 292px !important; }
+  html body.pz-filmpage .pz .pc.pz-filmhead { padding-bottom: 170px !important; }
+  html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 120px !important; }
+  html body.pz-filmpage .pz .pc.pz-filmhow { padding-top: 112px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c1"] { padding-bottom: 140px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c2"] { padding-left: 92px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c3"] { padding-top: 148px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c4"] { padding-right: 92px !important; }
+  html body.pz-filmpage .pz .pc.pz-char[style*="c6"] { padding-bottom: 170px !important; }
 }
+/* /film: thin wedges between some cards on the phone; hidden on desktop */
+html body.pz-filmpage .pz .pc.pz-fpshard { display: none; }
+@media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-fpshard { display: block; min-height: 72px; padding: 0 !important; } }

@@ -25,46 +25,22 @@ const TOWN = [
     before: 'That’s not just a reaction. It’s a transformation. And it raises several important questions.' },
 ];
 
-// Phone glass, set by hand so neighbors never repeat a color or a position. Points: px from the left/top, rN/bN from the right/bottom, N%,
-// tN/uN below the glass's top edge / above its bottom edge at that x, lN/eN in from its left / right edge at that y. Shapes are clipped to the piece.
-// Two looks to compare: A, stained-glass cuts; B, shapes that hint at each character.
-const MSET = process.env.FILM_MSET === 'B' ? 'B' : 'A';
-const W = 342; // a typical phone card width, for the few shapes placed in px along a slant
-const pole = ['C:r78,-40 r18,-40 r18,b-40 r78,b-40', ...[0, 1, 2, 3, 4, 5, 6].map((k) => { const a = k * 15 - 6; return `${k % 2 ? 'R' : 'B'}:r78,${a}% r18,${a - 7}% r18,${a - 2}% r78,${a + 5}%`; })].join(';');
-const paper = ['C:40%,24 70%,14 71%,156 44%,166', 'C:70%,14 r24,8 r32,148 71%,156', 'K:45%,40 66%,33 66%,45 45%,52', ...[66, 82, 98, 114].map((y) => `K:45%,${y} 66%,${y - 7} 66%,${y - 3} 45%,${y + 4}`), ...[44, 60, 76, 92, 108].map((y) => `K:74%,${y - 8} r40,${y - 12} r40,${y - 8} 74%,${y - 4}`)].join(';');
-const awning = [0, 1, 2, 3, 4, 5].map((k) => { const x0 = k ? `${(k * 100 / 6).toFixed(2)}%` : '-40', x1 = k < 5 ? `${((k + 1) * 100 / 6).toFixed(2)}%` : 'r-40', xm = `${((k + 0.5) * 100 / 6).toFixed(2)}%`; return `${k % 2 ? 'C' : 'R'}:${x0},-40 ${x1},-40 ${x1},62 ${xm},86 ${x0},62`; }).join(';');
-const holes = [0, 1, 2, 3, 4, 5, 6].map((k) => { const x = 18 + k * ((W - 50) / 6), yt = 150 - 54 * ((x + 40) / (W + 80)), yb = 84 - 54 * ((x + 40) / (W + 80));
-  const sq = (y) => `C:${x.toFixed(0)},b${(y - 9).toFixed(0)} ${(x + 13).toFixed(0)},b${(y - 9 - 1.7).toFixed(0)} ${(x + 13).toFixed(0)},b${(y - 21 - 1.7).toFixed(0)} ${x.toFixed(0)},b${(y - 21).toFixed(0)}`;
-  return sq(yt) + ';' + sq(yb + 32); }).join(';');
-// the mayor's rosette: a scalloped yellow disc centered on the sash
-const sash = { x0: -40, yTop: 324, yBot: 204, xTop: 0.84, xBot: 0.5 }; // top and bottom edges: from the left edge (b) to the bottom (fraction of the width)
-const ros = (() => { const t = 0.46, cx = -40 + t * ((sash.xTop + sash.xBot) / 2 * W + 40), cb = (sash.yTop + sash.yBot) / 2 - t * ((sash.yTop + sash.yBot) / 2 + 40);
-  const ring = (n, r1, r2) => [...Array(n)].map((_, i) => { const a = (i / n) * Math.PI * 2, rr = i % 2 ? r2 : r1; return `${(cx + rr * Math.cos(a)).toFixed(1)},b${(cb - rr * Math.sin(a)).toFixed(1)}`; }).join(' ');
-  return `Y:${ring(24, 27, 23)};R:${ring(12, 10, 10)}`; })();
-const COMMON = {
-  head: 'B:r72,-40 r-40,-40 r-40,58% r34,46%;C:r34,46% r-40,58% r-40,b-40 r84,b-40 r58,76%',
-  town: 'C:-40,-40 46%,-40 60%,62 34%,106 -40,72',
-  how: 'G:-40,b64 42%,b100 r-40,b44 r-40,b-40 -40,b-40',
+// Phone glass: one quiet accent per piece, set by hand so neighbors never repeat a color or a position. Points: px from the left/top,
+// rN/bN from the right/bottom, N%, tN/uN below the glass's top edge / above its bottom edge at that x, lN/eN in from its left / right edge.
+const MSHAPE = {
+  head: 'B:-40,u140 r-40,u60 r-40,b-40 -40,b-40|B:-40,u110 r-40,u50 r-40,b-40 -40,b-40',
+  'title-writer': ';',
+  town: 'C:-40,-40 r-40,-40 r-40,t30 -40,t84',
+  barber: 'B:-40,b112 55%,b78 r-40,b48 r-40,b-40 -40,b-40',
+  directions: 'C:-40,-40 l30,-40 l64,b-40 -40,b-40',
+  newsboy: 'R:-40,-40 r-40,-40 r-40,t110 -40,t34',
+  signs: 'Y:r34,-40 r-40,-40 r-40,b-40 r84,b-40 r56,52%',
+  mayor: 'C:-40,b150 r-40,b56 r-40,b-40 -40,b-40',
+  how: 'G:-40,-40 r-40,-40 r-40,t30 -40,t74',
 };
-const MSHAPE = { ...COMMON, ...(MSET === 'A' ? {
-  barber: 'B:-40,b118 46%,b72 r-40,b104 r-40,b52 54%,b22 -40,b60',
-  directions: 'C:-40,-40 l84,-40 l104,30% -40,46%;B:-40,46% l104,30% l70,76% -40,b-40',
-  newsboy: 'R:-40,-40 r-40,-40 r-40,t38 36%,t76 -40,t26|R:-40,-40 r-40,-40 r-40,t30 36%,t60 -40,t20',
-  signs: 'Y:r160,b-40 r-40,b-40 r-40,b150 r72,b92;R:r72,b92 r-40,b150 r-40,b240 r38,b176',
-  'title-writer': 'R:-40,-40 60%,-40 46%,62 -40,98;Y:-40,98 46%,62 34%,124 -40,156',
-  mayor: 'C:-40,b172 38%,b112 54%,b-40 -40,b-40;Y:54%,b-40 38%,b112 r86,b70 r-40,b96 r-40,b-40',
-} : {
-  barber: pole,
-  directions: 'C:20,b70 76,b118 76,b97 r28,b97 r28,b43 76,b43 76,b22',
-  newsboy: paper,
-  signs: awning,
-  'title-writer': `K:-40,b150 r-40,b96 r-40,b30 -40,b84;${holes}`,
-  mayor: `C:-40,b${sash.yTop} ${sash.xTop * 100}%,b-40 ${sash.xBot * 100}%,b-40 -40,b${sash.yBot};${ros}`,
-}) };
-
 ---
 <Base title={`${FILM.title}: a short film by Jeremy Hoover`} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
-  <div class={`pz pz--film pz--ms${MSET}`} data-seed="11">
+  <div class="pz pz--film" data-seed="11">
     <div class="pc pz-filmhead" data-c="Y" data-keep="1" data-mshape={MSHAPE.head} style="grid-area:h">
       <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
       <p class="pz-filmhead__p">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p>
@@ -74,6 +50,8 @@ const MSHAPE = { ...COMMON, ...(MSET === 'A' ? {
       <h2 class="pz-serif pz-it pz-h2">Meet the town</h2>
       <p>Everyone in town talks like an AI chatbot with a different bad habit. Once the guidelines are fixed, they say what they mean.</p>
     </div>
+    <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
+    <div class="pc pz-fpshard" data-c="R" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
     {TOWN.map((p, i) => (
       <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes={p.dpanes} data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
