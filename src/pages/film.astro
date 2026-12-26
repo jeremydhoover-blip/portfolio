@@ -5,19 +5,19 @@ import Base from '../layouts/Base.astro';
 import { FILM, filmBlock } from '../data/film.mjs';
 // Meet the town: each character with something they really say or show in the film (v35):
 // spoken lines from the film's line list, sign and title card text as it appears on screen.
-// Meet the town: picture, name and one line about each character (lines other than the barber's are drafts)
+// Meet the town: picture, name and one line about each character (lines approved by Jeremy, Dec 26)
 const TOWN = [
   { img: 'barber', name: 'The barber', c: 'R', about: 'Loves to explain the history of barbers, even if no one asks.' },
   { img: 'directions', name: 'The woman with directions', c: 'Y', about: 'Knows the way to Main Street, but takes a while to get to it.' },
   { img: 'newsboy', name: 'The newsboy', c: 'G', about: 'Shouts the headlines all day, but there’s no news in them.' },
   { img: 'title-writer', name: 'The title writer', c: 'C', about: 'Writes title cards so long that nobody can follow the movie.' },
-  { img: 'bearded', name: 'The man with the beard', c: 'B', about: 'Hasn’t moved in so long, he has cobwebs.' },
+  { img: 'bearded', name: 'The man with the beard', c: 'B', about: 'Never walks out on a movie, no matter how long it gets or how boring it is.' },
   { img: 'mayor', name: 'The mayor', c: 'R', about: 'Gives a speech every time he opens his mouth.' },
-  { img: 'narrator', name: 'The narrator', c: 'Y', about: 'Talks through the whole movie.' },
+  { img: 'narrator', name: 'The narrator', c: 'Y', about: 'Always moves the story forward, but never tells you enough to ruin the ending.' },
   // the three from the silent film on the Bijou's screen
-  { img: 'cowboy', name: 'The cowboy', c: 'G', about: 'Should have left for the station earlier.' },
-  { img: 'train-woman', name: 'The woman on the train', c: 'Y', about: 'Waves goodbye, then says, “Don’t go.”' },
-  { img: 'fire', name: 'The man in the burning house', c: 'C', about: 'Just noticed that his house is on fire.' },
+  { img: 'cowboy', name: 'The cowboy', c: 'G', about: 'Always finds himself running late, and always thinks he should have left earlier.' },
+  { img: 'train-woman', name: 'The woman on the train', c: 'Y', about: 'Loves a long goodbye, especially when someone’s chasing after her.' },
+  { img: 'fire', name: 'The man in the burning house', c: 'C', about: 'Always the last to notice when something’s wrong, even in his own living room.' },
 ];
 
 
