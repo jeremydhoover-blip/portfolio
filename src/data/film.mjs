@@ -4,6 +4,7 @@ export const FILM = {
   title: 'The Silent Treatment',
   src: '/film/the-silent-treatment.mp4',
   poster: '/film/the-silent-treatment-poster.jpg',
+  og: '/film/the-silent-treatment-og.jpg',
   posterPhone: '/film/the-silent-treatment-poster-phone.jpg',
   length: '5:48',
   page: '/film',
