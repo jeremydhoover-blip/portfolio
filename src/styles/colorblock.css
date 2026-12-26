@@ -1281,3 +1281,11 @@ html body.pz-filmpage .pz .pz-char__name { margin-bottom: 12px !important; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-townhead.pz-townhead.pz-townhead { padding-top: 104px !important; padding-bottom: 48px !important; } }
 /* /film: How I made it is the heading and the tool columns only */
 html body.pz-filmpage .pz .pc.pz-filmhow .pz-stack { margin-top: 26px; }
+/* /film cast cards: where to find them, one line about them, then the quote set off */
+html body.pz-filmpage .pz .pz-char__where { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 6px !important; opacity: .85; }
+html body.pz-filmpage .pz .pz-char__about { font-size: 16px; line-height: 1.5; margin: 0 0 18px !important; }
+html body.pz-filmpage .pz .pz-char__quote--q1 { border-left: 8px solid currentColor; padding: 4px 0 4px 18px; }
+html body.pz-filmpage .pz .pz-char__quote--q2 { background: #f6eedf; border: 3px solid #141414; box-shadow: 5px 5px 0 #141414; padding: 16px 18px; margin-right: 6px; }
+html body.pz-filmpage .pz .pc .pz-char__quote--q2 p { color: #141414 !important; }
+html body.pz-filmpage .pz .pc[data-c="C"] .pz-char__quote--q2 { background: #fff; }
+html body.pz-filmpage .pz .pc[data-c="Y"] .pz-char__quote--q2 { background: #fff; }

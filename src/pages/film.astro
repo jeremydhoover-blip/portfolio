@@ -5,18 +5,19 @@ import Base from '../layouts/Base.astro';
 import { FILM, filmBlock } from '../data/film.mjs';
 // Meet the town: each character with something they really say or show in the film (v35):
 // spoken lines from the film's line list, sign and title card text as it appears on screen.
+const Q = process.env.FILM_Q === '2' ? '2' : '1';
 const TOWN = [
-  { img: 'barber', name: 'The barber', c: 'R',
+  { img: 'barber', where: 'Outside his shop on Main Street', about: 'Loves to explain the history of barbers, even if no one asks.', name: 'The barber', c: 'R',
     quote: 'Would you like me to start with the razor, or the origins of the striped pole?' },
-  { img: 'directions', name: 'The woman with directions', c: 'Y',
+  { img: 'directions', where: 'At the gas station', about: 'Knows the way to Main Street, but takes a while to get to it.', name: 'The woman with directions', c: 'Y',
     quote: 'Both directions offer unique benefits!' },
-  { img: 'newsboy', name: 'The newsboy', c: 'G',
+  { img: 'newsboy', where: 'On Main Street', about: 'Shouts the headlines all day, but there’s no news in them.', name: 'The newsboy', c: 'G',
     quote: 'Would you like me to tell you how much it costs?' },
-  { img: 'signs', name: 'The shop signs', c: 'B',
+  { img: 'signs', where: 'On Main Street', about: 'Have a lot to say about eggs, but not what they cost.', name: 'The shop signs', c: 'B',
     quote: 'Pie: it’s not just dessert, it’s a game-changer.' },
-  { img: 'title-writer', name: 'The title writer', c: 'C',
+  { img: 'title-writer', where: 'Upstairs at the Bijou', about: 'Writes title cards so long that nobody can follow the movie.', name: 'The title writer', c: 'C',
     quote: 'The gentleman commences ambulatory transit in the direction of the locomotive.' },
-  { img: 'mayor', name: 'The mayor', c: 'R',
+  { img: 'mayor', where: 'At City Hall', about: 'Can turn a thank-you into a speech.', name: 'The mayor', c: 'R',
     quote: 'That’s not just a reaction. It’s a transformation.' },
 ];
 
@@ -52,7 +53,9 @@ const MSHAPE = {
       <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes="0" data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
-        <blockquote class="pz-char__quote"><p class="pz-serif">“{p.quote}”</p></blockquote>
+        <p class="pz-char__where">{p.where}</p>
+        <p class="pz-char__about">{p.about}</p>
+        <blockquote class={`pz-char__quote pz-char__quote--q${Q}`}><p class="pz-serif">“{p.quote}”</p></blockquote>
       </figure>
     ))}
     <div class="pc pz-filmhow" data-c="B" data-keep="1" data-dshape="G:r150,-40 r-40,-40 r-40,b-40 r60,b-40|G:r120,-40 r-40,-40 r-40,b-40 r40,b-40" data-mshape={MSHAPE.how} style="grid-area:w">
