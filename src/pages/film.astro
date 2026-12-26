@@ -3,27 +3,23 @@
 // The color-block middleware turns this into glass pieces (body.pz-filmpage); the film block is shared with the home page.
 import Base from '../layouts/Base.astro';
 import { FILM, filmBlock } from '../data/film.mjs';
-// Meet the town: each character talks like a different bad AI habit. Quotes are word for word from the film (v35):
-// spoken lines from the film's line list, sign and title card text as it appears on screen.
+// Meet the town: a cast introduction for each character, a dry line about them, then something they really say or show in the film (v35):
+// spoken lines from the film's line list, sign and title card text as it appears on screen. Draft wording, not final.
 const TOWN = [
-  { img: 'barber', name: 'The barber', habit: 'Answers a hello with a history lesson.', c: 'R',
-    before: 'Good morning! Barbershops have a rich and fascinating history, dating back to ancient Egypt. Would you like me to start with the razor, or the origins of the striped pole?',
-    after: 'Haircut, mister? Have a seat, won’t take but a minute.' },
-  { img: 'directions', name: 'The woman with directions', habit: 'Won’t pick a direction.', c: 'Y',
-    before: 'Both directions offer unique benefits!',
-    after: 'Just head that way and take a left at the corner.' },
-  { img: 'newsboy', dpanes: '0', name: 'The newsboy', habit: 'Asks if you want the answer instead of giving it.', c: 'G',
-    before: 'Would you like me to tell you how much it costs?',
-    after: 'Two cents, mister!' },
-  { img: 'signs', name: 'The shop signs', habit: 'Everything is “not just” something.', c: 'B',
-    before: 'Eggs. Not just breakfast. A testament to the rich tapestry of farm life.',
-    after: 'Eggs are thirty cents a dozen.', afterBy: 'the grocer' },
-  { img: 'title-writer', name: 'The title cards', habit: 'Uses eleven words where five will do.', c: 'C',
-    before: 'The gentleman commences ambulatory transit in the direction of the locomotive.',
-    after: 'He runs for the train.' },
-  { img: 'mayor', name: 'The mayor', habit: 'Turns everything into a transformation.', c: 'R',
-    before: 'That’s not just a reaction. It’s a transformation. And it raises several important questions.' },
+  { img: 'barber', name: 'The barber', line: 'Knows everything about barbershops. Hasn’t cut any hair today.', c: 'R',
+    quote: 'Would you like me to start with the razor, or the origins of the striped pole?' },
+  { img: 'directions', name: 'The woman with directions', line: 'Won’t take sides between left and right.', c: 'Y',
+    quote: 'Both directions offer unique benefits!' },
+  { img: 'newsboy', dpanes: '0', name: 'The newsboy', line: 'Has all the news, and won’t tell you the price.', c: 'G',
+    quote: 'Would you like me to tell you how much it costs?' },
+  { img: 'signs', name: 'The shop signs', line: 'Tell you everything except what’s for sale.', c: 'B',
+    quote: 'Eggs. Not just breakfast. A testament to the rich tapestry of farm life.' },
+  { img: 'title-writer', name: 'The title cards', line: 'Never use five words when eleven will do.', c: 'C',
+    quote: 'The gentleman commences ambulatory transit in the direction of the locomotive.' },
+  { img: 'mayor', name: 'The mayor', line: 'Has never met a small moment.', c: 'R',
+    quote: 'That’s not just a reaction. It’s a transformation.' },
 ];
+const CAST = process.env.FILM_CAST === 'B' ? 'B' : 'A';
 
 // Phone glass: one quiet accent per piece, set by hand so neighbors never repeat a color or a position. Points: px from the left/top,
 // rN/bN from the right/bottom, N%, tN/uN below the glass's top edge / above its bottom edge at that x, lN/eN in from its left / right edge.
@@ -56,9 +52,8 @@ const MSHAPE = {
       <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes={p.dpanes} data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
-        <p class="pz-char__habit">{p.habit}</p>
-        <p class="pz-char__q"><b>{p.after ? 'Before' : 'What he says'}</b> “{p.before}”</p>
-        {p.after ? <p class="pz-char__q"><b>After</b> “{p.after}”{p.afterBy ? <span class="pz-char__by"> ({p.afterBy})</span> : null}</p> : null}
+        <p class="pz-char__line">{p.line}</p>
+        <blockquote class={`pz-char__quote pz-char__quote--${CAST}`}><p class="pz-serif">“{p.quote}”</p></blockquote>
       </figure>
     ))}
     <div class="pc pz-filmhow" data-c="B" data-keep="1" data-mshape={MSHAPE.how} style="grid-area:w">
