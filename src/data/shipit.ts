@@ -142,7 +142,8 @@ export const SEASON = S;
 
 export const ord = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
 export const img = (id: string, e = 'neutral') => `${ASSET}/img/${id}_${e}.png`;
-export const EXPRESSIONS = ['neutral', 'smug', 'panic', 'triumph', 'dizzy'];
+// 'wince' (2026-12-26): a headache face, eyes squeezed shut with a crease, brows pinched, wavy grimace
+export const EXPRESSIONS = ['neutral', 'smug', 'panic', 'wince', 'triumph', 'dizzy'];
 // AUTO-9 also has 'wonder', 'worried' and 'thinking' (three pulsing dots where the smile was)
 export const expressionsFor = (id: string): string[] => (id === 'auto9' ? ['neutral', 'smug', 'wonder', 'worried', 'thinking', 'panic', 'triumph', 'dizzy'] : EXPRESSIONS);
 
