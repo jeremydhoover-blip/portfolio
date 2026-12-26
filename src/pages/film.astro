@@ -27,7 +27,7 @@ const DSHAPE = W === '2' ? {} : {
   directions: 'B:-40,-40 r-40,-40 r-40,t30 -40,t62|B:-40,-40 r-40,-40 r-40,t24 -40,t48',
   newsboy: 'Y:e40,-40 r-40,-40 r-40,b-40 e22,b-40|Y:e32,-40 r-40,-40 r-40,b-40 e18,b-40',
   signs: 'Y:e30,-40 r-40,-40 r-40,b-40 e62,b-40|Y:e24,-40 r-40,-40 r-40,b-40 e48,b-40',
-  'title-writer': 'G:-40,u66 r-40,u30 r-40,b-40 -40,b-40|G:-40,u52 r-40,u24 r-40,b-40 -40,b-40',
+  'title-writer': 'G:-40,u58 r-40,u-4 r-40,b-80 -40,b-80|G:-40,u48 r-40,u-4 r-40,b-80 -40,b-80',
   mayor: 'B:-40,-40 r-40,-40 r-40,t70 -40,t30|B:-40,-40 r-40,-40 r-40,t54 -40,t24',
 };
 
@@ -64,7 +64,7 @@ const MSHAPE = {
         <blockquote class={`pz-char__quote pz-char__quote--${CAST}`}><p class="pz-serif">“{p.quote}”</p></blockquote>
       </figure>
     ))}
-    <div class="pc pz-filmhow" data-c="B" data-keep="1" data-dshape={W === '2' ? undefined : ';'} data-mshape={MSHAPE.how} style="grid-area:w">
+    <div class="pc pz-filmhow" data-c="B" data-keep="1" data-dshape={W === '2' ? 'G:r150,-40 r-40,-40 r-40,b-40 r60,b-40|G:r120,-40 r-40,-40 r-40,b-40 r40,b-40' : ';'} data-mshape={MSHAPE.how} style="grid-area:w">
       <h2 class="pz-serif pz-it pz-h2">How I made it</h2>
       <ul class="pz-stack">
         <li><b>Stills</b> Google’s Nano Banana</li>
