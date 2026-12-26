@@ -1238,7 +1238,6 @@ html body.cb-home .pz { grid-template-areas: 'N N N N N F F F F F F F' 'M M M M 
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
 html body.cb-home .pz .pz-filmlink { padding: 48px 52px 52px !important; }
 @media (min-width: 901px) {
-  html body.cb-home .pz > .pc[style*="grid-area:m3"] > * { position: relative; left: 32px; }
 }
 html body.cb-home .pz .pz-filmshard { padding: 0 !important; min-height: 64px !important; }
 /* narrow desktops: the film takes the full row and the text sits under it, so the film keeps its full height */
