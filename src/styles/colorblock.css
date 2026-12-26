@@ -1286,6 +1286,5 @@ html body.pz-filmpage .pz .pz-char__about { font-size: 19px; line-height: 1.45; 
 /* /film desktop: the row of four cards gets less padding so the words keep a readable width */
 @media (min-width: 901px) {
   html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c4"], html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c5"],
-  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c6"], html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c7"] { padding-left: 40px; padding-right: 36px; }
+  html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c6"], html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c7"] { padding-left: 58px; padding-right: 50px; }
 }
-@media (min-width: 901px) { html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c5"] { padding-right: 56px; } }
