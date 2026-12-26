@@ -222,9 +222,9 @@ export const panel = (color: string) => {
 export type Interview = { id: string; date?: string; title: string; blurb: string };
 export const INTERVIEWS: Interview[] = [
   { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
-  { id: 'clara', date: '2027-01-07', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
-  { id: 'murk', date: '2027-01-12', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
-  { id: 'auto9', date: '2027-01-19', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
+  { id: 'clara', date: '2027-01-06', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
+  { id: 'murk', date: '2027-01-07', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
+  { id: 'auto9', date: '2027-01-08', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
   { id: 'chad', title: 'Chad Closewell', blurb: 'The top salesman on the track, and he already has a deal for you.' },
   { id: 'sue', title: 'Sudo Sue', blurb: 'She built the Legacy Clunker, and she’s the only one who can keep it running.' },
   { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with a plan. Ask him about the plan.' },
