@@ -36,7 +36,11 @@ const awning = [0, 1, 2, 3, 4, 5].map((k) => { const x0 = k ? `${(k * 100 / 6).t
 const holes = [0, 1, 2, 3, 4, 5, 6].map((k) => { const x = 18 + k * ((W - 50) / 6), yt = 150 - 54 * ((x + 40) / (W + 80)), yb = 84 - 54 * ((x + 40) / (W + 80));
   const sq = (y) => `C:${x.toFixed(0)},b${(y - 9).toFixed(0)} ${(x + 13).toFixed(0)},b${(y - 9 - 1.7).toFixed(0)} ${(x + 13).toFixed(0)},b${(y - 21 - 1.7).toFixed(0)} ${x.toFixed(0)},b${(y - 21).toFixed(0)}`;
   return sq(yt) + ';' + sq(yb + 32); }).join(';');
-const medal = [...Array(8)].map((_, i) => { const t = (i / 8) * Math.PI * 2 + Math.PI / 8; return `${(0.27 * W + 24 * Math.cos(t)).toFixed(0)},b${(118 - 24 * Math.sin(t)).toFixed(0)}`; }).join(' ');
+// the mayor's rosette: a scalloped yellow disc centered on the sash
+const sash = { x0: -40, yTop: 324, yBot: 204, xTop: 0.84, xBot: 0.5 }; // top and bottom edges: from the left edge (b) to the bottom (fraction of the width)
+const ros = (() => { const t = 0.46, cx = -40 + t * ((sash.xTop + sash.xBot) / 2 * W + 40), cb = (sash.yTop + sash.yBot) / 2 - t * ((sash.yTop + sash.yBot) / 2 + 40);
+  const ring = (n, r1, r2) => [...Array(n)].map((_, i) => { const a = (i / n) * Math.PI * 2, rr = i % 2 ? r2 : r1; return `${(cx + rr * Math.cos(a)).toFixed(1)},b${(cb - rr * Math.sin(a)).toFixed(1)}`; }).join(' ');
+  return `Y:${ring(24, 27, 23)};R:${ring(12, 10, 10)}`; })();
 const COMMON = {
   head: 'B:r72,-40 r-40,-40 r-40,58% r34,46%;C:r34,46% r-40,58% r-40,b-40 r84,b-40 r58,76%',
   town: 'C:-40,-40 46%,-40 60%,62 34%,106 -40,72',
@@ -55,7 +59,7 @@ const MSHAPE = { ...COMMON, ...(MSET === 'A' ? {
   newsboy: paper,
   signs: awning,
   'title-writer': `K:-40,b150 r-40,b96 r-40,b30 -40,b84;${holes}`,
-  mayor: `C:-40,b236 64%,b-40 44%,b-40 -40,b172;Y:${medal}`,
+  mayor: `C:-40,b${sash.yTop} ${sash.xTop * 100}%,b-40 ${sash.xBot * 100}%,b-40 -40,b${sash.yBot};${ros}`,
 }) };
 
 ---
