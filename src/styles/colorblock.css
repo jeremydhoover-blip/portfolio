@@ -1269,6 +1269,6 @@ html body.pz-filmpage .pz .pc.pz-fpshard { display: none; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-fpshard { display: block; min-height: 72px; padding: 0 !important; } }
 /* phone homepage: room for the hand-set side blocks on Meet the town and the Fabric CLI card */
 @media (max-width: 900px) {
-  html body.cb-home .pz > .pc.pz-filmlink.pz-filmlink { padding-right: 76px !important; }
+  html body.cb-home .pz > .pc.pz-filmlink.pz-filmlink { padding-left: 76px !important; }
   html body.cb-home .pz > .pc.pz-case[style*="grid-area:m2"] { padding-left: 76px !important; }
 }
