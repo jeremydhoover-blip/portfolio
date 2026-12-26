@@ -232,7 +232,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 .lt-season div { padding: 14px 12px; border-right: 2px solid var(--line); }
 .lt-season dt { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 14px; color: var(--muted); }
 .lt-season dd { font-family: var(--cond); font-weight: 700; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.05; }
-.lt-tabs { display: flex; gap: 0; overflow-x: auto; margin-top: 28px; border-bottom: var(--rule); }
+.lt-tabs { display: flex; gap: 0; overflow-x: auto; margin-top: 28px; border-bottom: var(--rule); scroll-margin-top: 96px; }
 .lt-tabs a { flex: none; font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 18px; padding: 12px 18px; text-decoration: none; border: var(--rule); border-bottom: 0; margin-right: -3px; background: var(--W); }
 .lt-tabs a[aria-current] { background: var(--K); color: var(--W); }
 .lt-tabs a:not([aria-current]):hover { background: var(--Y); }
