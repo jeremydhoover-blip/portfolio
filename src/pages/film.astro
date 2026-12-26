@@ -52,7 +52,7 @@ const MSHAPE = {
     <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
     <div class="pc pz-fpshard" data-c="G" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
     {TOWN.map((p, i) => (
-      <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes="0" data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
+      <figure class="pc pz-char" data-xcalm={process.env.FILM_L === '2' && i >= 3 ? '1' : undefined} data-c={p.c} data-keep="1" data-dpanes="0" data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
         <p class="pz-char__about">{p.about}</p>
