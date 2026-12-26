@@ -49,10 +49,10 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
     // the film: plays in its own block, above "More case studies"
     filmBlock(),
     // beside the film: a link to the film page and a colored shard
-    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dcut="${process.env.FILM_FLCUT === '2' ? 'tr,170,150,G' : (process.env.FILM_FLSPEC || 'br,130,300,G|br,110,250,G|br,90,200,G')}" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
+    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dshape="G:-40,-40 46,-40 26,b-40 -40,b-40|G:-40,-40 40,-40 22,b-40 -40,b-40" data-gshift="32" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
     `<div class="pc pz-filmshard" data-c="R" data-dmerge="1" style="grid-area:fs" aria-hidden="true"></div>`,
     `<div class="pc pz-title" data-mw="r" data-c="B" data-dcut="0.78,0.86,-0.45,C" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
-    ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}" style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
+    ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}"${CASE_SHAPE[i] ? ' data-dshape="' + CASE_SHAPE[i] + '"' : ''}${i === 2 ? ' data-gshift="40"' : ''} style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
     `<div class="pc pz-group pz-group--prog" data-c="Y" style="grid-area:P" id="program"><div class="z pz-zone pz-zone--prog" data-z="Y" data-mpanes="1" style="grid-area:P"><h2 class="pz-serif pz-prog__h">Technical Content Designer Program</h2><p class="pz-small"><b>${esc(orgRole)}</b> · ${esc(orgName)}</p>
       <p class="pz-sub">${esc(txt('.program__summary', prog))}</p><p class="pz-tags">${topics.map((t) => `<span class="pz-tag">${esc(t)}</span>`).join('')}</p><p class="pz-prog__more"><a class="pz-btn" href="${esc(progLink)}" ${ext}>Explore the program ↗</a></p></div>
       ${pqs.slice(0, 2).map((q, i) => `<figure class="z pz-zone pz-pq" data-z="${i ? 'B' : 'C'}"${i ? ' data-mpanes="1"' : ''} style="grid-area:${i ? 'R' : 'Q'}"><p class="pz-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote class="pz-serif pz-q">${esc(q.q)}</blockquote><figcaption class="pz-small"><b>${esc(q.name)}</b> · ${esc(q.role)}</figcaption></figure>`).join('')}</div>`,
@@ -89,8 +89,13 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
 
 // Browser side: measure each piece, move every shared corner once so neighbors stay locked,
 // then cut each piece into a few panes of its color family with lines that stay off the words.
+// hand-set glass on two case study cards (desktop), so neighbors never repeat a pattern
+const CASE_SHAPE = [null,
+  'B:-40,-40 r-40,-40 r-40,t36 72%,t84 -40,t30|B:-40,-40 r-40,-40 r-40,t30 72%,t70 -40,t24|B:-40,-40 r-40,-40 r-40,t22 62%,t60 -40,t34',
+  'Y:-40,-40 64,-40 100,42% 52,74% -40,90%|Y:-40,-40 54,-40 88,42% 44,74% -40,90%',
+  null];
 export const PUZZLE_JS = `(() => {
-const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
+const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf', K: '#141414' };
 const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'] };
 const rng = (s) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 const area = (P) => Math.abs(P.reduce((s, q, i) => { const n = P[(i + 1) % P.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0)) / 2;
@@ -211,9 +216,11 @@ function draw(comp) {
       if (!zp) return all.push({ idx, q, c: z ? z.c : p.el.dataset.c, img: z && z.el.dataset.img });
       const zb = boxes.filter((bx) => bx[0] >= z.x0 - 4 && bx[2] <= z.x1 + 4 && bx[1] >= z.y0 - 4 && bx[3] <= z.y1 + 4);
       panes(q, z.c, +zp, zb, true, z.el.dataset.alt, +z.el.dataset.thick || 46).forEach((o) => all.push({ idx, ...o })); });
-    else if ((p.el.dataset.dcut && innerWidth > 900) || (p.el.dataset.mcut && innerWidth <= 900)) {
+    else if (((p.el.dataset.dcut || p.el.dataset.dshape) && innerWidth > 900) || ((p.el.dataset.mcut || p.el.dataset.mshape) && innerWidth <= 900)) {
       // a fixed accent on desktop: the usual random cut is still made and colored (hidden), so every other piece keeps the same shapes and colors
-      panes(P, p.el.dataset.c, 1, boxes, !!p.el.dataset.keep, p.el.dataset.alt).forEach((o) => all.push({ idx, ...o, ghost: true }));
+      // data-gshift: the words are slid over by CSS on desktop; the hidden cut uses where they would sit unslid, so it stays the same
+      const gs = innerWidth > 900 ? +p.el.dataset.gshift || 0 : 0, gboxes = gs ? boxes.map((bx) => [bx[0] - gs, bx[1], bx[2] - gs, bx[3]]) : boxes;
+      panes(P, p.el.dataset.c, 1, gboxes, !!p.el.dataset.keep, p.el.dataset.alt).forEach((o) => all.push({ idx, ...o, ghost: true }));
       // dcut (desktop): x and y as fractions of the piece, angle, color. mcut (phone): side, two offsets in px, color
       // a piece marked data-dmerge joins the piece before it on desktop: one outline, one accent, no lead between them
       const nx = pcs[idx + 1], merge = innerWidth > 900 && nx && nx.el.dataset.dmerge != null && nx.x0 === p.x0 && nx.x1 === p.x1 && nx.y0 === p.y1;
@@ -222,7 +229,26 @@ function draw(comp) {
         if (iBR > 0 && iBL > iBR && j > 0) { Q = [...P.slice(0, iBR + 1), ...N.slice(j + 1), ...P.slice(iBL)]; outlines[idx] = Q; outlineMerged.add(idx); y1 = nx.y1; } }
       // several specs may be given, split by |: the first one that clears the text is used
       const w = p.x1 - p.x0, h = y1 - p.y0; let done = false;
-      for (const sp of (innerWidth > 900 ? p.el.dataset.dcut : p.el.dataset.mcut).split('|')) { const spec = sp.split(','); let o, t, fc;
+      // hand-drawn shapes: "C:x,y x,y ...;G:..." in px from the left/top, rN/bN from the right/bottom, or N%; drawn over the main color, clipped to the piece
+      const shp = innerWidth > 900 ? p.el.dataset.dshape : p.el.dataset.mshape;
+      const val = (v, size) => v.slice(-1) === '%' ? size * parseFloat(v) / 100 : v[0] === 'r' || v[0] === 'b' ? size - parseFloat(v.slice(1)) : parseFloat(v);
+      // tN / uN: N px below the glass's top edge / above its bottom edge at that x; lN / eN: N px in from its left / right edge at that y
+      const hits = (vert, at) => { const out = []; Q.forEach((u, i) => { const v = Q[(i + 1) % Q.length], a = vert ? 0 : 1, b = 1 - a;
+        if ((u[a] - at) * (v[a] - at) <= 0 && u[a] !== v[a]) out.push(u[b] + ((at - u[a]) * (v[b] - u[b])) / (v[a] - u[a])); }); return out.length ? out : [vert ? p.y0 : p.x0, vert ? y1 : p.x1]; };
+      const pt = (t) => { const [a, b] = t.split(','), cl = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+        const rel = (v) => 'tule'.includes(v[0]);
+        let x = rel(a) ? null : p.x0 + val(a, w), y = rel(b) ? null : p.y0 + val(b, h);
+        const mx = Math.min(70, w / 4), my = Math.min(70, h / 4);
+        if (y === null) { const e = hits(true, cl(x, p.x0 + mx, p.x1 - mx)); y = b[0] === 't' ? Math.min(...e) + parseFloat(b.slice(1)) : Math.max(...e) - parseFloat(b.slice(1)); }
+        if (x === null) { const e = hits(false, cl(y, p.y0 + my, y1 - my)); x = a[0] === 'l' ? Math.min(...e) + parseFloat(a.slice(1)) : Math.max(...e) - parseFloat(a.slice(1)); }
+        return [x, y]; };
+      if (shp) for (const alt of shp.split('|')) {
+        const polys = alt.split(';').filter((v) => v.trim()).map((v) => { const [c, ps] = v.split(':'); return { c: c.trim(), q: ps.trim().split(' ').filter(Boolean).map(pt) }; });
+        const clash = polys.some(({ q }) => boxes.some((bx) => q.some((u, i) => segHits(u, q[(i + 1) % q.length], bx)) || inside(q, [(bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2])));
+        if (clash) continue;
+        all.push({ idx, q: Q, c: p.el.dataset.c, fixed: true }); polys.forEach(({ q, c }) => all.push({ idx, q, c, fixed: true, clip: Q }));
+        all.forEach((o) => { if (o.idx === idx && o.ghost) o.hide = true; }); done = true; break; }
+      if (!shp) for (const sp of (innerWidth > 900 ? p.el.dataset.dcut : p.el.dataset.mcut).split('|')) { const spec = sp.split(','); let o, t, fc;
         if (!isNaN(+spec[0])) { o = [p.x0 + w * +spec[0], p.y0 + h * +spec[1]]; t = +spec[2]; fc = spec[3]; }
         else { const [sd, a0, b0, c] = spec, a = +a0, b = +b0; fc = c;
           const L = { top: [[0, a], [w, b]], bottom: [[0, h - a], [w, h - b]], left: [[a, 0], [b, h]], right: [[w - a, 0], [w - b, h]], tl: [[a, 0], [0, b]], tr: [[w - a, 0], [w, b]], bl: [[0, h - a], [b, h]], br: [[w - a, h], [w, h - b]] }[sd];
@@ -251,8 +277,8 @@ function draw(comp) {
   // 3) draw
   let svg = '';
   pcs.forEach((p, idx) => { let g = '';
-    if (p.el.dataset.dmerge != null && idx > 0 && outlines[idx - 1] !== outlines[idx] && innerWidth > 900 && pcs[idx - 1].el.dataset.dcut && outlineMerged.has(idx - 1)) return;
-    all.filter((o) => o.idx === idx && !o.hide).forEach((o) => { g += o.img ? imgPane(o.q, o.img, idx, o.mid) : poly(o.q, o.c, 3); });
+    if (p.el.dataset.dmerge != null && idx > 0 && outlineMerged.has(idx - 1)) return;
+    let kk = 0; all.filter((o) => o.idx === idx && !o.hide).forEach((o) => { if (o.clip) { const id = 'pzc' + idx + '_' + kk++; g += '<clipPath id="' + id + '"><polygon points="' + pts(o.clip) + '"/></clipPath><g clip-path="url(#' + id + ')">' + poly(o.q, o.c, 3) + '</g>'; return; } g += o.img ? imgPane(o.q, o.img, idx, o.mid) : poly(o.q, o.c, 3); });
     svg += unit(p, idx, outlines[idx], g); });
   comp.insertAdjacentHTML('afterbegin', '<svg class="pz-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">' + svg + '</svg>');
   // line the header up with the glass: its left with the first piece's top-left corner, its right with the sheet's top-right corner
