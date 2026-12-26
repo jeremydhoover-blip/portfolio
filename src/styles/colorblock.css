@@ -1177,9 +1177,6 @@ html body.cb-home .pz .pz-built > p:last-child { margin-top: auto !important; }
 html body.pz-casepage .pz .pzc-prose pre { background: #141414; color: #f6efe2; border-radius: 0; border: 3px solid #141414; padding: 18px 20px; font: 13.5px/1.55 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; max-width: 100%; }
 html body.pz-casepage .pz .pzc-prose pre code { background: none; color: inherit; padding: 0; font: inherit; }
 /* The Silent Treatment: the film block sits above "More case studies" and plays in place */
-html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M M M M M'
-    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
-    'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
 html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; cursor: default; }
 /* the poster is the glass itself (drawn by the puzzle script); the film plays in a 16:9 box set just inside the lead */
 html body.cb-home .pz .pz-film__box { position: relative; width: 100%; aspect-ratio: 16 / 9; }
@@ -1200,9 +1197,6 @@ html body.cb-home .pz .pz-film__box.is-on .pz-film__play { display: none; }
 }
 html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y); outline-offset: -10px; }
 @media (max-width: 900px) {
-  html body.cb-home .pz.pz--mA { grid-template-areas: 'N' 'M' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz.pz--mB { grid-template-areas: 'N' 'F' 'M' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
   html body.cb-home .pz .pz-film__v { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
   html body.cb-home .pz .pz-film__fs { right: 14px; top: 14px; }
   html body.cb-home .pz .pz-film__len svg { display: none; }
@@ -1211,14 +1205,14 @@ html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y)
   html body.cb-home .pz .pz-film__len { right: 12px; bottom: 12px; font-size: 13px; padding: 5px 8px 4px; }
 }
 /* /film: title, film, how it was made */
-html body.pz-filmpage .pz { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'h h h' 'M M M' 't t t' 'c1 c2 c3' 'c4 c5 c6' 'w w w'; }
+html body.pz-filmpage .pz.pz--film { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'h h h' 'M M M' 't t t' 'c1 c2 c3' 'c4 c5 c6' 'w w w'; }
 html body.pz-filmpage .pz .pc.pz-filmhead { padding: 70px 84px 56px; }
 html body.pz-filmpage .pz .pz-filmhead__kick { font: 700 15px var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
 html body.pz-filmpage .pz .pz-filmhead__h { font-size: 72px; line-height: 1; }
 html body.pz-filmpage .pz .pz-filmhead__p { font-size: 20px; line-height: 1.5; max-width: 680px; margin-top: 16px; }
 html body.pz-filmpage .pz .pc.pz-filmhow p { font-size: 18px; line-height: 1.6; max-width: 720px; margin-top: 14px; }
 @media (max-width: 900px) {
-  html body.pz-filmpage .pz { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 'c1' 'c2' 'c3' 'c4' 'c5' 'c6' 'w'; }
+  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 'c1' 'c2' 'c3' 'c4' 'c5' 'c6' 'w'; }
   html body.pz-filmpage .pz .pz-filmhead__h { font-size: 44px; }
   html body.pz-filmpage .pz .pz-filmhead__p { font-size: 17px; }
 }
@@ -1238,25 +1232,22 @@ html body.pz-filmpage .pz .pz-stack { list-style: none; padding: 0; margin: 22px
 html body.pz-filmpage .pz .pz-stack li { font-size: 16px; line-height: 1.45; border-top: 3px solid currentColor; padding-top: 10px; }
 html body.pz-filmpage .pz .pz-stack b { display: block; font: 800 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pz-stack { grid-template-columns: 1fr 1fr; } }
-/* film block, layout 1: the film takes two thirds of a row, with a link piece and a shard beside it */
-html body.cb-home .pz.pz--film1 { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M fl fl fl fl' 'M M M M M M M M fs fs fs fs'
+/* film block: the film takes two thirds of a row above "More case studies", with a link piece and a shard beside it */
+html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M fl fl fl fl' 'M M M M M M M M fs fs fs fs'
     'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
-/* layout 2: the film sits in the case studies group, bigger than the cards around it */
-html body.cb-home .pz.pz--film2 { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A'
-    'T T T T M M M M M M M M' 'm1 m1 m1 m1 M M M M M M M M' 'm2 m2 m2 m2 m3 m3 m3 m3 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+html body.cb-home .pz .pz-filmlink { padding: 48px 52px 52px !important; }
+html body.cb-home .pz .pz-filmshard { padding: 0 !important; min-height: 64px !important; }
+/* narrow desktops: the film takes the full row and the text sits under it, so the film keeps its full height */
+@media (min-width: 901px) and (max-width: 1199px) {
+  html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M M M M M' 'fl fl fl fl fl fl fl fl fs fs fs fs'
+    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
-html body.cb-home .pz.pz--film2 > .pc.pz-title { padding-top: 56px !important; padding-bottom: 40px !important; }
-html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 0 56px !important; }
-html body.cb-home .pz .pz-filmlink { padding: 56px 56px 60px !important; }
-html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
-@media (max-width: 900px) {
-  html body.cb-home .pz.pz--mA { grid-template-areas: 'N' 'M' 'fl' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz.pz--mB { grid-template-areas: 'N' 'F' 'M' 'fl' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz.pz--film2.pz--mA { grid-template-areas: 'N' 'M' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz.pz--film2.pz--mB { grid-template-areas: 'N' 'F' 'M' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
-  html body.cb-home .pz .pz-filmshard { display: none !important; }
-  html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 0 64px !important; }
 }
-/* phone preview option: the film block without the colored shards under it */
-@media (max-width: 900px) { html body.cb-home .pz.pz--noshard > .pc.pz-film.pz-film.pz-film { padding: 0 !important; } }
+html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
+/* phone: Hi, I'm Jeremy > lead case study > film > film link; no colored shards under the film */
+@media (max-width: 900px) {
+  html body.cb-home .pz { grid-template-areas: 'N' 'F' 'M' 'fl' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz .pz-filmshard { display: none !important; }
+  html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
+}

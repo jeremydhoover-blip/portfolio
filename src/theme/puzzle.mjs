@@ -48,10 +48,9 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
     </div>`,
     // the film: plays in its own block, above "More case studies"
     filmBlock(),
-    ...(process.env.FILM_LAYOUT === '2' ? [] : [
-      `<a class="pc pz-filmlink" data-c="Y" data-keep="1" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">Everyone in the film talks like an AI chatbot with a different bad habit.</p><span class="pz-link">See the film page ↗</span></a>`,
-      `<div class="pc pz-filmshard" data-c="R" style="grid-area:fs" aria-hidden="true"></div>`,
-    ]),
+    // beside the film: a link to the film page and a colored shard
+    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
+    `<div class="pc pz-filmshard" data-c="R" style="grid-area:fs" aria-hidden="true"></div>`,
     `<div class="pc pz-title" data-mw="r" data-c="B" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
     ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}" style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
     `<div class="pc pz-group pz-group--prog" data-c="Y" style="grid-area:P" id="program"><div class="z pz-zone pz-zone--prog" data-z="Y" data-mpanes="1" style="grid-area:P"><h2 class="pz-serif pz-prog__h">Technical Content Designer Program</h2><p class="pz-small"><b>${esc(orgRole)}</b> · ${esc(orgName)}</p>
@@ -70,7 +69,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
   ];
 
   const pz = document.createElement('div');
-  pz.className = 'pz' + (process.env.FILM_MOBILE === 'A' ? ' pz--mA' : ' pz--mB') + (process.env.FILM_LAYOUT === '2' ? ' pz--film2' : ' pz--film1') + (process.env.FILM_SHARDS === '0' ? ' pz--noshard' : ''); pz.dataset.seed = '7';
+  pz.className = 'pz'; pz.dataset.seed = '7';
   pz.innerHTML = pieces.join('\n');
   // blocks that belong together become one piece: each block turns into a zone (one pane) of a shared piece
   [['K', 'L'], ['V', 'S', 'U']].forEach((names) => {
