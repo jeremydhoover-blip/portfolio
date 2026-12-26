@@ -1233,24 +1233,24 @@ html body.pz-filmpage .pz .pz-stack li { font-size: 16px; line-height: 1.45; bor
 html body.pz-filmpage .pz .pz-stack b { display: block; font: 800 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pz-stack { grid-template-columns: 1fr 1fr; } }
 /* film block: the film takes two thirds of a row above "More case studies", with a link piece and a shard beside it */
-html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M fl fl fl fl' 'M M M M M M M M fs fs fs fs'
-    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+html body.cb-home .pz { grid-template-areas: 'N N N N N F F F F F F F' 'M M M M M M M M fl fl fl fl' 'M M M M M M M M fs fs fs fs' 'A A A A A A A A A A A A'
+    'T T T T H H H H m1 m1 m1 m1' 'm2 m2 m2 m2 m3 m3 m3 m3 m4 m4 m4 m4' 'P P P P P P P P P P P P'
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
 html body.cb-home .pz .pz-filmlink { padding: 48px 52px 52px !important; }
 @media (min-width: 901px) {
-  html body.cb-home .pz > .pc[style*="grid-area:m3"] > * { position: relative; left: 40px; }
+  html body.cb-home .pz > .pc[style*="grid-area:m3"] > * { position: relative; left: 32px; }
 }
 html body.cb-home .pz .pz-filmshard { padding: 0 !important; min-height: 64px !important; }
 /* narrow desktops: the film takes the full row and the text sits under it, so the film keeps its full height */
 @media (min-width: 901px) and (max-width: 1199px) {
-  html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M M M M M' 'fl fl fl fl fl fl fl fl fs fs fs fs'
-    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+  html body.cb-home .pz { grid-template-areas: 'N N N N N F F F F F F F' 'M M M M M M M M M M M M' 'fl fl fl fl fl fl fl fl fs fs fs fs' 'A A A A A A A A A A A A'
+    'T T T T T T H H H H H H' 'm1 m1 m1 m1 m1 m1 m2 m2 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
     'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
 }
 html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
 /* phone: Hi, I'm Jeremy > lead case study > film > film link; no colored shards under the film */
 @media (max-width: 900px) {
-  html body.cb-home .pz { grid-template-areas: 'N' 'F' 'M' 'fl' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz { grid-template-areas: 'N' 'M' 'fl' 'F' 'A' 'T' 'H' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
   html body.cb-home .pz .pz-filmshard { display: none !important; }
   html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
 }
@@ -1268,3 +1268,8 @@ html body.cb-home .pz .pz-filmlink .pz-sub { margin: 12px 0 18px !important; }
 /* /film: thin wedges between some cards on the phone; hidden on desktop */
 html body.pz-filmpage .pz .pc.pz-fpshard { display: none; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-fpshard { display: block; min-height: 72px; padding: 0 !important; } }
+/* phone homepage: room for the hand-set side blocks on Meet the town and the Fabric CLI card */
+@media (max-width: 900px) {
+  html body.cb-home .pz > .pc.pz-filmlink.pz-filmlink { padding-right: 76px !important; }
+  html body.cb-home .pz > .pc.pz-case[style*="grid-area:m2"] { padding-left: 76px !important; }
+}
