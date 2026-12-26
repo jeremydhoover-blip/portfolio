@@ -39,7 +39,7 @@ const MSHAPE = {
   how: 'G:-40,-40 r-40,-40 r-40,t30 -40,t74',
 };
 ---
-<Base title={`${FILM.title}: a short film by Jeremy Hoover`} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
+<Base title={`${FILM.title}: a short film by Jeremy Hoover`} image={{ src: FILM.og, alt: 'Poster for The Silent Treatment: cartoon Jeremy Hoover walks down an old western main street, with the Flatirons behind him', type: 'image/jpeg' }} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
   <div class="pz pz--film" data-seed="11">
     <div class="pc pz-filmhead" data-c="Y" data-keep="1" data-mshape={MSHAPE.head} style="grid-area:h">
       <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
