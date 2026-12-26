@@ -1281,11 +1281,23 @@ html body.pz-filmpage .pz .pz-char__name { margin-bottom: 12px !important; }
 @media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-townhead.pz-townhead.pz-townhead { padding-top: 104px !important; padding-bottom: 48px !important; } }
 /* /film: How I made it is the heading and the tool columns only */
 html body.pz-filmpage .pz .pc.pz-filmhow .pz-stack { margin-top: 26px; }
-/* /film cast cards: where to find them, one line about them, then the quote set off */
-html body.pz-filmpage .pz .pz-char__where { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 6px !important; opacity: .85; }
-html body.pz-filmpage .pz .pz-char__about { font-size: 16px; line-height: 1.5; margin: 0 0 18px !important; }
-html body.pz-filmpage .pz .pz-char__quote--q1 { border-left: 8px solid currentColor; padding: 4px 0 4px 18px; }
-html body.pz-filmpage .pz .pz-char__quote--q2 { background: #f6eedf; border: 3px solid #141414; box-shadow: 5px 5px 0 #141414; padding: 16px 18px; margin-right: 6px; }
-html body.pz-filmpage .pz .pc .pz-char__quote--q2 p { color: #141414 !important; }
-html body.pz-filmpage .pz .pc[data-c="C"] .pz-char__quote--q2 { background: #fff; }
-html body.pz-filmpage .pz .pc[data-c="Y"] .pz-char__quote--q2 { background: #fff; }
+/* /film cast cards: three quote treatments being compared (preview) */
+html body.pz-filmpage .pz .pz-char__about { font-size: 16px; line-height: 1.5; margin: 0 !important; }
+html body.pz-filmpage .pz .pc .pz-char__quote p { font-size: 20px; line-height: 1.28; font-weight: 900; margin: 0 !important; }
+/* 1: oversized open-quote mark above the words, words set flush left, no closing mark */
+html body.pz-filmpage .pz .pz-char__mark { margin: 20px 0 0 !important; }
+html body.pz-filmpage .pz .pz-char__mark::before { content: '“'; display: block; font-family: var(--serif); font-weight: 900; font-size: 84px; line-height: .62; height: 40px; margin-left: -4px; color: #141414; }
+html body.pz-filmpage .pz .pc[data-c="R"] .pz-char__mark::before, html body.pz-filmpage .pz .pc[data-c="B"] .pz-char__mark::before { color: #f6eedf; }
+/* 2: speech bubble that hugs the words, tail up to the picture */
+html body.pz-filmpage .pz .pz-char__bw { margin: 22px 0 18px; }
+html body.pz-filmpage .pz .pz-char__bubble { position: relative; display: inline-block; max-width: 100%; background: #fff; border: 2px solid #141414; border-radius: 18px; padding: 10px 14px; margin: 0 !important; }
+html body.pz-filmpage .pz .pc .pz-char__bubble p { font-size: 18px; }
+html body.pz-filmpage .pz .pz-char__bubble::before, html body.pz-filmpage .pz .pz-char__bubble::after { content: ''; position: absolute; width: 0; height: 0; border-style: solid; }
+html body.pz-filmpage .pz .pz-char__bubble::before { top: -17px; left: 26px; border-width: 0 0 17px 15px; border-color: transparent transparent #141414 transparent; }
+html body.pz-filmpage .pz .pz-char__bubble::after { top: -12px; left: 28px; border-width: 0 0 13px 11px; border-color: transparent transparent #fff transparent; }
+/* 3: light title card with a thin double rule, centered, hugging the words */
+html body.pz-filmpage .pz .pz-char__bw:has(.pz-char__card) { margin: 18px 0 0; text-align: center; }
+html body.pz-filmpage .pz .pz-char__card { display: inline-block; max-width: 100%; background: #f6eedf; border: 4px double #141414; padding: 10px 16px; margin: 0 !important; text-align: center; }
+html body.pz-filmpage .pz .pc[data-c="C"] .pz-char__card, html body.pz-filmpage .pz .pc[data-c="Y"] .pz-char__card { background: #fff; }
+html body.pz-filmpage .pz .pc .pz-char__card p { font-size: 17px; font-style: italic; font-weight: 700; }
+html body.pz-filmpage .pz .pc .pz-char__bubble p, html body.pz-filmpage .pz .pc .pz-char__card p { color: #141414 !important; }
