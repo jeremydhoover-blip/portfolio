@@ -225,12 +225,12 @@ export const INTERVIEWS: Interview[] = [
   { id: 'clara', date: '2027-01-06', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
   { id: 'murk', date: '2027-01-07', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
   { id: 'auto9', date: '2027-01-08', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
-  { id: 'chad', title: 'Chad Closewell', blurb: 'The top salesman on the track, and he already has a deal for you.' },
+  { id: 'blaze', date: '2027-01-11', title: 'Blaze crashes the interview', blurb: 'Blaze crashes on the way in, and again on the way out. Every crash is a learning opportunity.' },
+  { id: 'chad', date: '2027-01-12', title: 'Chad has an upgrade', blurb: 'Chad has a deal for the Announcer. All he wanted was a look at the car.' },
   { id: 'sue', title: 'Sudo Sue', blurb: 'She built the Legacy Clunker, and she’s the only one who can keep it running.' },
   { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with a plan. Ask him about the plan.' },
   { id: 'stella', title: 'Stella Stats', blurb: 'She can’t decide until the data is perfect. The data is never perfect.' },
   { id: 'pingpong', title: 'Ping and Pong', blurb: 'Two twins, one interview, and twice the people to blame.' },
-  { id: 'blaze', title: 'Blaze Disrupto', blurb: 'Endless confidence, a brand-new Hypercycle and someone else’s money.' },
 ];
 // Today's date in Israel, where the posts go out. For a local preview, SHIPIT_TODAY=2027-01-05 pretends it's that day.
 export const TODAY = process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
