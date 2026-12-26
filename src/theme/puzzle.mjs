@@ -39,20 +39,22 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
   const read = (label = 'Read case study') => `<span class="pz-link">${label} ↗</span>`;
 
   const pieces = [
-    `<a class="pc pz-feat" data-c="B" data-alt="R" style="grid-area:F" href="${esc(c0.href)}">${chip}<h2 class="pz-serif pz-feat__h">${esc(c0.title)}</h2><p class="pz-sub">${c0.point.replace("engineers use", "engineers at Microsoft use")}</p>${read()}</a>`,
-    `<a class="pc" data-c="G" data-mw="r" style="grid-area:H" href="${esc(c1.href)}">${chip}<h3 class="pz-serif pz-side__h">${esc(c1.title)}</h3><p class="pz-sub">${c1.point.replace("Best Use of AI,", "Best Use of AI at Microsoft,")}</p>${read()}</a>`,
+    // reading order matches the screen: Hi, the lead case study, the film, the agent, then More case studies
     `<div class="pc pz-note" data-mw="r" data-c="Y" data-keep="1" data-alt="C" style="grid-area:N"><h1 class="pz-serif pz-note__h1">Hi, I’m Jeremy</h1><p class="pz-note__p">${esc(name.replace(/\.$/, '') + ': ' + pitch.charAt(0).toLowerCase() + pitch.slice(1))}</p><p class="pz-note__links"><a class="pz-btn" href="#projects">See the work ↓</a><a class="pz-btn pz-btn--light" href="/about">About me</a></p></div>`,
+    `<a class="pc pz-feat" data-c="B" data-alt="R" style="grid-area:F" href="${esc(c0.href)}">${chip}<h2 class="pz-serif pz-feat__h">${esc(c0.title)}</h2><p class="pz-sub">${c0.point.replace("engineers use", "engineers at Microsoft use")}</p>${read()}</a>`,
+    // the film: plays in its own block, after the hero row
+    filmBlock(),
+    // beside the film: a link to the film page and a colored shard
+    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dshape=";" data-jg="film" data-mshape="G:-40,-40 54,-40 22,b-40 -40,b-40" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">My short film</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
+    `<div class="pc pz-filmshard" data-c="R" data-dmerge="1" style="grid-area:fs" aria-hidden="true"></div>`,
     `<div class="pc pz-agent" data-c="R" data-calm="1" style="grid-area:A" role="button" tabindex="0" data-pz-copy="${esc(prompt)}" aria-label="Copy the Jeremy Hoover portfolio skill prompt for your AI agent">
       <div class="pz-agent__row"><div class="z pz-agent__tag" data-z="Y">Give this to<br>your AI agent</div><div class="z pz-agent__icons" data-z="B"><span class="pz-agent__works">Works with</span>${icons}</div></div>
       <div class="pz-agent__row pz-agent__row--cmd"><div class="z pz-agent__cmd" data-z="C"><code class="pz-agent__code"><span class="pz-agent__dollar" aria-hidden="true">$</span> <span class="pz-agent__line">${esc(prompt.replace('https://', ''))}</span></code></div><div class="z pz-agent__copy" data-z="R"><i class="pz-agent__key"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8h11v13H8zM5 3h11v3H8a3 3 0 0 0-3 3v9H5z" fill="currentColor"/></svg><span>Copy</span></i></div></div>
     </div>`,
-    // the film: plays in its own block, above "More case studies"
-    filmBlock(),
-    // beside the film: a link to the film page and a colored shard
-    `<a class="pc pz-filmlink" data-c="Y" data-keep="1" data-dshape=";" data-jg="film" style="grid-area:fl" href="/film"><h2 class="pz-serif pz-it pz-h2">Meet the town</h2><p class="pz-sub">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p><span class="pz-link">See the film page ↗</span></a>`,
-    `<div class="pc pz-filmshard" data-c="R" data-dmerge="1" style="grid-area:fs" aria-hidden="true"></div>`,
     `<div class="pc pz-title" data-mw="r" data-c="B" data-dcut="0.78,0.86,-0.45,C" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
-    ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}"${CASE_SHAPE[i] ? ' data-dshape="' + CASE_SHAPE[i] + '"' : ''}${i === 2 ? ' data-gshift="40"' : ''} style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
+    // the hackathon card is the first of More case studies
+    `<a class="pc pz-case" data-c="Y" data-mw="r" data-dshape="${H_SHAPE}" style="grid-area:H" href="${esc(c1.href)}">${chip}<h3 class="pz-serif">${esc(c1.title)}</h3><p class="pz-sub">${c1.point.replace("Best Use of AI,", "Best Use of AI at Microsoft,")}</p>${read()}</a>`,
+    ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}"${CASE_SHAPE[i] ? ' data-dshape="' + CASE_SHAPE[i] + '"' : ''}${i === 1 ? ' data-mshape="B:-40,-40 l44,-40 l18,b-40 -40,b-40"' : ''} style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
     `<div class="pc pz-group pz-group--prog" data-c="Y" style="grid-area:P" id="program"><div class="z pz-zone pz-zone--prog" data-z="Y" data-mpanes="1" style="grid-area:P"><h2 class="pz-serif pz-prog__h">Technical Content Designer Program</h2><p class="pz-small"><b>${esc(orgRole)}</b> · ${esc(orgName)}</p>
       <p class="pz-sub">${esc(txt('.program__summary', prog))}</p><p class="pz-tags">${topics.map((t) => `<span class="pz-tag">${esc(t)}</span>`).join('')}</p><p class="pz-prog__more"><a class="pz-btn" href="${esc(progLink)}" ${ext}>Explore the program ↗</a></p></div>
       ${pqs.slice(0, 2).map((q, i) => `<figure class="z pz-zone pz-pq" data-z="${i ? 'B' : 'C'}"${i ? ' data-mpanes="1"' : ''} style="grid-area:${i ? 'R' : 'Q'}"><p class="pz-stars" aria-label="5 out of 5 stars">★★★★★</p><blockquote class="pz-serif pz-q">${esc(q.q)}</blockquote><figcaption class="pz-small"><b>${esc(q.name)}</b> · ${esc(q.role)}</figcaption></figure>`).join('')}</div>`,
@@ -63,7 +65,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
     ...recs.slice(0, 2).map((r, i) => `<figure class="pc pz-rec" data-c="${i ? 'R' : 'B'}" data-mpanes="1" style="grid-area:${i ? 'L' : 'K'}"${i ? '' : ' id="recommendations"'}>${i ? '' : '<h2 class="pz-serif pz-it pz-h2">From colleagues</h2>'}<blockquote class="pz-serif pz-rec__q">“${esc(r.q)}”</blockquote><figcaption class="pz-small"><b>${esc(r.name)}</b> · ${esc(r.role)}</figcaption><a class="pz-link" href="${recUrl}" ${ext}>Read recommendation ↗</a></figure>`),
     // Things I've built: Fievel and the Content Design Report share one piece.
     `<div class="pc pz-built__intro" data-c="C" style="grid-area:V" id="open-source"><h2 class="pz-serif pz-it pz-h2">Things I’ve built</h2><p class="pz-built__lede">Side projects for the content design community. I design, build, and maintain both with AI coding agents.</p></div>`,
-    `<div class="pc pz-built" data-c="G" style="grid-area:S"><h3 class="pz-serif pz-built__h"><img class="pz-fv__logo" src="https://fievel.ai/assets/fievel-logo.png" alt="" width="56" height="56">Fievel</h3><p class="pz-built__p">Your AI content systems architect. A plugin for Claude Code, Codex, and GitHub Copilot that helps content designers turn their standards, sources, and AI behavior into a content system they own.</p><p class="pz-built__facts"><span>6 skills</span><span>7-stage workflow</span><span>MCP server</span></p><p><a class="pz-btn" href="${esc(hcsLinks[0] || 'https://fievel.ai/')}" ${ext}>Visit fievel.ai ↗</a><a class="pz-btn pz-btn--light" href="${esc(hcsLinks[1] || '#')}" ${ext}>View on GitHub</a></p></div>`,
+    `<div class="pc pz-built" data-c="G" style="grid-area:S"><h3 class="pz-serif pz-built__h"><img class="pz-fv__logo" src="/images/fievel-logo.png" alt="" width="56" height="56">Fievel</h3><p class="pz-built__p">Your AI content systems architect. A plugin for Claude Code, Codex, and GitHub Copilot that helps content designers turn their standards, sources, and AI behavior into a content system they own.</p><p class="pz-built__facts"><span>6 skills</span><span>7-stage workflow</span><span>MCP server</span></p><p><a class="pz-btn" href="${esc(hcsLinks[0] || 'https://fievel.ai/')}" ${ext}>Visit fievel.ai ↗</a><a class="pz-btn pz-btn--light" href="${esc(hcsLinks[1] || '#')}" ${ext}>View on GitHub</a></p></div>`,
     `<div class="pc pz-built" data-c="B" style="grid-area:U" id="content-design-report"><h3 class="pz-serif pz-built__h"><span class="pz-cdr__logo" aria-hidden="true"><svg viewBox="0 0 122 122"><g transform="translate(-9.66 -9.66) scale(1.1040)"><path d="M52 20.81A40 40 0 0 0 52 99.19L52 88.91A30 30 0 0 1 52 31.09Z" fill="#141414" stroke="#141414" stroke-width="8" stroke-linejoin="round"/><path d="M68 20.81A40 40 0 0 1 68 99.19Z" fill="#2d62c9" stroke="#141414" stroke-width="8" stroke-linejoin="round"/></g></svg></span>Content Design Report</h3><p class="pz-built__p">An ongoing analysis of content design, built from job postings, surveys, research, and voices from the community. It answers what content designers keep asking: is the field growing, what does it pay, and where can I go next?</p><p class="pz-built__facts"><span>Quick answers</span><span>Sources A–Z</span><span>Agent-ready</span></p><p><a class="pz-btn pz-btn--y" href="https://contentdesignreport.com" ${ext}>Read the report ↗</a></p></div>`,
     `<div class="pc" data-mw="r" data-c="R" data-alt="B" style="grid-area:Z" id="contact"><h2 class="pz-serif pz-it pz-cta__h">Let’s build something together</h2><p class="pz-sub">${esc(contactP)}</p><p><a class="pz-btn pz-btn--y" href="${esc(mail)}">Email me</a><a class="pz-btn pz-btn--light" href="${esc(li)}" ${ext}>Connect on LinkedIn</a></p></div>`,
   ];
@@ -90,10 +92,12 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
 // Browser side: measure each piece, move every shared corner once so neighbors stay locked,
 // then cut each piece into a few panes of its color family with lines that stay off the words.
 // hand-set glass on two case study cards (desktop), so neighbors never repeat a pattern
-const CASE_SHAPE = [null,
-  'B:-40,-40 r-40,-40 r-40,t36 72%,t84 -40,t30|B:-40,-40 r-40,-40 r-40,t30 72%,t70 -40,t24|B:-40,-40 r-40,-40 r-40,t22 62%,t60 -40,t34',
-  'Y:-40,-40 64,-40 100,42% 52,74% -40,90%|Y:-40,-40 54,-40 88,42% 44,74% -40,90%',
-  null];
+const H_SHAPE = 'B:r62,-40 r-40,-40 r-40,b-40 r24,b-40|B:r50,-40 r-40,-40 r-40,b-40 r20,b-40';
+const CASE_SHAPE = [
+  'G:-40,-40 r-40,-40 r-40,t78 -40,t14|G:-40,-40 r-40,-40 r-40,t56 -40,t10',
+  'R:-40,-40 r-40,-40 r-40,t36 72%,t84 -40,t30|R:-40,-40 r-40,-40 r-40,t30 72%,t70 -40,t24|R:-40,-40 r-40,-40 r-40,t22 62%,t60 -40,t34',
+  'R:-40,b72 r-40,b36 r-40,b-40 -40,b-40|R:-40,b58 r-40,b30 r-40,b-40 -40,b-40',
+  'R:r58,-40 r-40,-40 r-40,b-40 r26,b-40'];
 export const PUZZLE_JS = `(() => {
 const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf', K: '#141414' };
 const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'] };
