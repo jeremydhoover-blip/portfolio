@@ -1273,11 +1273,8 @@ html body.pz-filmpage .pz .pc.pz-fpshard { display: none; }
   html body.cb-home .pz > .pc.pz-case[style*="grid-area:m2"] { padding-left: 76px !important; }
 }
 /* /film cast cards: a dry line, then the character's own words as the star of the card */
-html body.pz-filmpage .pz .pz-char__line { font-size: 16px; line-height: 1.5; margin: 8px 0 16px !important; }
 html body.pz-filmpage .pz .pz-char__quote { margin: 0; }
-html body.pz-filmpage .pz .pz-char__quote--A p { font-size: 24px; line-height: 1.22; font-weight: 900; }
-html body.pz-filmpage .pz .pz-char__quote--B { background: #141414; color: #f6eedf; padding: 20px 22px; border: 3px solid #141414; outline: 2px solid #f6eedf; outline-offset: -9px; box-shadow: 6px 6px 0 rgba(20,20,20,.35); text-align: center; }
-html body.pz-filmpage .pz .pc .pz-char__quote--B p { color: #f6eedf !important; font-size: 20px; line-height: 1.3; font-weight: 700; font-style: italic; }
+html body.pz-filmpage .pz .pz-char__quote p { font-size: 24px; line-height: 1.22; font-weight: 900; }
 /* /film: Meet the town is a heading only, so its piece stays compact */
 html body.pz-filmpage .pz .pc.pz-townhead { padding-top: 48px !important; padding-bottom: 44px !important; }
 html body.pz-filmpage .pz .pz-char__name { margin-bottom: 12px !important; }
