@@ -3,20 +3,20 @@
 // The color-block middleware turns this into glass pieces (body.pz-filmpage); the film block is shared with the home page.
 import Base from '../layouts/Base.astro';
 import { FILM, filmBlock } from '../data/film.mjs';
-// Meet the town: a cast introduction for each character, a dry line about them, then something they really say or show in the film (v35):
-// spoken lines from the film's line list, sign and title card text as it appears on screen. Draft wording, not final.
+// Meet the town: each character with something they really say or show in the film (v35):
+// spoken lines from the film's line list, sign and title card text as it appears on screen.
 const TOWN = [
-  { img: 'barber', name: 'The barber', line: 'Knows everything about barbershops. Hasn’t cut any hair today.', c: 'R',
+  { img: 'barber', name: 'The barber', c: 'R',
     quote: 'Would you like me to start with the razor, or the origins of the striped pole?' },
-  { img: 'directions', name: 'The woman with directions', line: 'Won’t take sides between left and right.', c: 'Y',
+  { img: 'directions', name: 'The woman with directions', c: 'Y',
     quote: 'Both directions offer unique benefits!' },
-  { img: 'newsboy', dpanes: '0', name: 'The newsboy', line: 'Has all the news, and won’t tell you the price.', c: 'G',
+  { img: 'newsboy', dpanes: '0', name: 'The newsboy', c: 'G',
     quote: 'Would you like me to tell you how much it costs?' },
-  { img: 'signs', name: 'The shop signs', line: 'Tell you everything except what’s for sale.', c: 'B',
+  { img: 'signs', name: 'The shop signs', c: 'B',
     quote: 'Pie: it’s not just dessert, it’s a game-changer.' },
-  { img: 'title-writer', name: 'The title writer', line: 'Never uses five words when eleven will do.', c: 'C',
+  { img: 'title-writer', name: 'The title writer', c: 'C',
     quote: 'The gentleman commences ambulatory transit in the direction of the locomotive.' },
-  { img: 'mayor', name: 'The mayor', line: 'Has never met a small moment.', c: 'R',
+  { img: 'mayor', name: 'The mayor', c: 'R',
     quote: 'That’s not just a reaction. It’s a transformation.' },
 ];
 const CAST = process.env.FILM_CAST === 'B' ? 'B' : 'A';
@@ -44,7 +44,6 @@ const MSHAPE = {
     <Fragment set:html={filmBlock()} />
     <div class="pc pz-townhead" data-c="G" data-keep="1" data-mshape={MSHAPE.town} style="grid-area:t">
       <h2 class="pz-serif pz-it pz-h2">Meet the town</h2>
-      <p>Everyone in town talks like an AI chatbot with a different bad habit.</p>
     </div>
     <div class="pc pz-fpshard" data-c="Y" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>
     <div class="pc pz-fpshard" data-c="R" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>
@@ -52,7 +51,6 @@ const MSHAPE = {
       <figure class="pc pz-char" data-c={p.c} data-keep="1" data-dpanes={p.dpanes} data-mshape={MSHAPE[p.img]} style={`grid-area:c${i + 1}`}>
         <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
         <h3 class="pz-serif pz-char__name">{p.name}</h3>
-        <p class="pz-char__line">{p.line}</p>
         <blockquote class={`pz-char__quote pz-char__quote--${CAST}`}><p class="pz-serif">“{p.quote}”</p></blockquote>
       </figure>
     ))}
