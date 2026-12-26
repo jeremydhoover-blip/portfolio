@@ -501,3 +501,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
   .lt-closets__item div { padding: 10px 12px; }
 }
 
+/* The Lap Tops Garage (design system): the wide set beside the tall episode shot */
+.lt-garage { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 20px; }
+@media (max-width: 760px) { .lt-garage { grid-template-columns: minmax(0, 1fr); } .lt-garage > .lt-box:last-child { max-width: 340px; } }
+
