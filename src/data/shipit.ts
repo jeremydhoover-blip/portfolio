@@ -215,26 +215,27 @@ export const panel = (color: string) => {
   return `--c:${deep};--ink:#fffdf5;--link:#ffe58a`;
 };
 
-// Lap Tops All Access, presented by Synergy Cola: racer interview Shorts, one per racer. Each video goes live on its release day.
-// The site rebuilds every afternoon (see .github/workflows/deploy.yml), and only released videos are copied
-// into the build (see the all-access integration in astro.config.mjs). Video files live in media/all-access/.
-// An interview with no date shows as "Coming soon" and never goes live by itself (the build only copies dated ones).
-export type Interview = { id: string; date?: string; title: string; blurb: string };
+// Lap Tops All Access, presented by Synergy Cola: racer interview Shorts, one per racer.
+// Jeremy (2026-12-26): all ten go live on the site together, once every one is final. LinkedIn and YouTube keep their
+// own daily schedule. Until then every interview shows "Coming soon", and no video, prop or quote that gives an
+// episode away is in the build (the all-access integration in astro.config.mjs copies media/all-access/ only when live).
+// To launch: set ALL_ACCESS_LIVE to true and push. For a local preview, SHIPIT_LIVE=1 npm run build.
+export const ALL_ACCESS_LIVE = false;
+export type Interview = { id: string; title: string; blurb: string };
+// Listed in the order they're posted.
 export const INTERVIEWS: Interview[] = [
-  { id: 'pete', date: '2027-01-05', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
-  { id: 'clara', date: '2027-01-06', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
-  { id: 'murk', date: '2027-01-07', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
-  { id: 'auto9', date: '2027-01-08', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
-  { id: 'blaze', date: '2027-01-11', title: 'Blaze crashes the interview', blurb: 'Blaze crashes on the way in, and again on the way out. Every crash is a learning opportunity.' },
-  { id: 'chad', date: '2027-01-12', title: 'Chad has an upgrade', blurb: 'Chad has a deal for the Announcer. All he wanted was a look at the car.' },
-  { id: 'sue', title: 'Sudo Sue', blurb: 'She built the Legacy Clunker, and she’s the only one who can keep it running.' },
+  { id: 'pete', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
+  { id: 'clara', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
+  { id: 'murk', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
+  { id: 'auto9', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
+  { id: 'blaze', title: 'Blaze crashes the interview', blurb: 'Blaze crashes on the way in, and again on the way out. Every crash is a learning opportunity.' },
+  { id: 'chad', title: 'Chad has an upgrade', blurb: 'Chad has a deal for the Announcer. All he wanted was a look at the car.' },
   { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with a plan. Ask him about the plan.' },
-  { id: 'stella', title: 'Stella Stats', blurb: 'She can’t decide until the data is perfect. The data is never perfect.' },
+  { id: 'sue', title: 'Sudo Sue', blurb: 'She built the Legacy Clunker, and she’s the only one who can keep it running.' },
   { id: 'pingpong', title: 'Ping and Pong', blurb: 'Two twins, one interview, and twice the people to blame.' },
+  { id: 'stella', title: 'Stella Stats', blurb: 'She can’t decide until the data is perfect. The data is never perfect.' },
 ];
-// Today's date in Israel, where the posts go out. For a local preview, SHIPIT_TODAY=2027-01-05 pretends it's that day.
-export const TODAY = process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
-// Out = its day has come AND its video is in media/all-access/, so a late video never shows a broken player.
-export const isOut = (b: Interview) => !!b.date && b.date <= TODAY && existsSync(`media/all-access/${b.id}.mp4`);
+export const LIVE = ALL_ACCESS_LIVE || process.env.SHIPIT_LIVE === '1';
+// Out = the set is live AND its video is in media/all-access/, so a missing video never shows a broken player.
+export const isOut = (b: Interview) => LIVE && existsSync(`media/all-access/${b.id}.mp4`);
 export const INTERVIEW_BY = Object.fromEntries(INTERVIEWS.map((b) => [b.id, b])) as Record<string, Interview>;
-export const interviewDay = (b: Interview) => !b.date ? 'soon' : new Date(b.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
