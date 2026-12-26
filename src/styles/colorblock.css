@@ -1176,3 +1176,71 @@ html body.cb-home .pz .pz-built > p:last-child { margin-top: auto !important; }
 /* Company pages (src/components/Pitch.astro): code blocks inside a reading piece */
 html body.pz-casepage .pz .pzc-prose pre { background: #141414; color: #f6efe2; border-radius: 0; border: 3px solid #141414; padding: 18px 20px; font: 13.5px/1.55 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-x: auto; max-width: 100%; }
 html body.pz-casepage .pz .pzc-prose pre code { background: none; color: inherit; padding: 0; font: inherit; }
+/* The Silent Treatment: the film block sits above "More case studies" and plays in place */
+html body.cb-home .pz { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 'M M M M M M M M M M M M'
+    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+    'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
+html body.cb-home .pz.pz--sep { grid-template-areas: 'F F F F F F F N N N N N' 'F F F F F F F H H H H H' 'A A A A A A A A A A A A' 's1 s1 s1 s1 s1 s1 s1 s1 s1 s1 s1 s1' 'M M M M M M M M M M M M' 's2 s2 s2 s2 s2 s2 s2 s2 s2 s2 s2 s2'
+    'T T T T m1 m1 m1 m1 m2 m2 m2 m2' 'm3 m3 m3 m3 m3 m3 m4 m4 m4 m4 m4 m4' 'P P P P P P P P P P P P'
+    'W W W W W W W W W W W W' 'X X X X X X X X D D D D' 'K K K K K K K K K K K K' 'V V V V V V V V V V V V' 'Z Z Z Z Z Z Z Z Z Z Z Z'; }
+html body.cb-home .pz > .pc.pz-sep.pz-sep.pz-sep { padding: 0 !important; min-height: 46px; }
+html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; cursor: default; }
+/* the poster is the glass itself (drawn by the puzzle script); the film plays in a 16:9 box set just inside the lead */
+html body.cb-home .pz .pz-film__box { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+html body.cb-home .pz .pz-film__v { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; background: #000; display: block; opacity: 0; pointer-events: none; }
+html body.cb-home .pz .pz-film__box.is-on .pz-film__v { opacity: 1; pointer-events: auto; }
+html body.cb-home .pz .pz-film__play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: pointer; display: block; color: var(--K); }
+/* the play sign sits on the empty street, clear of the title and the photo */
+html body.cb-home .pz .pz-film__big { position: absolute; left: 50%; top: 76%; translate: -50% -50%; width: 112px; height: 112px; border-radius: 50%; background: var(--Y); border: 4px solid var(--K); box-shadow: 6px 6px 0 var(--K); display: grid; place-items: center; transition: transform .15s ease, opacity .15s ease; }
+html body.cb-home .pz .pz-film__big svg { width: 56px; height: 56px; margin-left: 8px; }
+html body.cb-home .pz .pz-film__len { position: absolute; right: 44px; bottom: 40px; display: inline-flex; align-items: center; gap: 6px; font: 700 15px/1 var(--sans); background: var(--Y); color: var(--K); border: 3px solid var(--K); padding: 7px 10px 6px; }
+html body.cb-home .pz .pz-film__fs { position: absolute; right: 26px; top: 26px; z-index: 2; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; font: 700 15px var(--sans); background: var(--Y); color: var(--K); border: 3px solid var(--K); box-shadow: 4px 4px 0 var(--K); cursor: pointer; }
+html body.cb-home .pz .pz-film__fs[hidden] { display: none; }
+html body.cb-home .pz .pz-film__box.is-on .pz-film__play { display: none; }
+/* desktop: the big play sign shows on hover and keyboard focus; the corner badge always says it's a film */
+@media (hover: hover) and (min-width: 901px) {
+  html body.cb-home .pz .pz-film__big { opacity: 0; transform: scale(.85); }
+  html body.cb-home .pz .pz-film__play:hover .pz-film__big, html body.cb-home .pz .pz-film__play:focus-visible .pz-film__big { opacity: 1; transform: scale(1); }
+}
+html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y); outline-offset: -10px; }
+@media (max-width: 900px) {
+  html body.cb-home .pz.pz--mA { grid-template-areas: 'N' 'M' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz.pz--mB { grid-template-areas: 'N' 'F' 'M' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz.pz--sep.pz--mA { grid-template-areas: 'N' 's1' 'M' 's2' 'F' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz.pz--sep.pz--mB { grid-template-areas: 'N' 'F' 's1' 'M' 's2' 'H' 'A' 'T' 'm1' 'm2' 'm3' 'm4' 'P' 'W' 'D' 'X' 'K' 'V' 'Z'; }
+  html body.cb-home .pz > .pc.pz-film.pz-film.pz-film { padding: 0 !important; }
+  html body.cb-home .pz .pz-film__v { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  html body.cb-home .pz .pz-film__fs { right: 14px; top: 14px; }
+  html body.cb-home .pz .pz-film__len svg { display: none; }
+  html body.cb-home .pz > .pc.pz-sep.pz-sep.pz-sep { padding: 0 !important; min-height: 34px; }
+  html body.cb-home .pz .pz-film__big { left: 27%; top: 76%; width: 60px; height: 60px; border-width: 3px; box-shadow: 4px 4px 0 var(--K); }
+  html body.cb-home .pz .pz-film__big svg { width: 32px; height: 32px; margin-left: 5px; }
+  html body.cb-home .pz .pz-film__len { right: 12px; bottom: 12px; font-size: 13px; padding: 5px 8px 4px; }
+}
+/* /film: title, film, how it was made */
+html body.pz-filmpage .pz { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: 'h h h' 'M M M' 't t t' 'c1 c2 c3' 'c4 c5 c6' 'w w w'; }
+html body.pz-filmpage .pz .pc.pz-filmhead { padding: 70px 84px 56px; }
+html body.pz-filmpage .pz .pz-filmhead__kick { font: 700 15px var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+html body.pz-filmpage .pz .pz-filmhead__h { font-size: 72px; line-height: 1; }
+html body.pz-filmpage .pz .pz-filmhead__p { font-size: 20px; line-height: 1.5; max-width: 680px; margin-top: 16px; }
+html body.pz-filmpage .pz .pc.pz-filmhow p { font-size: 18px; line-height: 1.6; max-width: 720px; margin-top: 14px; }
+@media (max-width: 900px) {
+  html body.pz-filmpage .pz { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 'c1' 'c2' 'c3' 'c4' 'c5' 'c6' 'w'; }
+  html body.pz-filmpage .pz .pz-filmhead__h { font-size: 44px; }
+  html body.pz-filmpage .pz .pz-filmhead__p { font-size: 17px; }
+}
+/* while the film plays, the poster glass goes dark so only the picture shows */
+html body.cb-home .pz.pz--filmon .pz-poster { opacity: 0; }
+html body.pz-filmpage .pz .pc.pz-townhead p { font-size: 19px; line-height: 1.55; max-width: 720px; margin-top: 12px; }
+html body.pz-filmpage .pz .pc.pz-char { padding: 56px 60px 64px; }
+html body.pz-filmpage .pz .pz-char__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border: 4px solid var(--K); box-shadow: 6px 6px 0 var(--K); margin-bottom: 22px; }
+html body.pz-filmpage .pz .pz-char__name { font-size: 28px; line-height: 1.1; }
+html body.pz-filmpage .pz .pz-char__habit { font-weight: 700; font-size: 16px; margin: 6px 0 14px !important; }
+html body.pz-filmpage .pz .pz-char__q { font-size: 16px; line-height: 1.5; margin-top: 10px !important; }
+html body.pz-filmpage .pz .pz-char__q b { display: block; font: 800 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 5px; }
+html body.pz-filmpage .pz .pz-char__by { font-style: italic; }
+@media (max-width: 900px) { html body.pz-filmpage .pz .pc.pz-char { padding: 34px 24px 44px !important; } }
+html body.pz-filmpage .pz .pz-stack { list-style: none; padding: 0; margin: 22px 0 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 1000px; }
+html body.pz-filmpage .pz .pz-stack li { font-size: 16px; line-height: 1.45; border-top: 3px solid currentColor; padding-top: 10px; }
+html body.pz-filmpage .pz .pz-stack b { display: block; font: 800 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 6px; }
+@media (max-width: 900px) { html body.pz-filmpage .pz .pz-stack { grid-template-columns: 1fr 1fr; } }

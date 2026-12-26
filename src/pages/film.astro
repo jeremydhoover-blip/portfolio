@@ -1,0 +1,62 @@
+---
+// The Silent Treatment: the film's own page, for links from LinkedIn, applications and festivals.
+// The color-block middleware turns this into glass pieces (body.pz-filmpage); the film block is shared with the home page.
+import Base from '../layouts/Base.astro';
+import { FILM, filmBlock } from '../data/film.mjs';
+// Meet the town: each character talks like a different bad AI habit. Quotes are word for word from the film (v35):
+// spoken lines from the film's line list, sign and title card text as it appears on screen.
+const TOWN = [
+  { img: 'barber', name: 'The barber', habit: 'Answers a hello with a history lesson.', c: 'R',
+    before: 'Good morning! Barbershops have a rich and fascinating history, dating back to ancient Egypt. Would you like me to start with the razor, or the origins of the striped pole?',
+    after: 'Haircut, mister? Have a seat, won’t take but a minute.' },
+  { img: 'directions', name: 'The woman with directions', habit: 'Won’t pick a direction.', c: 'Y',
+    before: 'Both directions offer unique benefits!',
+    after: 'Just head that way and take a left at the corner.' },
+  { img: 'newsboy', name: 'The newsboy', habit: 'Asks if you want the answer instead of giving it.', c: 'G',
+    before: 'Would you like me to tell you how much it costs?',
+    after: 'Two cents, mister!' },
+  { img: 'signs', name: 'The shop signs', habit: 'Everything is “not just” something.', c: 'B',
+    before: 'Eggs. Not just breakfast. A testament to the rich tapestry of farm life.',
+    after: 'Eggs are thirty cents a dozen.', afterBy: 'the grocer' },
+  { img: 'title-writer', name: 'The title cards', habit: 'Uses ten words where four will do.', c: 'C',
+    before: 'The gentleman commences ambulatory transit in the direction of the locomotive.',
+    after: 'He runs for the train.' },
+  { img: 'mayor', name: 'The mayor', habit: 'Turns everything into a transformation.', c: 'R',
+    before: 'That’s not just a reaction. It’s a transformation. And it raises several important questions.' },
+];
+
+---
+<Base title={`${FILM.title}: a short film by Jeremy Hoover`} description="The Silent Treatment, a short cartoon by Jeremy Hoover about a town where everyone talks like an AI chatbot.">
+  <div class="pz pz--film" data-seed="11">
+    <div class="pc pz-filmhead" data-c="Y" data-keep="1" style="grid-area:h">
+      <p class="pz-filmhead__kick">A short film by Jeremy Hoover · {FILM.length}</p>
+      <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
+      <p class="pz-filmhead__p">An ordinary man comes to a town where everyone talks like an AI chatbot. Nobody can answer a simple question, and he’s the one who has to fix it.</p>
+    </div>
+    <Fragment set:html={filmBlock()} />
+    <div class="pc pz-townhead" data-c="G" data-keep="1" style="grid-area:t">
+      <h2 class="pz-serif pz-it pz-h2">Meet the town</h2>
+      <p>Everyone in town talks like an AI chatbot with a different bad habit. Once the guidelines are fixed, they say what they mean.</p>
+    </div>
+    {TOWN.map((p, i) => (
+      <figure class="pc pz-char" data-c={p.c} data-keep="1" style={`grid-area:c${i + 1}`}>
+        <img class="pz-char__img" src={`/film/town/${p.img}.jpg`} alt={`${p.name} in The Silent Treatment`} width="720" height="540" loading="lazy" />
+        <h3 class="pz-serif pz-char__name">{p.name}</h3>
+        <p class="pz-char__habit">{p.habit}</p>
+        <p class="pz-char__q"><b>{p.after ? 'Before' : 'What he says'}</b> “{p.before}”</p>
+        {p.after ? <p class="pz-char__q"><b>After</b> “{p.after}”{p.afterBy ? <span class="pz-char__by"> ({p.afterBy})</span> : null}</p> : null}
+      </figure>
+    ))}
+    <div class="pc pz-filmhow" data-c="B" data-keep="1" style="grid-area:w">
+      <h2 class="pz-serif pz-it pz-h2">How I made it</h2>
+      <p>I wrote and directed it with Claude. It took 35 versions to get from the first rough cut to this one.</p>
+      <ul class="pz-stack">
+        <li><b>Stills</b> Google’s Nano Banana</li>
+        <li><b>Animation</b> Kling 2.5 Turbo, with MiniMax for lip sync</li>
+        <li><b>Voices</b> ElevenLabs, including a clone of my own voice</li>
+        <li><b>Editing, film look, and sound</b> Claude, with ffmpeg and Python</li>
+      </ul>
+      <p><a class="pz-btn pz-btn--y" href="/">Back to my work</a></p>
+    </div>
+  </div>
+</Base>

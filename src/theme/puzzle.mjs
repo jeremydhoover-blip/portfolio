@@ -2,6 +2,8 @@
 // Each section is a piece. Neighboring pieces share corners, so they lock together with no filler.
 // Built server-side from the page's own copy (src/pages/index.astro); PUZZLE_JS draws the glass in the browser.
 
+import { filmBlock } from '../data/film.mjs';
+
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const firstSentence = (t) => (t || '').trim().split(/(?<=[.!?])\s/)[0];
 
@@ -44,6 +46,10 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
       <div class="pz-agent__row"><div class="z pz-agent__tag" data-z="Y">Give this to<br>your AI agent</div><div class="z pz-agent__icons" data-z="B"><span class="pz-agent__works">Works with</span>${icons}</div></div>
       <div class="pz-agent__row pz-agent__row--cmd"><div class="z pz-agent__cmd" data-z="C"><code class="pz-agent__code"><span class="pz-agent__dollar" aria-hidden="true">$</span> <span class="pz-agent__line">${esc(prompt.replace('https://', ''))}</span></code></div><div class="z pz-agent__copy" data-z="R"><i class="pz-agent__key"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 8h11v13H8zM5 3h11v3H8a3 3 0 0 0-3 3v9H5z" fill="currentColor"/></svg><span>Copy</span></i></div></div>
     </div>`,
+    // the film: plays in its own block. Separator pieces (white glass) are a preview option.
+    ...(process.env.FILM_SEP === '1' ? [`<div class="pc pz-sep" data-c="W" data-panes="0" style="grid-area:s1" aria-hidden="true"></div>`] : []),
+    filmBlock(),
+    ...(process.env.FILM_SEP === '1' ? [`<div class="pc pz-sep" data-c="W" data-panes="0" style="grid-area:s2" aria-hidden="true"></div>`] : []),
     `<div class="pc pz-title" data-mw="r" data-c="B" style="grid-area:T" id="projects"><h2 class="pz-serif pz-it pz-h2">More case studies</h2></div>`,
     ...rest.slice(0, 4).map((c, i) => `<a class="pc pz-case" data-mw="${['t', 'b', 'r', 't'][i]}" data-c="${'RYGB'[i]}" style="grid-area:m${i + 1}" href="${esc(c.href)}">${chip}<h3 class="pz-serif">${esc(c.title)}</h3><p class="pz-sub">${c.point}</p>${read('Read case study')}</a>`),
     `<div class="pc pz-group pz-group--prog" data-c="Y" style="grid-area:P" id="program"><div class="z pz-zone pz-zone--prog" data-z="Y" data-mpanes="1" style="grid-area:P"><h2 class="pz-serif pz-prog__h">Technical Content Designer Program</h2><p class="pz-small"><b>${esc(orgRole)}</b> · ${esc(orgName)}</p>
@@ -62,7 +68,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
   ];
 
   const pz = document.createElement('div');
-  pz.className = 'pz'; pz.dataset.seed = '7';
+  pz.className = 'pz' + (process.env.FILM_SEP === '1' ? ' pz--sep' : '') + (process.env.FILM_MOBILE === 'A' ? ' pz--mA' : ' pz--mB'); pz.dataset.seed = '7';
   pz.innerHTML = pieces.join('\n');
   // blocks that belong together become one piece: each block turns into a zone (one pane) of a shared piece
   [['K', 'L'], ['V', 'S', 'U']].forEach((names) => {
@@ -83,8 +89,8 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
 // Browser side: measure each piece, move every shared corner once so neighbors stay locked,
 // then cut each piece into a few panes of its color family with lines that stay off the words.
 export const PUZZLE_JS = `(() => {
-const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf' };
-const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'] };
+const COL = { B: '#2d62c9', R: '#d63e2c', Y: '#f4c21b', G: '#78b13b', C: '#f6eedf', W: '#ffffff' };
+const FAM = { Y: ['Y', 'G', 'C'], G: ['G', 'Y', 'C'], C: ['C', 'Y', 'G'], B: ['B', 'R'], R: ['R', 'B'], W: ['W'] };
 const rng = (s) => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
 const area = (P) => Math.abs(P.reduce((s, q, i) => { const n = P[(i + 1) % P.length]; return s + q[0] * n[1] - n[0] * q[1]; }, 0)) / 2;
 const cen = (P) => [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length];
@@ -121,13 +127,13 @@ function draw(comp) {
     return '<g id="pzu' + idx + '" class="pz-unit" style="transform-origin:' + ox + 'px ' + oy + 'px"><polygon class="lift" points="' + pts(P) + '" fill="#141414" transform="translate(9,9)"/>' + inner
       + '<polygon points="' + pts(P) + '" fill="none" stroke="#141414" stroke-width="7" stroke-linejoin="round"/></g>'; };
   // a pane filled with a photo instead of a color
-  const imgPane = (q, src, idx) => { const xs = q.map((v) => v[0]), ys = q.map((v) => v[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, id = 'pzimg' + idx;
-    return '<clipPath id="' + id + '"><polygon points="' + pts(q) + '"/></clipPath><image href="' + src + '" x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMin slice" clip-path="url(#' + id + ')"/>'
+  const imgPane = (q, src, idx, mid) => { const xs = q.map((v) => v[0]), ys = q.map((v) => v[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, id = 'pzimg' + idx;
+    return '<clipPath id="' + id + '"><polygon points="' + pts(q) + '"/></clipPath><image' + (mid ? ' class="pz-poster"' : '') + ' href="' + src + '" x="' + x0 + '" y="' + y0 + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidY' + (mid ? 'Mid' : 'Min') + ' slice" clip-path="url(#' + id + ')"/>'
       + '<polygon points="' + pts(q) + '" fill="none" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>'; };
   // text boxes of an element, padded, so no lead line ever crosses a word
   const textBoxes = (el) => { const boxes = []; const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let tn;
     while ((tn = tw.nextNode())) { if (!tn.textContent.trim() || tn.parentElement.closest('dialog')) continue; const rg = document.createRange(); rg.selectNodeContents(tn); const clip = tn.parentElement.closest('.pz-agent__line'), cb = clip && clip.getBoundingClientRect(); for (let q of rg.getClientRects()) { if (cb) q = { left: Math.max(q.left, cb.left), right: Math.min(q.right, cb.right), top: q.top, bottom: q.bottom }; if (q.right <= q.left) continue; boxes.push([q.left - cr.left - 12, q.top - cr.top - 10, q.right - cr.left + 12, q.bottom - cr.top + 10]); } }
-    el.querySelectorAll('.pz-btn,.pz-tag,svg,img').forEach((e) => { const q = e.getBoundingClientRect(); if (q.width) boxes.push([q.left - cr.left - 12, q.top - cr.top - 12, q.right - cr.left + 16, q.bottom - cr.top + 16]); });
+    el.querySelectorAll('.pz-btn,.pz-tag,svg,img,video').forEach((e) => { const q = e.getBoundingClientRect(); if (q.width) boxes.push([q.left - cr.left - 12, q.top - cr.top - 12, q.right - cr.left + 16, q.bottom - cr.top + 16]); });
     return boxes; };
   // cut a piece into its main pane plus up to n more. Returns panes; only the main one has a color yet.
   // keep: all the words stay in one pane, so the other pane is an empty corner of glass
@@ -188,7 +194,9 @@ function draw(comp) {
       if (!ok) dx = 0; ch.style.transform = 'translateX(' + -dx + 'px) rotate(-2deg)'; }
     const boxes = textBoxes(p.el);
     const zs = [...p.el.querySelectorAll('.z')].map((e) => { const q = e.getBoundingClientRect(); return { el: e, c: e.dataset.z, x0: q.left - cr.left, y0: q.top - cr.top, x1: q.right - cr.left, y1: q.bottom - cr.top }; });
-    if (zs.length) zoneSplit(P, zs, boxes).forEach(([q, z]) => { const zp = z && (z.el.dataset.panes || (innerWidth <= 900 && z.el.dataset.mpanes));
+    const pimg = p.el.dataset.img && (innerWidth <= 900 && p.el.dataset.imgM ? p.el.dataset.imgM : p.el.dataset.img);
+    if (pimg) all.push({ idx, q: P, c: 'C', img: pimg, mid: true });
+    else if (zs.length) zoneSplit(P, zs, boxes).forEach(([q, z]) => { const zp = z && (z.el.dataset.panes || (innerWidth <= 900 && z.el.dataset.mpanes));
       if (!zp) return all.push({ idx, q, c: z ? z.c : p.el.dataset.c, img: z && z.el.dataset.img });
       const zb = boxes.filter((bx) => bx[0] >= z.x0 - 4 && bx[2] <= z.x1 + 4 && bx[1] >= z.y0 - 4 && bx[3] <= z.y1 + 4);
       panes(q, z.c, +zp, zb, true, z.el.dataset.alt, +z.el.dataset.thick || 46).forEach((o) => all.push({ idx, ...o })); });
@@ -201,7 +209,7 @@ function draw(comp) {
         for (let j = 0; j < b.length; j++) { const p1 = b[j], p2 = b[(j + 1) % b.length], dx = p2[0] - p1[0], dy = p2[1] - p1[1], l2 = dx * dx + dy * dy || 1;
           const s2 = Math.max(0, Math.min(1, ((x - p1[0]) * dx + (y - p1[1]) * dy) / l2)); if (Math.hypot(x - p1[0] - s2 * dx, y - p1[1] - s2 * dy) < 9) { hits++; break; } } } }
     return hits >= 4; };
-  const used = { B: 0, R: 0, Y: 0, G: 0, C: 0 }; all.forEach((o) => { if (o.c && used[o.c] != null) used[o.c] += area(o.q); });
+  const used = { B: 0, R: 0, Y: 0, G: 0, C: 0, W: 0 }; all.forEach((o) => { if (o.c && used[o.c] != null) used[o.c] += area(o.q); });
   all.filter((o) => !o.c).sort((u, v) => cen(u.q)[1] - cen(v.q)[1]).forEach((o) => {
     const taken = new Set(all.filter((x) => x !== o && x.c && near(o.q, x.q)).map((x) => x.c));
     const ok = o.fam.filter((c) => !taken.has(c));
@@ -211,7 +219,7 @@ function draw(comp) {
   // 3) draw
   let svg = '';
   pcs.forEach((p, idx) => { let g = '';
-    all.filter((o) => o.idx === idx).forEach((o) => { g += o.img ? imgPane(o.q, o.img, idx) : poly(o.q, o.c, 3); });
+    all.filter((o) => o.idx === idx).forEach((o) => { g += o.img ? imgPane(o.q, o.img, idx, o.mid) : poly(o.q, o.c, 3); });
     svg += unit(p, idx, outlines[idx], g); });
   comp.insertAdjacentHTML('afterbegin', '<svg class="pz-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">' + svg + '</svg>');
   // line the header up with the glass: its left with the first piece's top-left corner, its right with the sheet's top-right corner
@@ -228,7 +236,7 @@ let tm; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTime
 // hover (or keyboard focus): the whole piece, glass and words together, lights up and grows a little.
 // Both scale around the piece's own center, so the glass and the text stay lined up; neighbors don't move.
 const hover = matchMedia('(hover: hover)').matches;
-document.querySelectorAll('.pz > .pc').forEach((u) => {
+document.querySelectorAll('.pz > .pc:not(.pz-film):not(.pz-sep)').forEach((u) => {
   const g = () => document.getElementById(u.dataset.g);
   const on = (v) => { const e = g(); if (!e) return; if (v) e.parentNode.appendChild(e); e.classList.toggle('on', v); u.classList.toggle('on', v); };
   if (hover) { u.addEventListener('mouseenter', () => on(true)); u.addEventListener('mouseleave', () => on(false)); }
@@ -242,5 +250,14 @@ document.querySelectorAll('.pz-agent').forEach((u) => {
     const e = g(); e && e.classList.add('done'); label.textContent = 'Copied!';
     setTimeout(() => { e && e.classList.remove('done'); label.textContent = 'Copy'; }, 1600); };
   u.addEventListener('click', copy); u.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copy(); } });
+});
+// the film: a click or tap anywhere on the poster plays it right there, with sound; the full-screen button stays easy to reach
+document.querySelectorAll('[data-film]').forEach((box) => {
+  const v = box.querySelector('video'), play = box.querySelector('.pz-film__play'), fs = box.querySelector('.pz-film__fs');
+  play.addEventListener('click', () => { box.classList.add('is-on'); box.closest('.pz').classList.add('pz--filmon'); v.controls = true; fs.hidden = false; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+  fs.addEventListener('click', () => {
+    if (v.webkitEnterFullscreen && !document.fullscreenEnabled) { try { v.webkitEnterFullscreen(); } catch (e) {} return; }
+    const req = v.requestFullscreen || v.webkitRequestFullscreen; if (req) req.call(v).catch?.(() => { try { v.webkitEnterFullscreen && v.webkitEnterFullscreen(); } catch (e) {} });
+  });
 });
 })();`;
