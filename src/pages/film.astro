@@ -11,13 +11,12 @@ const TOWN = [
   { img: 'directions', name: 'The woman with directions', c: 'Y', about: 'Knows the way to Main Street, but takes a while to get to it.' },
   { img: 'newsboy', name: 'The newsboy', c: 'G', about: 'Shouts the headlines all day, but there’s no news in them.' },
   { img: 'title-writer', name: 'The title writer', c: 'C', about: 'Writes title cards so long that nobody can follow the movie.' },
-  { img: 'bearded', name: 'The man with the beard', c: 'B', about: 'Never walks out on a movie, no matter how long it gets or how boring it is.' },
+  { img: 'bearded', name: 'The bearded man', c: 'B', about: 'Never walks out on a movie, no matter how long it gets or how boring it is.' },
   { img: 'mayor', name: 'The mayor', c: 'R', about: 'Gives a speech every time he opens his mouth.' },
-  { img: 'narrator', name: 'The narrator', c: 'Y', about: 'Always moves the story forward, but never tells you enough to ruin the ending.' },
-  // the three from the silent film on the Bijou's screen
-  { img: 'cowboy', name: 'The cowboy', c: 'G', about: 'Always finds himself running late, and always thinks he should have left earlier.' },
-  { img: 'train-woman', name: 'The woman on the train', c: 'Y', about: 'Loves a long goodbye, especially when someone’s chasing after her.' },
-  { img: 'fire', name: 'The man in the burning house', c: 'C', about: 'Always the last to notice when something’s wrong, even in his own living room.' },
+  { img: 'cowboy', name: 'The cowboy', c: 'Y', about: 'Always finds himself running late, and always thinks he should have left earlier.' },
+  { img: 'train-woman', name: 'The woman on the train', c: 'G', about: 'Loves a long goodbye, especially when someone’s chasing after her.' },
+  { img: 'fire', name: 'The man in the burning house', c: 'Y', about: 'Always the last to notice when something’s wrong, even in his own living room.' },
+  { img: 'narrator', name: 'The narrator', c: 'C', about: 'Always moves the story forward, but never tells you enough to ruin the ending.' },
 ];
 
 
@@ -32,15 +31,15 @@ const MSHAPE = {
   newsboy: 'R:-40,-40 r-40,-40 r-40,t110 -40,t34',
   mayor: 'C:-40,b110 r-40,b50 r-40,b-40 -40,b-40|C:-40,b90 r-40,b44 r-40,b-40 -40,b-40',
   bearded: 'Y:-40,-40 l24,-40 l12,b-40 -40,b-40|Y:-40,-40 l18,-40 l10,b-40 -40,b-40',
-  narrator: 'B:r26,-40 r-40,-40 r-40,b-40 r12,b-40|B:r20,-40 r-40,-40 r-40,b-40 r10,b-40',
-  cowboy: 'R:-40,-40 l24,-40 l12,b-40 -40,b-40|R:-40,-40 l18,-40 l10,b-40 -40,b-40',
+  narrator: 'R:-40,-40 l24,-40 l12,b-40 -40,b-40|R:-40,-40 l18,-40 l10,b-40 -40,b-40',
+  cowboy: 'B:r26,-40 r-40,-40 r-40,b-40 r12,b-40|B:r20,-40 r-40,-40 r-40,b-40 r10,b-40',
   'train-woman': 'B:-40,b64 r-40,b104 r-40,b-40 -40,b-40|B:-40,b50 r-40,b84 r-40,b-40 -40,b-40',
   fire: 'R:r26,-40 r-40,-40 r-40,b-40 r12,b-40|R:r20,-40 r-40,-40 r-40,b-40 r10,b-40',
   how: 'G:-40,-40 r-40,-40 r-40,t30 -40,t74',
 };
 ---
 <Base title={`${FILM.title}: a short film by Jeremy Hoover`} image={{ src: FILM.og, alt: 'Poster for The Silent Treatment: cartoon Jeremy Hoover walks down an old western main street, with the Flatirons behind him', type: 'image/jpeg' }} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
-  <div class="pz pz--film" data-seed="11">
+  <div class={`pz pz--film${process.env.FILM_L === '2' ? ' pz--l2' : ''}`} data-seed="11">
     <div class="pc pz-filmhead" data-c="Y" data-keep="1" data-mshape={MSHAPE.head} style="grid-area:h">
       <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
       <p class="pz-filmhead__p">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p>
