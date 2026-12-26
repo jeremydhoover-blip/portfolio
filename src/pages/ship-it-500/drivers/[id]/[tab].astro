@@ -3,7 +3,7 @@ import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
 import FullScreen from '../../../../components/shipit/FullScreen.astro';
-import { ASSET, BASE, BY, INTERVIEW_BY, DONE, interviewDay, isOut, DRIVERS, expressionsFor, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
+import { ASSET, BASE, BY, INTERVIEW_BY, DONE, isOut, DRIVERS, expressionsFor, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
 import { VOICE } from '../../../../data/shipit-voice';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', 'all-access': 'All Access' } as const;
 export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
@@ -107,7 +107,7 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
         ) : (
           <div class="lt-debsoon">
             <img src={img(d.id, 'neutral')} alt="" width="360" height="480" loading="lazy" style={`background:${d.color}`} />
-            <p><b>Coming {interviewDay(deb)}</b><br />{deb.date ? 'Check back then for the full interview.' : 'It’s being made now. Check back soon.'}</p>
+            <p><b>Coming soon</b><br />Check back soon for the full interview.</p>
           </div>
         )}
         <p class="lt-small">{deb.blurb}</p>

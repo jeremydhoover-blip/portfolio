@@ -1,19 +1,19 @@
-// Copies Ship-It 500 All Access interview videos into the build on their release day, and not before.
+// Copies Ship-It 500 All Access interview videos into the build once All Access is live, and not before.
 // Videos live in media/all-access/<id>.mp4 (+ <id>.jpg poster), outside public/, so an unreleased
-// video never gets a public URL. Release dates are in INTERVIEWS in src/data/shipit.ts.
-// The deploy workflow rebuilds every afternoon, so each one appears on its day without a new commit.
+// video never gets a public URL. The switch is ALL_ACCESS_LIVE in src/data/shipit.ts (all ten go live together);
+// SHIPIT_LIVE=1 previews it locally.
 import { copyFile, mkdir, readFile, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
-const today = () => process.env.SHIPIT_TODAY || new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(new Date());
 
 export default function allAccess() {
   let root;
   const released = async () => {
     const src = await readFile(new URL('src/data/shipit.ts', root), 'utf8');
-    const all = [...src.matchAll(/\{ id: '([a-z0-9]+)', date: '(\d{4}-\d{2}-\d{2})'/g)].map(([, id, date]) => ({ id, date }));
-    const t = today();
-    return all.filter((b) => b.date <= t);
+    const live = /export const ALL_ACCESS_LIVE = true;/.test(src) || process.env.SHIPIT_LIVE === '1';
+    if (!live) return [];
+    const list = src.slice(src.indexOf('export const INTERVIEWS'), src.indexOf('];', src.indexOf('export const INTERVIEWS')));
+    return [...list.matchAll(/\{ id: '([a-z0-9]+)'/g)].map(([, id]) => ({ id }));
   };
   const copyTo = async (dir) => {
     const out = new URL('ship-it-500/video/all-access/', dir);
