@@ -230,7 +230,7 @@ export const INTERVIEWS: Interview[] = [
   { id: 'auto9', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
   { id: 'blaze', title: 'Blaze crashes the interview', blurb: 'Blaze crashes on the way in, and again on the way out. Every crash is a learning opportunity.' },
   { id: 'chad', title: 'Chad has an upgrade', blurb: 'Chad has a deal for the Announcer. All he wanted was a look at the car.' },
-  { id: 'pat', title: 'Pat Roadmap', blurb: 'The product manager with a plan. Ask him about the plan.' },
+  { id: 'pat', title: 'Pat has a plan', blurb: 'Pat’s plan for the race fits on one sticky note. Then the roadmap comes out.' },
   { id: 'sue', title: 'Sudo Sue', blurb: 'She built the Legacy Clunker, and she’s the only one who can keep it running.' },
   { id: 'pingpong', title: 'Ping and Pong', blurb: 'Two twins, one interview, and twice the people to blame.' },
   { id: 'stella', title: 'Stella Stats', blurb: 'She can’t decide until the data is perfect. The data is never perfect.' },
