@@ -18,6 +18,7 @@ export const HE = {
   "I build the repos our teams use to design with AI": "אני בונה את הריפוזיטוריז שאיתם הצוותים שלנו מעצבים עם AI",
   "Hundreds of designers, PMs, and engineers at Microsoft use the repos I've built": "מאות מעצבים, מנהלי מוצר ומהנדסים במיקרוסופט עובדים עם הריפוזיטוריז שבניתי",
   "Read case study ↗": "לקייס סטאדי ↖",
+  "↗": "↖",
   "My short film": "הסרט הקצר שלי",
   "The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.": "סיפורו של אדם רגיל בעיירה רגילה לכאורה, שבה כולם יודעים מה המילה הבאה. הם מנומסים, הם בטוחים בעצמם, והם יכולים להמשיך ככה כל היום. יש רק בעיה אחת: אף אחד לא יודע מה הוא אומר.",
   "See the film page ↗": "לעמוד הסרט ↖",
