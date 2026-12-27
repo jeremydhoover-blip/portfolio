@@ -8,6 +8,7 @@ import { BASE, DRIVERS, NEXT, panel, INTERVIEW_BY, isOut } from '../../data/ship
 const murkOut = !!INTERVIEW_BY.murk && isOut(INTERVIEW_BY.murk);
 // The full garage shows rooms from later episodes, so it appears with the first All Access episode (Pete)
 const garageOut = !!INTERVIEW_BY.pete && isOut(INTERVIEW_BY.pete);
+const sueOut = !!INTERVIEW_BY.sue && isOut(INTERVIEW_BY.sue);
 const patOut = !!INTERVIEW_BY.pat && isOut(INTERVIEW_BY.pat);
 const chadOut = !!INTERVIEW_BY.chad && isOut(INTERVIEW_BY.chad);
 const blazeOut = !!INTERVIEW_BY.blaze && isOut(INTERVIEW_BY.blaze);
@@ -311,6 +312,21 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
       <li><b>Title plates:</b> the same straight yellow plate as All Access, reading ALL-HANDS the first time and WEEKLY ALL-HANDS the week after.</li>
       <li><b>Flashback:</b> young Murk had long hair and a cream #00 race car with a purple stripe, before the promotion.</li>
       <li><b>The ad:</b> a plain email from Synergy Cola replaces the loud commercial.</li>
+    </ul>
+  </section>
+  )}
+  {sueOut && (
+  <section class="lt-wrap lt-sec" aria-labelledby="h-sue-props" style="scroll-margin-top:24px">
+    <h2 id="h-sue-props" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">All Access: Sue’s Legacy Clunker</h2>
+    <p style="margin-bottom:16px">Sue’s car is older than it looks, so every panel hides something older still.</p>
+    <div class="lt-box">
+      <div class="lt-boxh"><h3>The Legacy Clunker, inside and out</h3><a href="/ship-it-500/video/all-access/sue-props.png">Open full size</a></div>
+      <div class="lt-boxb"><img src="/ship-it-500/video/all-access/sue-props.png" alt="Sue’s All Access props sheet: the orange Legacy Clunker with a spoon in its engine; with its loose panel off, showing an older teal car inside; with that car’s door off, showing an old carriage; with the last door open, showing a horse eating spaghetti; and fallen apart around the horse, still standing. Also the load-bearing horse on its own, the engine with the spoon, the spoon, her old taped note reading Temporary. Will fix next week. Sue, her tool wall with an empty spoon-shaped place, the suitcase from her one vacation, a saw, and a plain silver can with a fallen red Synergy label." width="2000" height="2340" loading="lazy" style="width:100%;height:auto" /></div>
+    </div>
+    <ul class="lt-list" style="margin-top:16px">
+      <li><b>The layers:</b> the Clunker, then an older car, then a carriage, then the horse.</li>
+      <li><b>The spoon:</b> it holds the engine together, and its place on the tool wall stays empty.</li>
+      <li><b>The note:</b> small, about two hands wide: Temporary. Will fix next week.</li>
     </ul>
   </section>
   )}
