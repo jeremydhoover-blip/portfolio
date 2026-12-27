@@ -40,7 +40,7 @@ export function puzzleHome(document, { prompt, icons, name, pitch }) {
 
   const pieces = [
     // reading order matches the screen: Hi, the lead case study, the film, the agent, then More case studies
-    `<div class="pc pz-note" data-mw="r" data-c="Y" data-keep="1" data-alt="C" style="grid-area:N"><h1 class="pz-serif pz-note__h1">Hi, I’m Jeremy</h1><p class="pz-note__p">${esc(name.replace(/\.$/, '') + ': ' + pitch.charAt(0).toLowerCase() + pitch.slice(1))}</p><p class="pz-note__links"><a class="pz-btn" href="#projects">See the work ↓</a><a class="pz-btn pz-btn--light" href="/about">About me</a></p></div>`,
+    `<div class="pc pz-note" data-mw="r" data-c="Y" data-mc="B" data-mshape="C:62%,-40 r-40,-40 r-40,b30" data-keep="1" data-alt="C" style="grid-area:N"><h1 class="pz-serif pz-note__h1">Hi, I’m Jeremy</h1><p class="pz-note__p">${esc(name.replace(/\.$/, '') + ': ' + pitch.charAt(0).toLowerCase() + pitch.slice(1))}</p><p class="pz-note__links"><a class="pz-btn" href="#projects">See the work ↓</a><a class="pz-btn pz-btn--light" href="/about">About me</a></p></div>`,
     `<a class="pc pz-feat" data-c="B" data-alt="R" style="grid-area:F" href="${esc(c0.href)}">${chip}<h2 class="pz-serif pz-feat__h">${esc(c0.title)}</h2><p class="pz-sub">${c0.point.replace("engineers use", "engineers at Microsoft use")}</p>${read()}</a>`,
     // the film: plays in its own block, after the hero row
     filmBlock(),
@@ -114,6 +114,8 @@ const poly = (P, c, w) => '<polygon points="' + pts(P) + '" fill="' + COL[c] + '
 const segHits = (a, b, bx) => { for (let s = 0; s <= 1; s += 0.005) { const x = a[0] + (b[0] - a[0]) * s, y = a[1] + (b[1] - a[1]) * s; if (x > bx[0] && x < bx[2] && y > bx[1] && y < bx[3]) return true; } return false; };
 function draw(comp) {
   comp.querySelector(':scope > svg')?.remove();
+  // a piece with data-mc takes that color on the phone and keeps data-c on desktop
+  comp.querySelectorAll(':scope > [data-mc]').forEach((el) => { el.dataset.dc ||= el.dataset.c; el.dataset.c = innerWidth > 900 ? el.dataset.dc : el.dataset.mc; });
   const r = rng(+comp.dataset.seed || 1), cr = comp.getBoundingClientRect();
   const W = Math.round(cr.width), H = Math.round(cr.height), k = Math.min(1, W / 1280), narrow = W < 760;
   const jx = narrow ? 36 : 130 * k, jy = narrow ? 44 : 100;
