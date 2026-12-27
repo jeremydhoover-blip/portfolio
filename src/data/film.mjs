@@ -6,7 +6,7 @@ export const FILM = {
   poster: '/film/the-silent-treatment-poster.jpg',
   og: '/film/the-silent-treatment-og.jpg',
   posterPhone: '/film/the-silent-treatment-poster-phone.jpg',
-  length: '5:48',
+  length: '4:17',
   page: '/film',
 };
 
