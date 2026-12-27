@@ -324,13 +324,9 @@ document.querySelectorAll('.pz-agent').forEach((u) => {
     setTimeout(() => { e && e.classList.remove('done'); label.textContent = 'Copy'; }, 1600); };
   u.addEventListener('click', copy); u.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); copy(); } });
 });
-// the film: a click or tap anywhere on the poster plays it right there, with sound; the full-screen button stays easy to reach
+// the film: a click or tap anywhere on the poster plays it right there, with sound; full screen is in the player's own controls
 document.querySelectorAll('[data-film]').forEach((box) => {
-  const v = box.querySelector('video'), play = box.querySelector('.pz-film__play'), fs = box.querySelector('.pz-film__fs');
-  play.addEventListener('click', () => { box.classList.add('is-on'); box.closest('.pz').classList.add('pz--filmon'); v.controls = true; fs.hidden = false; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
-  fs.addEventListener('click', () => {
-    if (v.webkitEnterFullscreen && !document.fullscreenEnabled) { try { v.webkitEnterFullscreen(); } catch (e) {} return; }
-    const req = v.requestFullscreen || v.webkitRequestFullscreen; if (req) req.call(v).catch?.(() => { try { v.webkitEnterFullscreen && v.webkitEnterFullscreen(); } catch (e) {} });
-  });
+  const v = box.querySelector('video'), play = box.querySelector('.pz-film__play');
+  play.addEventListener('click', () => { box.classList.add('is-on'); box.closest('.pz').classList.add('pz--filmon'); v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
 });
 })();`;
