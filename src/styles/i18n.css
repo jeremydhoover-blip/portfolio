@@ -17,8 +17,10 @@ html body.cb .nav__inner { align-items: center; }
   html body .cb-tag:not(#z) { display: block; max-width: none; overflow-wrap: anywhere; }
   html body.cb .nav__inner { padding-block: 14px; }
 }
-/* the hero buttons wrap onto a second line instead of running out of the piece */
+/* the hero buttons sit side by side and may reach into the piece's wide right padding, as they always have;
+   only when even that is too narrow do they wrap onto a second line */
 html body.cb-home .pz .pz-note__links { flex-wrap: wrap; row-gap: 14px; }
+html:not([dir=rtl]) body.cb-home .pz .pz-note__links { margin-right: -90px !important; }
 
 /* Hebrew pages: Frank Ruhl Libre for the serif headings, Heebo for everything else; Hebrew has no italics */
 html[dir=rtl] body { --serif: 'Frank Ruhl Libre', Georgia, serif; --sans: 'Heebo', system-ui, sans-serif; }
@@ -33,6 +35,8 @@ html[dir=rtl] body .pz-chip span:not(#z) { font-family: 'Heebo', sans-serif !imp
 html[dir=rtl] .pz-btn { margin: 0 0 0 12px !important; }
 html[dir=rtl] bdi { unicode-bidi: isolate; }
 @media (max-width: 600px) { html[dir=rtl] body.cb .nav__toggle { right: auto; left: 16px; } }
+/* mirror the English inset: the photo lines up with the edge of the pieces below, not the screen edge */
+@media (max-width: 900px) { html[dir=rtl] body.cb-home .nav__inner { margin-left: auto !important; margin-right: 9px !important; } }
 /* film page: the cast cards' glass is drawn by hand for the English layout, so the grid keeps that order and only the text runs right to left */
 html[dir=rtl] .pz--film { direction: ltr; }
 html[dir=rtl] .pz--film .pc { direction: rtl; text-align: right; }
