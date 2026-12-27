@@ -1,0 +1,32 @@
+/* English/Hebrew switch (src/i18n/i18n.mjs): the talking globe in the header, and the right-to-left Hebrew pages. */
+
+/* the globe: after the menu links on desktop, beside the menu button on phones */
+.lang-globe { display: inline-flex; align-items: center; gap: 9px; color: #fff !important; text-decoration: none; font: 700 15px 'Heebo', 'Inter', sans-serif; margin-inline-start: 30px; white-space: nowrap; transition: transform .15s; }
+.lang-globe[lang="en"] { font-family: 'Inter', sans-serif; }
+.lang-globe:hover, .lang-globe:focus-visible { transform: rotate(-8deg) scale(1.06); }
+.lang-globe svg { display: block; }
+html body.cb .nav__inner { align-items: center; }
+@media (max-width: 900px) {
+  .lang-globe { position: absolute; top: 24px; inset-inline-end: 74px; margin: 0; }
+  .lang-globe span { display: none; }
+  .lang-globe svg { height: 40px; width: auto; }
+  /* make room for the globe beside the name */
+  html body .nav__wordmark:not(#z) { font-size: 1.5rem !important; }
+  html body .cb-tag:not(#z) { display: block; max-width: calc(100vw - 250px); }
+}
+
+/* Hebrew pages: Frank Ruhl Libre for the serif headings, Heebo for everything else; Hebrew has no italics */
+html[dir=rtl] body { --serif: 'Frank Ruhl Libre', Georgia, serif; --sans: 'Heebo', system-ui, sans-serif; }
+html[dir=rtl] body, html[dir=rtl] body *:not(code):not(code *):not(svg):not(svg *) { font-family: 'Heebo', system-ui, sans-serif; }
+html[dir=rtl] .pz-serif, html[dir=rtl] .pz-serif *, html[dir=rtl] h1, html[dir=rtl] h2, html[dir=rtl] h3, html[dir=rtl] blockquote { font-family: 'Frank Ruhl Libre', Georgia, serif !important; }
+html[dir=rtl] body *:not(#z) { font-style: normal !important; letter-spacing: 0 !important; }
+html[dir=rtl] body .nav__wordmark:not(#z) { font-family: 'Heebo', sans-serif !important; font-weight: 800 !important; font-size: 2.6rem !important; }
+@media (max-width: 900px) { html[dir=rtl] body .nav__wordmark:not(#z) { font-size: 1.6rem !important; } }
+html[dir=rtl] .pz-agent__tag { font-family: 'Heebo', sans-serif !important; font-weight: 800 !important; }
+html[dir=rtl] body .pz-chip span:not(#z) { font-family: 'Heebo', sans-serif !important; font-weight: 700 !important; }
+html[dir=rtl] .pz-btn { margin: 0 0 0 12px !important; }
+html[dir=rtl] [dir=auto] { unicode-bidi: isolate; }
+@media (max-width: 900px) { html[dir=rtl] body.cb .nav__toggle { right: auto; left: 16px; } }
+/* film page: the cast cards' glass is drawn by hand for the English layout, so the grid keeps that order and only the text runs right to left */
+html[dir=rtl] .pz--film { direction: ltr; }
+html[dir=rtl] .pz--film .pc { direction: rtl; text-align: right; }
