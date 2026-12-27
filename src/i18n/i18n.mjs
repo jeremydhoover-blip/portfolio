@@ -50,6 +50,9 @@ export function i18n(document, pathname) {
   const html = document.documentElement;
   html.setAttribute('lang', 'he');
   html.setAttribute('dir', 'rtl');
+  // the globe already leads to English: keep browsers from machine-translating the Hebrew pages
+  html.setAttribute('translate', 'no');
+  head.insertAdjacentHTML('beforeend', '<meta name="google" content="notranslate" />');
   document.body.classList.add('lang-he');
   head.insertAdjacentHTML('beforeend', '<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />');
   // the wording is still a draft: keep search engines off the Hebrew pages for now
@@ -62,6 +65,8 @@ export function i18n(document, pathname) {
   if (path !== '/film') head.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((m) => m.setAttribute('content', DESCRIPTION));
   head.insertAdjacentHTML('beforeend', '<meta property="og:locale" content="he_IL" />');
 
+  // headings split over several text nodes first, before the single words in them are swapped one by one
+  document.querySelectorAll('h1, h2, h3').forEach((h) => { if (h.textContent.replace(/\s+/g, ' ').trim() === 'Education & recognition') h.textContent = HE['Education & recognition']; });
   // swap text: every text node whose trimmed text is a key in HE
   const walker = document.createTreeWalker(document.body, 4);
   const nodes = []; let n;
@@ -77,12 +82,14 @@ export function i18n(document, pathname) {
       // a right-to-left mark keeps lines that start with an English word or a number in Hebrew order
       if (/^[A-Za-z0-9]/.test(h) || /^· [A-Za-z]/.test(h)) h = '\u200F' + h;
       node.textContent = node.textContent.replace(t, h);
-    } else if (/[A-Za-z]{3}/.test(t)) {
-      // English left as is (quotes, article titles, names): let it run left to right inside the Hebrew page
-      parent.setAttribute('dir', 'auto');
+    } else if (/[A-Za-z]{3}/.test(t) && parent.tagName !== 'BDI') {
+      // English left as is (quotes, article titles, names): isolate it so it reads left to right
+      // while the line itself stays right-aligned with the Hebrew around it
+      const bdi = document.createElement('bdi');
+      node.replaceWith(bdi);
+      bdi.appendChild(node);
     }
   }
-  document.querySelectorAll('h1, h2, h3').forEach((h) => { if (h.textContent.replace(/\s+/g, ' ').trim() === 'Education & recognition') h.textContent = HE['Education & recognition']; });
   const name = HE['Jeremy Hoover'];
   document.querySelectorAll('img[alt="Jeremy Hoover"]').forEach((i) => i.setAttribute('alt', name));
   document.querySelector('.nav__logo')?.setAttribute('aria-label', `${name}, דף הבית`);
