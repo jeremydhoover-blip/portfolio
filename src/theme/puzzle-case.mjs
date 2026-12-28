@@ -149,7 +149,7 @@ export function puzzleAbout(document) {
   st.forEach((t, i) => P.push(piece('pzc-sec2 pza-sec ' + (st.length === 2 ? 'pzc-sec2--pair' : 'pzc-sec2--b'), ['G', 'R', 'Y'][i % 3], sp[i], body2(`<div class="pza-cols"><p class="pza-p">${esc(t)}</p></div>`), ' data-keep="1" data-thick="70"')));
   const EC = ['Y', 'B', 'G', 'C', 'R', 'Y'], ES = [8, 6, 6, 6, 6, 6];
   if (exp.length) P.push(piece('pza-exp__h', 'R', 4, `<h2 class="pz-serif pz-it pzc-h2">Experience</h2>`, ' data-keep="1" data-thick="60"'));
-  exp.forEach((it, i) => P.push(piece('pza-exp__i', EC[i % 6], ES[i] || 6, body2(item(it)), W)));
+  exp.forEach((it, i) => P.push(piece('pza-exp__i', EC[i % 6], ES[i] || 6, body2(itemC(it)), W)));
   if (edu.length) P.push(piece('pza-exp__i pza-edu', 'R', (exp.length - 1) % 2 ? 6 : 12, body2(`<h2 class="pz-serif pz-it pzc-h2">Education &amp; recognition</h2>${edu.map(itemC).join('')}`), W));
   P.push(piece('pzc-sec2 pzc-sec2--t pza-cta', 'Y', 12, body2(`<h2 class="pz-serif pz-it pzc-h2">Let’s build something together</h2><p class="pza-p">Questions about content design, AI systems or developer tools are always welcome.</p><p class="pzc-btns"><a class="pz-btn" href="${esc(mail)}">Get in touch</a></p>`), ' data-keep="1" data-thick="80" data-steep="1"'));
   const pz = document.createElement('div');
