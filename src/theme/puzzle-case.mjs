@@ -134,8 +134,8 @@ export function puzzleAbout(document) {
   const mail = $('.cta-row a[href^="mailto:"]', body)?.getAttribute('href') || '#';
   const para = (p) => { const a = $('a', p); return a ? `<p class="pza-link"><a href="${esc(a.getAttribute('href') || '#')}" target="_blank" rel="noopener">${esc(T(a))} ↗</a></p>` : `<p>${esc(T(p))}</p>`; };
   const pic = (it) => { const im = $('.experience__img', it); return im ? `<img class="pza-img" src="${esc(im.getAttribute('src'))}" alt="${esc(im.getAttribute('alt') || '')}" width="${esc(im.getAttribute('width') || '')}" height="${esc(im.getAttribute('height') || '')}" loading="lazy">` : ''; };
-  // compact: date and role share one quiet line under the name (Education block)
-  const subline = (it) => { const d = T($('.experience__meta span', it)), r = T($('.experience__role', it)); return `<p class="pza-subline">${d ? `<span>${esc(d)}</span>` : ''}${d && r ? '<span class="pza-dot" aria-hidden="true"> · </span>' : ''}${r ? `<span>${esc(r)}</span>` : ''}</p>`; };
+  // compact: the date sits alone, small, right under the name; the role follows in a stronger style
+  const subline = (it) => { const d = T($('.experience__meta span', it)), r = T($('.experience__role', it)); return `${d ? `<p class="pza-date">${esc(d)}</p>` : ''}${r ? `<p class="pza-role">${esc(r)}</p>` : ''}`; };
   const itemC = (it) => `<div class="pza-item pza-item--c">${pic(it)}<p class="pza-meta"><strong class="pz-serif">${esc(T($('.experience__meta strong', it)))}</strong></p>${subline(it)}${$$(':scope > p:not(.experience__role)', it).map(para).join('')}</div>`;
   const item = (it) => `<div class="pza-item">${pic(it)}<p class="pza-meta"><strong class="pz-serif">${esc(T($('.experience__meta strong', it)))}</strong> <span>${esc(T($('.experience__meta span', it)))}</span></p><p class="pza-role">${esc(T($('.experience__role', it)))}</p>${$$(':scope > p:not(.experience__role)', it).map(para).join('')}</div>`;
   const piece = (cls, c, span, inner, extra = '') => `<div class="pc ${cls}" data-c="${c}" style="grid-column:span ${span}"${extra}>${inner}</div>`;
