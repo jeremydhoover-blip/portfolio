@@ -605,3 +605,19 @@ button.lt-pl__item:hover { background: var(--zebra); }
 
 /* Subtitle under a video box title: what the video is about, above the player */
 .lt-vid__sub { margin: -6px 0 4px; font-size: 16px; line-height: 1.5; color: #d6d8dc; }
+
+/* Drivers page on phones: the faces are one row you swipe sideways, pinned under the header, so the next racer is always one tap away */
+@media (max-width: 640px) {
+  .lt-sel { padding-top: 14px; }
+  .lt-sel__grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; position: sticky; top: var(--lt-hdr, 63px); z-index: 5; background: var(--bg, #e8e9ec); margin: 0 calc(-1 * max(16px, 4vw)); padding: 8px max(16px, 4vw); scroll-padding: 0 max(16px, 4vw); }
+  .lt-sel__grid::-webkit-scrollbar { display: none; }
+  .lt-sel__tile { flex: 0 0 64px; }
+  .lt-sel__label { font-size: 12px; }
+  .lt-stages.is-live { margin-top: 10px; scroll-margin-top: calc(var(--lt-hdr, 63px) + 104px); }
+  .lt-stagec__art { min-height: 190px; }
+  .lt-stagec__car { max-height: 150px; bottom: 12px; }
+  .lt-stagec__no { font-size: 46px; }
+  .lt-stagec__text { padding: 16px 18px 18px; gap: 6px; }
+  .lt-stagec__name { font-size: 34px; }
+  .lt-stagec__bio { font-size: 15px; line-height: 1.45; }
+}
