@@ -233,7 +233,7 @@ export const INTERVIEWS: Interview[] = [
   { id: 'pat', title: 'Pat has a plan', blurb: 'Pat’s plan for the race fits on one sticky note. Then the roadmap comes out.' },
   { id: 'sue', title: 'Sue keeps it running', blurb: 'Sue built the Legacy Clunker, and only she knows what’s holding it together.' },
   { id: 'pingpong', title: 'Ping and Pong', blurb: 'Two twins, one interview, and twice the people to blame.' },
-  { id: 'stella', title: 'Stella Stats', blurb: 'She can’t decide until the data is perfect. The data is never perfect.' },
+  { id: 'stella', title: 'Stella Stats', blurb: 'Stella loves the truth. Then the Announcer asks to see his chart.' },
 ];
 export const LIVE = ALL_ACCESS_LIVE || process.env.SHIPIT_LIVE === '1';
 // Out = the set is live AND its video is in media/all-access/, so a missing video never shows a broken player.
