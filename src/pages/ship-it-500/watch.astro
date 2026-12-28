@@ -1,13 +1,11 @@
 ---
 import ShipIt from '../../layouts/ShipIt.astro';
 import Ad from '../../components/shipit/Ad.astro';
-import Pres from '../../components/shipit/Pres.astro';
 import { ASSET, BASE, BY, INTERVIEWS, LEGS, img, isOut } from '../../data/shipit';
 // One player, one playlist (like a streaming site's "Up next" panel). Whatever you pick plays in the big player;
 // ?v=<id> links straight to a video. Items that aren't out yet stay in the list as "Coming soon".
 const trailer = { id: 'trailer', title: 'Season 1 trailer: Start Your Engines', blurb: 'Meet all ten racers and their cars, so you know who to root for.', src: `${ASSET}/video/trailer.mp4`, poster: `${ASSET}/video/poster.jpg`, link: '', linkText: '' };
 const aa = INTERVIEWS.map((b) => { const d = BY[b.id]; const out = isOut(b); return { id: b.id, name: d.name, title: `All Access: ${b.title}`, short: b.title, blurb: b.blurb, out, color: d.color, thumb: out ? `${ASSET}/video/all-access/${b.id}.jpg` : img(b.id, 'neutral'), src: out ? `${ASSET}/video/all-access/${b.id}.mp4` : '', poster: out ? `${ASSET}/video/all-access/${b.id}.jpg` : '', link: `${BASE}/drivers/${b.id}/`, linkText: `More on ${d.first ?? d.name}` }; });
-const outCount = aa.filter((x) => x.out).length;
 ---
 <ShipIt share="watch" shareAlt="Ship-It 500 Season 1 trailer" title="Watch | The Ship-It 500" description="Watch the Ship-It 500 trailer and the racers’ All Access interviews." section="watch">
   <div class="lt-wrap lt-pagehead">
@@ -28,10 +26,10 @@ const outCount = aa.filter((x) => x.out).length;
         </div>
       </section>
       <section class="lt-upnext" id="h-allaccess" aria-labelledby="h-upnext">
-        <div class="lt-upnext__head"><h2 id="h-upnext">Up next</h2><Pres what="All Access" /></div>
+        <div class="lt-upnext__head"><h2 id="h-upnext">Up next</h2></div>
         <div class="lt-seg" role="tablist" aria-label="Playlists">
-          <button type="button" role="tab" id="tab-aa" aria-controls="pl-aa" aria-selected="true">All Access <span>{outCount ? `${outCount} videos` : '10 racers'}</span></button>
-          <button type="button" role="tab" id="tab-s1" aria-controls="pl-s1" aria-selected="false" tabindex="-1">Season 1 <span>10 episodes</span></button>
+          <button type="button" role="tab" id="tab-aa" aria-controls="pl-aa" aria-selected="true">All Access <span>Presented by Synergy Cola</span></button>
+          <button type="button" role="tab" id="tab-s1" aria-controls="pl-s1" aria-selected="false" tabindex="-1">Season 1</button>
         </div>
         <div id="pl-aa" role="tabpanel" aria-labelledby="tab-aa">
           <ol class="lt-pl">
@@ -42,7 +40,7 @@ const outCount = aa.filter((x) => x.out).length;
         </div>
         <div id="pl-s1" role="tabpanel" aria-labelledby="tab-s1" hidden>
           <ol class="lt-pl">
-            <li><button type="button" class="lt-pl__item" data-v="trailer" data-src={trailer.src} data-poster={trailer.poster} data-title={trailer.title} data-blurb={trailer.blurb} aria-current="true"><img src={trailer.poster} alt="" width="54" height="96" loading="lazy" /><span><b>Season 1 trailer</b><span>Start Your Engines</span></span><span class="lt-chip">Watch</span></button></li>
+            <li><button type="button" class="lt-pl__item" data-v="trailer" data-src={trailer.src} data-poster={trailer.poster} data-title={trailer.title} data-blurb={trailer.blurb} aria-current="true"><span class="lt-pl__n lt-num">0</span><span><b>Season 1 trailer</b><span>Start Your Engines</span></span><span class="lt-chip">Watch</span></button></li>
             {LEGS.map((l) => <li><div class="lt-pl__item lt-pl__item--soon"><span class="lt-pl__n lt-num">{l.n}</span><span><b>{l.title}</b><span>{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Jan 25' : 'Coming soon'}</span></div></li>)}
           </ol>
         </div>
