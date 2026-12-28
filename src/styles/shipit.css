@@ -567,7 +567,10 @@ button.lt-pl__item:hover { background: var(--zebra); }
 .lt-sel__tile[aria-selected="true"]:hover .lt-sel__face { box-shadow: inset 0 0 0 5px var(--Y); }
 .lt-stagec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 22px; border: var(--rule); background: var(--W); }
 .lt-stagec + .lt-stagec { margin-top: 18px; }
-.lt-stagec[hidden] { display: none; }
+/* once the script runs, every stage shares one grid cell, so the box keeps the tallest racer's height and never jumps */
+.lt-stages.is-live { display: grid; margin-top: 22px; }
+.lt-stages.is-live .lt-stagec { grid-area: 1 / 1; margin-top: 0; }
+.lt-stages.is-live .lt-stagec[hidden] { display: grid; visibility: hidden; }
 .lt-stagec__art { position: relative; min-height: 400px; background: var(--c); border-right: var(--rule); overflow: hidden; }
 .lt-stagec__no { position: absolute; left: 22px; top: 14px; z-index: 2; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 84px; line-height: 1; color: var(--K); }
 .lt-stagec__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(20, 20, 20, .18); }

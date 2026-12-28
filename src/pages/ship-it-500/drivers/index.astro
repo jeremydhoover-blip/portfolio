@@ -21,6 +21,7 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
         </button>
       ))}
     </div>
+    <div class="lt-stages">
     {DRIVERS.map((d, i) => (
       <section class="lt-stagec" role="tabpanel" id={`p-${d.id}`} aria-labelledby={`t-${d.id}`} data-panel={d.id} style={`--c:${d.color}`}>
         <div class="lt-stagec__art">
@@ -36,6 +37,7 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
         </div>
       </section>
     ))}
+    </div>
   </div>
   <div class="lt-wrap lt-sec">
     <h2 class="lt-h2 lt-alsoh">Also at the track</h2>
@@ -60,6 +62,7 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
         tabs.forEach((t) => { const on = t.dataset.id === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
         panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
       };
+      root.querySelector('.lt-stages')?.classList.add('is-live');
       const start = location.hash.slice(1);
       show(tabs.some((t) => t.dataset.id === start) ? start : tabs[0].dataset.id!);
       tabs.forEach((t, i) => {
