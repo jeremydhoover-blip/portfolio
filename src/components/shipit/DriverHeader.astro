@@ -25,7 +25,7 @@ const tabs = [['', 'Overview'], ['stats', 'Stats'], ['results', 'Results'], ['ca
   <div class="lt-wrap"><dl>{season.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl></div>
 </section>
 <div class="lt-wrap">
-  <nav class="lt-tabs" id="tabs" aria-label={`${d.name} sections`}>{tabs.map(([k, l]) => <a href={`${BASE}/drivers/${id}/${k ? k + '/' : ''}#tabs`} aria-current={k === tab ? 'page' : undefined}>{l}</a>)}</nav>
+  <nav class="lt-tabs" id="tabs" aria-label={`${d.name} sections`}>{tabs.map(([k, l]) => <a href={`${BASE}/drivers/${id}/${k ? k + '/' : ''}#tabs`} aria-current={k === tab ? 'page' : undefined} class={k === 'all-access' ? 'lt-tabs__aa' : undefined}>{k === 'all-access' ? <span class="lt-aa-tag">{l}</span> : l}</a>)}</nav>
 </div>
 <script is:inline>
   // Switching tabs loads a new page. Keep the visitor where they were: #tabs brings the tab row into view
