@@ -133,7 +133,7 @@ export const HE = {
   "May 2026 – present": "מאי 2026 – היום",
   "Designing customer-facing content and product experiences for CI/CD, CLI, and MCP tools. Building AI-powered workflows and evaluation frameworks for developer and design tools. Owner of the team's AI design automation repo and a key contributor to org-wide AI initiatives.": "מעצב תוכן וחוויות מוצר שפונים ללקוחות בכלי CI/CD, CLI ו-MCP. בונה תהליכי עבודה מבוססי AI ומסגרות הערכה לכלי פיתוח ועיצוב. אחראי על ריפו אוטומציית העיצוב עם AI של הצוות ושותף מרכזי ביוזמות AI בכל הארגון.",
   "Creator and instructor of the Technical Content Designer program, helping content designers build confidence with developer tools and AI systems.": "יוצר ומרצה של התוכנית לעיצוב תוכן טכני, שעוזרת למעצבי תוכן לעבוד בביטחון עם כלי פיתוח ומערכות AI.",
-  "Senior UX Writer → Accessibility Champion": "UX Writer בכיר ← אחראי נגישות",
+  "Senior UX Writer and Accessibility Champion": "UX Writer בכיר ואחראי נגישות",
   "Lead UX writer and editor for Wix Code. Led content strategy across products, coordinated localization for 15+ languages, ran usability testing, and contributed to the Words Matter blog. Accessibility champion across the org and hackathon winner.": "UX Writer ועורך מוביל ב-Wix Code. הובלתי אסטרטגיית תוכן בכמה מוצרים, תיאמתי לוקליזציה ליותר מ-15 שפות, הרצתי בדיקות שמישות וכתבתי בבלוג Words Matter. אחראי נגישות בכל הארגון וזוכה האקתון.",
   "Content Manager": "מנהל תוכן",
   "Managed, wrote, and edited content for multiple websites. Used Tableau to run content tests, analyze results, and drive data-informed content decisions.": "ניהלתי, כתבתי וערכתי תוכן לכמה אתרים. הרצתי ניסויי תוכן ב-Tableau, ניתחתי את התוצאות וקיבלתי החלטות תוכן על סמך נתונים.",
