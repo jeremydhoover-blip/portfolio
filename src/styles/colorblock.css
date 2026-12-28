@@ -1012,6 +1012,8 @@ html body.pz-casepage .pz .pza-edu .pzc-h2, html body.pz-casepage .pz .pza-cta .
 }
 html body.pz-casepage .pz .pza-item + .pza-item { margin-top: 26px; }
 html body.pz-casepage .pz .pza-img { display: block; width: 100%; max-width: 340px; height: auto; margin: 0 0 16px; border: 3px solid var(--K); background: var(--C); }
+html body.pz-casepage .pz .pza-subline { font-size: 15px; font-weight: 600; line-height: 1.45; opacity: .85; margin-top: 6px !important; }
+html body.pz-casepage .pz .pza-item--c + .pza-item--c { margin-top: 22px; }
 html body.pz-casepage .pz .pza-link a { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 html body.pz-casepage .pz .pza-lede { font: 500 19px/1.55 var(--sans); margin-top: 22px !important; }
 html body.pz-casepage .pz .pza-edu, html body.pz-casepage .pz .pza-cta { padding: 80px 72px 72px; }

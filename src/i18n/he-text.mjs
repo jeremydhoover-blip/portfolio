@@ -139,6 +139,8 @@ export const HE = {
   "Managed, wrote, and edited content for multiple websites. Used Tableau to run content tests, analyze results, and drive data-informed content decisions.": "ניהלתי, כתבתי וערכתי תוכן לכמה אתרים. הרצתי ניסויי תוכן ב-Tableau, ניתחתי את התוצאות וקיבלתי החלטות תוכן על סמך נתונים.",
   "Education": "השכלה",
   "BA, History · Minor in Journalism · Helen Verba Award, Society of Professional Journalists": "תואר ראשון בהיסטוריה · חטיבה בעיתונאות · פרס Helen Verba מטעם Society of Professional Journalists",
+  "BA, History · Minor in Journalism": "תואר ראשון בהיסטוריה · חטיבה בעיתונאות",
+  "Helen Verba Award": "פרס Helen Verba",
   "Recognized for the design of this portfolio and how much it improved from the original version.": "קיבלתי הכרה על העיצוב של תיק העבודות הזה ועל כמה שהוא השתפר מהגרסה המקורית.",
   "See the award ↗": "לפרס ↗",
   "Questions about content design, AI systems or developer tools are always welcome.": "שאלות על עיצוב תוכן, מערכות AI או כלים למפתחים תמיד מתקבלות בשמחה.",
