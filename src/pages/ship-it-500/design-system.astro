@@ -9,6 +9,7 @@ const murkOut = !!INTERVIEW_BY.murk && isOut(INTERVIEW_BY.murk);
 // The full garage shows rooms from later episodes, so it appears with the first All Access episode (Pete)
 const garageOut = !!INTERVIEW_BY.pete && isOut(INTERVIEW_BY.pete);
 const sueOut = !!INTERVIEW_BY.sue && isOut(INTERVIEW_BY.sue);
+const pingpongOut = !!INTERVIEW_BY.pingpong && isOut(INTERVIEW_BY.pingpong);
 const patOut = !!INTERVIEW_BY.pat && isOut(INTERVIEW_BY.pat);
 const chadOut = !!INTERVIEW_BY.chad && isOut(INTERVIEW_BY.chad);
 const blazeOut = !!INTERVIEW_BY.blaze && isOut(INTERVIEW_BY.blaze);
@@ -312,6 +313,21 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
       <li><b>Title plates:</b> the same straight yellow plate as All Access, reading ALL-HANDS the first time and WEEKLY ALL-HANDS the week after.</li>
       <li><b>Flashback:</b> young Murk had long hair and a cream #00 race car with a purple stripe, before the promotion.</li>
       <li><b>The ad:</b> a plain email from Synergy Cola replaces the loud commercial.</li>
+    </ul>
+  </section>
+  )}
+  {pingpongOut && (
+  <section class="lt-wrap lt-sec" aria-labelledby="h-pingpong-props" style="scroll-margin-top:24px">
+    <h2 id="h-pingpong-props" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:8px">All Access: Ping and Pong’s trucks</h2>
+    <p style="margin-bottom:16px">Three trucks that look exactly alike, so the signs are the only way to tell which one you’re allowed to touch.</p>
+    <div class="lt-box">
+      <div class="lt-boxh"><h3>Dev, test and don’t touch</h3><a href="/ship-it-500/video/all-access/pingpong-props.png">Open full size</a></div>
+      <div class="lt-boxb"><img src="/ship-it-500/video/all-access/pingpong-props.png" alt="Ping and Pong’s All Access props sheet: their green Pipeline Pickup with its light rig lit, parked against a garage door; the same truck with the lights off; Clara’s three yellow signs hanging from nails, reading DEV, TEST and DON’T TOUCH; the truck broken down, tilted, with its grille fallen off and smoke rising; the truck with the steering wheel and a hand on the horn; the repair tools, a wrench, a hammer, a whole tire and a pair of cables; and the stack of signs Clara carries under her arm." width="1800" height="1210" loading="lazy" style="width:100%;height:auto" /></div>
+    </div>
+    <ul class="lt-list" style="margin-top:16px">
+      <li><b>The trucks:</b> dev, test and the one nobody touches, left to right. Every one keeps its steering wheel in every shot.</li>
+      <li><b>The signs:</b> Clara’s, all the same size, hanging from a nail above each truck. No poles.</li>
+      <li><b>The tools:</b> they come from behind a twin’s back, and hands stay close to the body.</li>
     </ul>
   </section>
   )}

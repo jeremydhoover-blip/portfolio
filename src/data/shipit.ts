@@ -220,7 +220,7 @@ export const panel = (color: string) => {
 // own daily schedule. Until then every interview shows "Coming soon", and no video, prop or quote that gives an
 // episode away is in the build (the all-access integration in astro.config.mjs copies media/all-access/ only when live).
 // To launch: set ALL_ACCESS_LIVE to true and push. For a local preview, SHIPIT_LIVE=1 npm run build.
-export const ALL_ACCESS_LIVE = false;
+export const ALL_ACCESS_LIVE = true;
 export type Interview = { id: string; title: string; blurb: string };
 // Listed in the order they're posted.
 export const INTERVIEWS: Interview[] = [
