@@ -1,6 +1,6 @@
 ---
 import ShipIt from '../../../layouts/ShipIt.astro';
-import Card from '../../../components/shipit/Card.astro';
+import DriverTile from '../../../components/shipit/DriverTile.astro';
 import Ad from '../../../components/shipit/Ad.astro';
 import { ASSET, BASE, DRIVERS, STANDINGS } from '../../../data/shipit';
 const ranked = [...STANDINGS.map((s) => s.id), 'murk'];
@@ -12,25 +12,21 @@ const ranked = [...STANDINGS.map((s) => s.id), 'murk'];
     <p class="lt-lede">Nine racers and one villain, each powered by their worst work habit. You’ve worked with every one of them. Now you get to watch them race.</p>
   </div>
   <div class="lt-wrap lt-sec">
-    <ul class="lt-cards">{ranked.map((id) => <li><Card id={id} /></li>)}</ul>
+    <h2 class="lt-sr">All ten racers, by season standing</h2>
+    <ul class="lt-dts">{ranked.map((id) => <li><DriverTile id={id} /></li>)}</ul>
   </div>
   <div class="lt-wrap lt-sec">
-    <div class="lt-grid2">
-      <section class="lt-box" aria-labelledby="h-rec">
-        <div class="lt-boxh"><h2 id="h-rec">Also on track: Recurring</h2></div>
-        <div class="lt-boxb" style="display:grid;grid-template-columns:110px 1fr;gap:18px;align-items:center">
-          <img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs, laughing" width="110" height="120" />
-          <p>Murk’s sidekick is a smug little calendar with legs. It wheezes with laughter and multiplies whenever someone says “let’s set up a follow-up.” <a class="lt-link" href={`${BASE}/drivers/murk/`}>See Murk’s page</a></p>
-        </div>
-      </section>
-      <section class="lt-box" aria-labelledby="h-ann">
-        <div class="lt-boxh"><h2 id="h-ann">On the mic: The Announcer</h2></div>
-        <div class="lt-boxb lt-annbox">
-          <img src={`${ASSET}/img/announcer/triumph.png`} alt="The Announcer, grinning" width="110" height="110" />
-          <p>The voice of every race and the host of Lap Tops All Access. <a class="lt-link" href={`${BASE}/announcer/`}>See his design system</a></p>
-        </div>
-      </section>
-      <Ad line={0} />
+    <h2 class="lt-h2 lt-alsoh">Also at the track</h2>
+    <div class="lt-also">
+      <a class="lt-alsoc" href={`${BASE}/drivers/murk/`}>
+        <img src={`${ASSET}/img/recurring.png`} alt="" width="110" height="120" style="--c:#f3efe4" />
+        <span><b>Recurring</b><span>Murk’s sidekick, a smug little calendar with legs. It multiplies whenever someone says “let’s set up a follow-up.”</span><span class="lt-alsoc__go">See Murk’s page</span></span>
+      </a>
+      <a class="lt-alsoc" href={`${BASE}/announcer/`}>
+        <img src={`${ASSET}/img/announcer/triumph.png`} alt="" width="110" height="110" style="--c:#2bb3a7" />
+        <span><b>The Announcer</b><span>The voice of every race and the host of Lap Tops All Access.</span><span class="lt-alsoc__go">Meet the Announcer</span></span>
+      </a>
     </div>
   </div>
+  <div class="lt-wrap lt-sec"><Ad line={0} kind="lead" /></div>
 </ShipIt>

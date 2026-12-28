@@ -1,0 +1,25 @@
+---
+// Drivers page tile, in the style of real series' driver grids: standing and points first,
+// first name small and last name big, the car number as a big background mark (never confused with the rank).
+import { BASE, BY, SEASON, img, carNo } from '../../data/shipit';
+interface Props { id: string }
+const { id } = Astro.props;
+const d = BY[id], s = SEASON[id];
+const NAMES: Record<string, [string, string]> = { murk: ['Middle Manager', 'Murk'], pingpong: ['The twins', 'Ping and Pong'], auto9: ['The robot', 'AUTO-9'] };
+const [first, last] = NAMES[d.id] ?? [d.first, d.last];
+---
+<a class="lt-dt" href={`${BASE}/drivers/${id}/`} style={`--c:${d.color}`}>
+  <span class="lt-dt__art">
+    <span class="lt-dt__no" aria-hidden="true">{carNo(d)}</span>
+    <span class="lt-dt__pos">{s ? `P${s.rank}` : 'NC'}</span>
+    <img src={img(id, 'neutral')} alt="" width="200" height="266" loading="lazy" />
+  </span>
+  <span class="lt-dt__body">
+    <span class="lt-dt__first">{first}</span>
+    <b class="lt-dt__last">{last}</b>
+    <span class="lt-dt__role">#{carNo(d)} · {d.role}</span>
+  </span>
+  <span class="lt-dt__foot">
+    {s ? <><span class="lt-dt__pts"><b>{s.pts}</b> pts</span><span class="lt-dt__gap">{s.rank === 1 ? 'Leader' : `${s.behind} behind`}</span></> : <><span class="lt-dt__pts"><b>NC</b></span><span class="lt-dt__gap">Never finishes</span></>}
+  </span>
+</a>
