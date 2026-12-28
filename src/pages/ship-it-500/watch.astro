@@ -34,11 +34,10 @@ const outCount = aa.filter((x) => x.out).length;
         <div class="lt-upnext__head"><h2 id="h-upnext">Up next</h2><Pres what="All Access" /></div>
         <div class="lt-seg" role="tablist" aria-label="Playlists">
           <button type="button" role="tab" id="tab-aa" aria-controls="pl-aa" aria-selected="true">All Access <span>{outCount ? `${outCount} videos` : '10 racers'}</span></button>
-          <button type="button" role="tab" id="tab-s1" aria-controls="pl-s1" aria-selected="false" tabindex="-1">Season 1 <span>10 episodes</span></button>
+          <button type="button" role="tab" id="tab-s1" aria-controls="pl-s1" aria-selected="false" tabindex="-1">Season 1 <span>Trailer + 10 episodes</span></button>
         </div>
         <div id="pl-aa" role="tabpanel" aria-labelledby="tab-aa">
           <ol class="lt-pl">
-            <li><button type="button" class="lt-pl__item" data-v="trailer" data-src={trailer.src} data-poster={trailer.poster} data-title={trailer.title} data-blurb={trailer.blurb} aria-current="true"><img src={trailer.poster} alt="" width="54" height="96" loading="lazy" /><span><b>Season 1 trailer</b><span>Start Your Engines</span></span><span class="lt-chip">Watch</span></button></li>
             {aa.map((x) => <li>{x.out
               ? <button type="button" class="lt-pl__item" data-v={x.id} data-src={x.src} data-poster={x.poster} data-title={x.title} data-blurb={x.blurb} data-link={x.link} data-linktext={x.linkText}><img src={x.thumb} alt="" width="54" height="96" loading="lazy" /><span><b>{x.name}</b><span>{x.short}</span></span><span class="lt-chip">Watch</span></button>
               : <div class="lt-pl__item lt-pl__item--soon"><img class="lt-pl__face" src={x.thumb} alt="" width="54" height="96" loading="lazy" style={`--c:${x.color}`} /><span><b>{x.name}</b><span>{x.blurb}</span></span><span class="lt-chip lt-chip--y">Coming soon</span></div>}</li>)}
@@ -46,6 +45,7 @@ const outCount = aa.filter((x) => x.out).length;
         </div>
         <div id="pl-s1" role="tabpanel" aria-labelledby="tab-s1" hidden>
           <ol class="lt-pl">
+            <li><button type="button" class="lt-pl__item" data-v="trailer" data-src={trailer.src} data-poster={trailer.poster} data-title={trailer.title} data-blurb={trailer.blurb} aria-current="true"><img src={trailer.poster} alt="" width="54" height="96" loading="lazy" /><span><b>Season 1 trailer</b><span>Start Your Engines</span></span><span class="lt-chip">Watch</span></button></li>
             {LEGS.map((l) => <li><div class="lt-pl__item lt-pl__item--soon"><span class="lt-pl__n lt-num">{l.n}</span><span><b>{l.title}</b><span>{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Jan 25' : 'Coming soon'}</span></div></li>)}
           </ol>
         </div>
