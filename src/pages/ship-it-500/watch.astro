@@ -4,32 +4,82 @@ import Ad from '../../components/shipit/Ad.astro';
 import FullScreen from '../../components/shipit/FullScreen.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import { ASSET, BASE, BY, INTERVIEWS, LEGS, img, isOut } from '../../data/shipit';
+// One player, one playlist (like a streaming site's "Up next" panel). Whatever you pick plays in the big player;
+// ?v=<id> links straight to a video. Items that aren't out yet stay in the list as "Coming soon".
+const trailer = { id: 'trailer', title: 'Season 1 trailer: Start Your Engines', blurb: 'Meet all ten racers and their cars, so you know who to root for.', src: `${ASSET}/video/trailer.mp4`, poster: `${ASSET}/video/poster.jpg`, link: '', linkText: '' };
+const aa = INTERVIEWS.map((b) => { const d = BY[b.id]; const out = isOut(b); return { id: b.id, name: d.name, title: `All Access: ${b.title}`, short: b.title, blurb: b.blurb, out, color: d.color, thumb: out ? `${ASSET}/video/all-access/${b.id}.jpg` : img(b.id, 'neutral'), src: out ? `${ASSET}/video/all-access/${b.id}.mp4` : '', poster: out ? `${ASSET}/video/all-access/${b.id}.jpg` : '', link: `${BASE}/drivers/${b.id}/`, linkText: `More on ${d.first ?? d.name}` }; });
+const outCount = aa.filter((x) => x.out).length;
 ---
-<ShipIt share="watch" shareAlt="Ship-It 500 Season 1 trailer" title="Watch | The Ship-It 500" description="Watch the Ship-It 500 trailer and see what’s coming each week." section="watch">
+<ShipIt share="watch" shareAlt="Ship-It 500 Season 1 trailer" title="Watch | The Ship-It 500" description="Watch the Ship-It 500 trailer and the racers’ All Access interviews." section="watch">
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Video</span>
     <h1 class="lt-h1" style="margin-top:14px">Watch</h1>
     <p class="lt-lede">Ten people who build software, one finish line that won’t stop driving away. It’s the most chaotic race in software, and you’ve got a front-row seat.</p>
   </div>
   <div class="lt-wrap lt-sec">
-    <div class="lt-grid2 lt-grid2--watch">
-      <section class="lt-vid" aria-labelledby="h-tr">
-        <h2 id="h-tr">Season 1 trailer: Start Your Engines</h2>
-        <video id="trailer-watch" controls playsinline preload="metadata" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
-        <FullScreen target="trailer-watch" />
-        <p class="lt-small">Meet all ten racers and their cars, so you know who to root for.</p>
+    <div class="lt-stage">
+      <section class="lt-stage__play" aria-labelledby="now-title">
+        <video id="watch-player" controls playsinline preload="metadata" poster={trailer.poster} src={trailer.src} aria-label={trailer.title}></video>
+        <div class="lt-now">
+          <span class="lt-now__lab">Now playing</span>
+          <h2 id="now-title">{trailer.title}</h2>
+          <p id="now-blurb">{trailer.blurb}</p>
+          <div class="lt-now__acts">
+            <FullScreen target="watch-player" />
+            <a id="now-link" class="lt-btn lt-btn--light" href="#" hidden>More</a>
+          </div>
+        </div>
       </section>
-      <div class="lt-stack">
-        <section class="lt-box" aria-labelledby="h-eps">
-          <div class="lt-boxh"><h2 id="h-eps">Season 1 episodes</h2></div>
-          <ol class="lt-heads">{LEGS.map((l) => <li><div class="lt-ep"><span class="lt-num" style="font-size:34px">{l.n}</span><span><b>{l.title}</b><br /><span class="lt-small lt-muted">{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Premieres Jan 25' : 'Coming soon'}</span></div></li>)}</ol>
-        </section>
-        <section class="lt-box" aria-labelledby="h-allaccess">
-          <div class="lt-boxh"><h2 id="h-allaccess">Lap Tops All Access</h2><Pres what="Racer interviews" /></div>
-          <ul class="lt-deblist">{INTERVIEWS.map((b) => { const d = BY[b.id]; const inner = <><img src={img(b.id, 'neutral')} alt="" width="56" height="56" loading="lazy" style={`--c:${d.color}`} /><span><b>{d.name}</b><span class="lt-small lt-muted">{b.blurb}</span></span><span class={`lt-chip${isOut(b) ? '' : ' lt-chip--y'}`}>{isOut(b) ? 'Watch now' : 'Coming soon'}</span></>; return <li>{isOut(b) ? <a href={`${BASE}/drivers/${b.id}/all-access/`}>{inner}</a> : <div class="lt-debrow">{inner}</div>}</li>; })}</ul>
-        </section>
-        <Ad line={4} />
-      </div>
+      <section class="lt-upnext" aria-labelledby="h-upnext">
+        <div class="lt-upnext__head"><h2 id="h-upnext">Up next</h2><Pres what="All Access" /></div>
+        <div class="lt-seg" role="tablist" aria-label="Playlists">
+          <button type="button" role="tab" id="tab-aa" aria-controls="pl-aa" aria-selected="true">All Access <span>{outCount ? `${outCount} videos` : '10 racers'}</span></button>
+          <button type="button" role="tab" id="tab-s1" aria-controls="pl-s1" aria-selected="false" tabindex="-1">Season 1 <span>10 episodes</span></button>
+        </div>
+        <div id="pl-aa" role="tabpanel" aria-labelledby="tab-aa">
+          <ol class="lt-pl">
+            <li><button type="button" class="lt-pl__item" data-v="trailer" data-src={trailer.src} data-poster={trailer.poster} data-title={trailer.title} data-blurb={trailer.blurb} aria-current="true"><img src={trailer.poster} alt="" width="54" height="96" loading="lazy" /><span><b>Season 1 trailer</b><span>Start Your Engines</span></span><span class="lt-chip">Watch</span></button></li>
+            {aa.map((x) => <li>{x.out
+              ? <button type="button" class="lt-pl__item" data-v={x.id} data-src={x.src} data-poster={x.poster} data-title={x.title} data-blurb={x.blurb} data-link={x.link} data-linktext={x.linkText}><img src={x.thumb} alt="" width="54" height="96" loading="lazy" /><span><b>{x.name}</b><span>{x.short}</span></span><span class="lt-chip">Watch</span></button>
+              : <div class="lt-pl__item lt-pl__item--soon"><img class="lt-pl__face" src={x.thumb} alt="" width="54" height="96" loading="lazy" style={`--c:${x.color}`} /><span><b>{x.name}</b><span>{x.blurb}</span></span><span class="lt-chip lt-chip--y">Coming soon</span></div>}</li>)}
+          </ol>
+        </div>
+        <div id="pl-s1" role="tabpanel" aria-labelledby="tab-s1" hidden>
+          <ol class="lt-pl">
+            {LEGS.map((l) => <li><div class="lt-pl__item lt-pl__item--soon"><span class="lt-pl__n lt-num">{l.n}</span><span><b>{l.title}</b><span>{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Jan 25' : 'Coming soon'}</span></div></li>)}
+          </ol>
+        </div>
+      </section>
     </div>
+    <div class="lt-stage__ad"><Ad line={4} kind="lead" /></div>
   </div>
+<script>
+  const v = document.getElementById('watch-player') as HTMLVideoElement | null;
+  const title = document.getElementById('now-title');
+  const blurb = document.getElementById('now-blurb');
+  const link = document.getElementById('now-link') as HTMLAnchorElement | null;
+  const items = [...document.querySelectorAll<HTMLButtonElement>('button.lt-pl__item')];
+  const pick = (b: HTMLButtonElement, play: boolean) => {
+    if (!v || !title || !blurb || !link) return;
+    items.forEach((i) => i.removeAttribute('aria-current'));
+    b.setAttribute('aria-current', 'true');
+    v.poster = b.dataset.poster!; v.src = b.dataset.src!; v.setAttribute('aria-label', b.dataset.title!);
+    title.textContent = b.dataset.title!; blurb.textContent = b.dataset.blurb!;
+    if (b.dataset.link) { link.href = b.dataset.link; link.textContent = b.dataset.linktext!; link.hidden = false; } else link.hidden = true;
+    const u = new URL(location.href); if (b.dataset.v === 'trailer') u.searchParams.delete('v'); else u.searchParams.set('v', b.dataset.v!);
+    history.replaceState(null, '', u);
+    if (play) { v.play().catch(() => {}); if (matchMedia('(max-width: 900px)').matches) v.scrollIntoView({ block: 'start' }); }
+  };
+  items.forEach((b) => b.addEventListener('click', () => pick(b, true)));
+  const start = new URLSearchParams(location.search).get('v');
+  const first = start && items.find((b) => b.dataset.v === start);
+  if (first) pick(first, false);
+  // tabs: arrow keys move between them, as in any tab list
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.lt-seg [role=tab]')];
+  const show = (t: HTMLButtonElement) => tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on; });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; show(n); n.focus(); });
+  });
+</script>
 </ShipIt>
