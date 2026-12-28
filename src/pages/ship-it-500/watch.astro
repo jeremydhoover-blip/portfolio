@@ -21,7 +21,7 @@ import { ASSET, BASE, BY, INTERVIEWS, LEGS, img, isOut } from '../../data/shipit
       </section>
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-eps">
-          <div class="lt-boxh"><h2 id="h-eps">Season 1 episodes</h2><span>New every week</span></div>
+          <div class="lt-boxh"><h2 id="h-eps">Season 1 episodes</h2></div>
           <ol class="lt-heads">{LEGS.map((l) => <li><div class="lt-ep"><span class="lt-num" style="font-size:34px">{l.n}</span><span><b>{l.title}</b><br /><span class="lt-small lt-muted">{l.cp}</span></span><span class="lt-chip lt-chip--y">{l.n === 1 ? 'Premieres Jan 25' : 'Coming soon'}</span></div></li>)}</ol>
         </section>
         <section class="lt-box" aria-labelledby="h-allaccess">
