@@ -128,11 +128,13 @@ export function puzzleAbout(document) {
   const body = $('.about-body');
   const name = T($('.about-hero h1')), sub = T($('.about-hero .subtitle'));
   const ps = []; for (const n of [...body.children]) { if (n.tagName === 'P') ps.push(T(n)); else break; }
-  const blocks = {}; $$('h2', body).forEach((h) => { blocks[T(h).toLowerCase()] = h.nextElementSibling; });
+  const blocks = {}; $$('h2', body).forEach((h) => { blocks[T(h).toLowerCase().replace(/ &.*$/, '')] = h.nextElementSibling; });
   const exp = blocks.experience ? $$('.experience__item', blocks.experience) : [];
   const edu = blocks.education ? $$('.experience__item', blocks.education) : [];
   const mail = $('.cta-row a[href^="mailto:"]', body)?.getAttribute('href') || '#';
-  const item = (it) => `<div class="pza-item"><p class="pza-meta"><strong class="pz-serif">${esc(T($('.experience__meta strong', it)))}</strong> <span>${esc(T($('.experience__meta span', it)))}</span></p><p class="pza-role">${esc(T($('.experience__role', it)))}</p>${$$(':scope > p:not(.experience__role)', it).map((p) => `<p>${esc(T(p))}</p>`).join('')}</div>`;
+  const para = (p) => { const a = $('a', p); return a ? `<p class="pza-link"><a href="${esc(a.getAttribute('href') || '#')}" target="_blank" rel="noopener">${esc(T(a))} ↗</a></p>` : `<p>${esc(T(p))}</p>`; };
+  const pic = (it) => { const im = $('.experience__img', it); return im ? `<img class="pza-img" src="${esc(im.getAttribute('src'))}" alt="${esc(im.getAttribute('alt') || '')}" width="${esc(im.getAttribute('width') || '')}" height="${esc(im.getAttribute('height') || '')}" loading="lazy">` : ''; };
+  const item = (it) => `<div class="pza-item">${pic(it)}<p class="pza-meta"><strong class="pz-serif">${esc(T($('.experience__meta strong', it)))}</strong> <span>${esc(T($('.experience__meta span', it)))}</span></p><p class="pza-role">${esc(T($('.experience__role', it)))}</p>${$$(':scope > p:not(.experience__role)', it).map(para).join('')}</div>`;
   const piece = (cls, c, span, inner, extra = '') => `<div class="pc ${cls}" data-c="${c}" style="grid-column:span ${span}"${extra}>${inner}</div>`;
   const group = (cls, c, span, zones, extra = ' data-calm="1"') => `<div class="pc pz-group ${cls}" data-c="${c}" style="grid-column:span ${span}"${extra}>${zones.map(([z, h, zc = '']) => `<div class="z pz-zone ${zc}" data-z="${z}">${h}</div>`).join('')}</div>`;
   const P = [];
@@ -145,7 +147,7 @@ export function puzzleAbout(document) {
   const EC = ['Y', 'B', 'G', 'C', 'R', 'Y'], ES = [8, 6, 6, 6, 6, 6];
   if (exp.length) P.push(piece('pza-exp__h', 'R', 4, `<h2 class="pz-serif pz-it pzc-h2">Experience</h2>`, ' data-keep="1" data-thick="60"'));
   exp.forEach((it, i) => P.push(piece('pza-exp__i', EC[i % 6], ES[i] || 6, body2(item(it)), W)));
-  if (edu.length) P.push(piece('pza-exp__i pza-edu', 'R', (exp.length - 1) % 2 ? 6 : 12, body2(`<h2 class="pz-serif pz-it pzc-h2">Education</h2>${edu.map(item).join('')}`), W));
+  if (edu.length) P.push(piece('pza-exp__i pza-edu', 'R', (exp.length - 1) % 2 ? 6 : 12, body2(`<h2 class="pz-serif pz-it pzc-h2">Education &amp; recognition</h2>${edu.map(item).join('')}`), W));
   P.push(piece('pzc-sec2 pzc-sec2--t pza-cta', 'Y', 12, body2(`<h2 class="pz-serif pz-it pzc-h2">Let’s build something together</h2><p class="pza-p">Questions about content design, AI systems or developer tools are always welcome.</p><p class="pzc-btns"><a class="pz-btn" href="${esc(mail)}">Get in touch</a></p>`), ' data-keep="1" data-thick="80" data-steep="1"'));
   const pz = document.createElement('div');
   pz.className = 'pz pz--case pz--about'; pz.dataset.seed = '5';
