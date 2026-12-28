@@ -32,7 +32,7 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
           <p class="lt-stagec__meta">{d.role}</p>
           <h3 class="lt-stagec__name">{d.name}</h3>
           <p class="lt-stagec__bio">{d.bio}</p>
-          <a class="lt-btn" href={`${BASE}/drivers/${d.id}/`}>Meet {short(d)}</a>
+          <a class="lt-btn" href={`${BASE}/drivers/${d.id}/`}>See {short(d)}’s full profile</a>
         </div>
       </section>
     ))}
