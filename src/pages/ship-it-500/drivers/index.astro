@@ -20,6 +20,11 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
         </button>
       ))}
     </div>
+    <div class="lt-selmini" data-mini>
+      {DRIVERS.map((d, i) => (
+        <button type="button" data-id={d.id} aria-label={`Show ${d.name}`} aria-pressed={i === 0 ? 'true' : 'false'} tabindex="-1" style={`--c:${d.color}`}><img src={img(d.id, 'neutral')} alt="" width="120" height="143" loading="lazy" /></button>
+      ))}
+    </div>
     <div class="lt-stages">
     {DRIVERS.map((d, i) => (
       <section class="lt-stagec" role="tabpanel" id={`p-${d.id}`} aria-labelledby={`t-${d.id}`} data-panel={d.id} style={`--c:${d.color}`}>
@@ -60,9 +65,12 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
       const show = (id: string, focus = false) => {
         tabs.forEach((t) => { const on = t.dataset.id === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); if (on && t.parentElement && t.parentElement.scrollWidth > t.parentElement.clientWidth) t.parentElement.scrollTo({ left: t.offsetLeft - t.parentElement.clientWidth / 2 + t.offsetWidth / 2 }); });
         panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+        minis.forEach((m) => m.setAttribute('aria-pressed', String(m.dataset.id === id)));
       };
       const stages = root.querySelector<HTMLElement>('.lt-stages');
       const strip = root.querySelector<HTMLElement>('.lt-sel__grid');
+      const mini = root.querySelector<HTMLElement>('[data-mini]');
+      const minis = mini ? [...mini.querySelectorAll<HTMLButtonElement>('button')] : [];
       stages?.classList.add('is-live');
       const head = document.querySelector<HTMLElement>('header');
       const setHdr = () => { if (head) document.documentElement.style.setProperty('--lt-hdr', `${head.offsetHeight}px`); };
@@ -70,12 +78,24 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
       addEventListener('resize', setHdr);
       const start = location.hash.slice(1);
       show(tabs.some((t) => t.dataset.id === start) ? start : tabs[0].dataset.id!);
+      // Show the slim bar once the big faces have scrolled up under the header, and hide it again past the racer cards
+      if (mini && strip && stages) {
+        const sync = () => {
+          const top = (document.querySelector('header')?.offsetHeight ?? 0);
+          const on = strip.getBoundingClientRect().bottom < top + 114 && stages.getBoundingClientRect().bottom > top + 120;
+          mini.classList.toggle('is-on', on);
+        };
+        addEventListener('scroll', sync, { passive: true });
+        addEventListener('resize', sync);
+        sync();
+        minis.forEach((m) => m.addEventListener('click', () => tabs.find((t) => t.dataset.id === m.dataset.id)?.click()));
+      }
       tabs.forEach((t, i) => {
         t.addEventListener('click', () => {
           show(t.dataset.id!);
           history.replaceState(null, '', `#${t.dataset.id}`);
           // On phones the row is pinned: bring the new racer's card back to its start if you had scrolled into the last one
-          if (stages && strip && getComputedStyle(strip).position === 'sticky' && stages.getBoundingClientRect().top < strip.getBoundingClientRect().bottom) stages.scrollIntoView({ block: 'start' });
+          if (stages && mini && mini.classList.contains('is-on') && stages.getBoundingClientRect().top < mini.getBoundingClientRect().bottom) stages.scrollIntoView({ block: 'start' });
         });
         t.addEventListener('keydown', (e) => {
           const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];

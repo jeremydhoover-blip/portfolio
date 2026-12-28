@@ -606,14 +606,16 @@ button.lt-pl__item:hover { background: var(--zebra); }
 /* Subtitle under a video box title: what the video is about, above the player */
 .lt-vid__sub { margin: -6px 0 4px; font-size: 16px; line-height: 1.5; color: #d6d8dc; }
 
-/* Drivers page on phones: the faces are one row you swipe sideways, pinned under the header, so the next racer is always one tap away */
+/* Drivers page on phones: all ten faces with names up top; once they scroll away, a slim bar of all ten faces (no names) pins under the header */
+.lt-selmini { display: none; }
 @media (max-width: 640px) {
   .lt-sel { padding-top: 14px; }
-  .lt-sel__grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; position: sticky; top: var(--lt-hdr, 63px); z-index: 5; background: var(--bg, #e8e9ec); margin: 0 calc(-1 * max(16px, 4vw)); padding: 8px max(16px, 4vw); scroll-padding: 0 max(16px, 4vw); }
-  .lt-sel__grid::-webkit-scrollbar { display: none; }
-  .lt-sel__tile { flex: 0 0 64px; }
-  .lt-sel__label { font-size: 12px; }
-  .lt-stages.is-live { margin-top: 10px; scroll-margin-top: calc(var(--lt-hdr, 63px) + 104px); }
+  .lt-selmini { position: fixed; left: 0; right: 0; top: var(--lt-hdr, 63px); z-index: 20; background: #e8e9ec; border-bottom: var(--rule); padding: 6px max(16px, 4vw); grid-template-columns: repeat(5, 44px); justify-content: space-between; gap: 6px 0; }
+  .lt-selmini.is-on { display: grid; }
+  .lt-selmini button { width: 44px; height: 44px; padding: 0; border: 3px solid var(--K); background: var(--c); overflow: hidden; cursor: pointer; }
+  .lt-selmini button[aria-pressed="true"] { box-shadow: inset 0 0 0 4px var(--Y); }
+  .lt-selmini img { display: block; width: 160%; max-width: none; height: auto; margin: -36% 0 0 -30%; }
+.lt-stages.is-live { margin-top: 10px; scroll-margin-top: calc(var(--lt-hdr, 63px) + 124px); }
   .lt-stagec__art { min-height: 190px; }
   .lt-stagec__car { max-height: 150px; bottom: 12px; }
   .lt-stagec__no { font-size: 46px; }
