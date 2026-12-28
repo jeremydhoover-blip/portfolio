@@ -1,7 +1,6 @@
 ---
 import ShipIt from '../../layouts/ShipIt.astro';
 import Ad from '../../components/shipit/Ad.astro';
-import FullScreen from '../../components/shipit/FullScreen.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import { ASSET, BASE, BY, INTERVIEWS, LEGS, img, isOut } from '../../data/shipit';
 // One player, one playlist (like a streaming site's "Up next" panel). Whatever you pick plays in the big player;
@@ -21,11 +20,9 @@ const outCount = aa.filter((x) => x.out).length;
       <section class="lt-stage__play" aria-labelledby="now-title">
         <video id="watch-player" controls playsinline preload="metadata" poster={trailer.poster} src={trailer.src} aria-label={trailer.title}></video>
         <div class="lt-now">
-          <span class="lt-now__lab">Now playing</span>
           <h2 id="now-title">{trailer.title}</h2>
           <p id="now-blurb">{trailer.blurb}</p>
           <div class="lt-now__acts">
-            <FullScreen target="watch-player" />
             <a id="now-link" class="lt-btn lt-btn--light" href="#" hidden>More</a>
           </div>
         </div>
