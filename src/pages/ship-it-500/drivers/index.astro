@@ -1,32 +1,81 @@
 ---
 import ShipIt from '../../../layouts/ShipIt.astro';
-import DriverTile from '../../../components/shipit/DriverTile.astro';
 import Ad from '../../../components/shipit/Ad.astro';
-import { ASSET, BASE, DRIVERS, STANDINGS } from '../../../data/shipit';
-const ranked = [...STANDINGS.map((s) => s.id), 'murk'];
+import { ASSET, BASE, DRIVERS, img, carNo } from '../../../data/shipit';
+import { VOICE } from '../../../data/shipit-voice';
+const SHORT: Record<string, string> = { pingpong: 'Ping & Pong', auto9: 'AUTO-9', murk: 'Murk', sue: 'Sue', pete: 'Pete' };
+const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
+const quote = (id: string) => (VOICE[id]?.catchphrase ?? [])[0]?.replace(/^\w+: /, '');
 ---
-<ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="Drivers | The Ship-It 500" description="Every racer in The Ship-It 500, with their car, role, season rank and points." section="drivers">
+<ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="Drivers | The Ship-It 500" description="Meet every racer in The Ship-It 500, and the car they drive." section="drivers">
   <div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Drivers</h1>
-    <p class="lt-lede">Nine racers and one villain, each powered by their worst work habit. You’ve worked with every one of them. Now you get to watch them race.</p>
+    <p class="lt-lede">Nine racers and one villain, each powered by their worst work habit. Pick a racer to meet them and their car.</p>
   </div>
-  <div class="lt-wrap lt-sec">
-    <h2 class="lt-sr">All ten racers, by season standing</h2>
-    <ul class="lt-grid">{ranked.map((id) => <li><DriverTile id={id} /></li>)}</ul>
+  <div class="lt-wrap lt-sec lt-sel" data-sel>
+    <h2 class="lt-sr">Choose a racer</h2>
+    <div class="lt-sel__grid" role="tablist" aria-label="Racers">
+      {DRIVERS.map((d, i) => (
+        <button class="lt-sel__tile" role="tab" id={`t-${d.id}`} aria-controls={`p-${d.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-id={d.id} style={`--c:${d.color}`}>
+          <span class="lt-sel__face"><img src={img(d.id, 'neutral')} alt="" width="120" height="143" /></span>
+          <span class="lt-sel__label">{short(d)}</span>
+        </button>
+      ))}
+    </div>
+    {DRIVERS.map((d, i) => (
+      <section class="lt-stagec" role="tabpanel" id={`p-${d.id}`} aria-labelledby={`t-${d.id}`} data-panel={d.id} style={`--c:${d.color}`}>
+        <div class="lt-stagec__art">
+          <span class="lt-stagec__no" aria-hidden="true">{carNo(d)}</span>
+          <img class="lt-stagec__who" src={img(d.id, 'smug')} alt="" width="300" height="358" loading={i ? 'lazy' : 'eager'} />
+          <img class="lt-stagec__car" src={img(d.id, 'car')} alt="" width="320" height="134" loading={i ? 'lazy' : 'eager'} />
+        </div>
+        <div class="lt-stagec__text">
+          <p class="lt-stagec__meta">#{carNo(d)} · {d.role}</p>
+          <h3 class="lt-stagec__name">{d.name}</h3>
+          <p class="lt-stagec__car-name">Drives {d.car}</p>
+          <p class="lt-stagec__bio">{d.bio}</p>
+          {quote(d.id) && <p class="lt-stagec__quote">“{quote(d.id)}”</p>}
+          <a class="lt-btn" href={`${BASE}/drivers/${d.id}/`}>Meet {short(d)}</a>
+        </div>
+      </section>
+    ))}
   </div>
   <div class="lt-wrap lt-sec">
     <h2 class="lt-h2 lt-alsoh">Also at the track</h2>
-    <ul class="lt-grid lt-grid--also">
-      <li><a class="lt-gr" href={`${BASE}/drivers/murk/`} style="--c:#f3efe4">
-        <span class="lt-gr__car lt-gr__car--pic"><img src={`${ASSET}/img/recurring.png`} alt="" width="120" height="131" loading="lazy" /></span>
-        <span class="lt-gr__name"><span class="lt-gr__first">Murk’s sidekick</span><b class="lt-gr__last">Recurring</b><span class="lt-gr__role">A smug little calendar with legs. It multiplies whenever someone says “let’s set up a follow-up.”</span></span>
+    <ul class="lt-also">
+      <li><a class="lt-alsoc" href={`${BASE}/drivers/murk/`}>
+        <img src={`${ASSET}/img/recurring.png`} alt="" width="88" height="96" loading="lazy" />
+        <span><b>Recurring</b><span>Murk’s sidekick, a smug little calendar with legs.</span></span>
       </a></li>
-      <li><a class="lt-gr" href={`${BASE}/announcer/`} style="--c:#2bb3a7">
-        <span class="lt-gr__car lt-gr__car--pic"><img src={`${ASSET}/img/announcer/triumph.png`} alt="" width="120" height="120" loading="lazy" /></span>
-        <span class="lt-gr__name"><span class="lt-gr__first">Every race, every interview</span><b class="lt-gr__last">The Announcer</b><span class="lt-gr__role">The voice of the Ship-It 500 and the host of Lap Tops All Access.</span></span>
+      <li><a class="lt-alsoc" href={`${BASE}/announcer/`}>
+        <img src={`${ASSET}/img/announcer/triumph.png`} alt="" width="88" height="88" loading="lazy" />
+        <span><b>The Announcer</b><span>The voice of every race, and the host of Lap Tops All Access.</span></span>
       </a></li>
     </ul>
   </div>
   <div class="lt-wrap lt-sec"><Ad line={0} kind="lead" /></div>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-sel]');
+    if (root) {
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+      const show = (id: string, focus = false) => {
+        tabs.forEach((t) => { const on = t.dataset.id === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+        panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+      };
+      const start = location.hash.slice(1);
+      show(tabs.some((t) => t.dataset.id === start) ? start : tabs[0].dataset.id!);
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => { show(t.dataset.id!); history.replaceState(null, '', `#${t.dataset.id}`); });
+        t.addEventListener('keydown', (e) => {
+          const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          const n = tabs[(i + step + tabs.length) % tabs.length];
+          show(n.dataset.id!, true);
+        });
+      });
+    }
+  </script>
 </ShipIt>

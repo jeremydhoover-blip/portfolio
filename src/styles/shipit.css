@@ -554,46 +554,49 @@ button.lt-pl__item:hover { background: var(--zebra); }
   button.lt-pl__item .lt-chip { display: none; }
 }
 
-/* Drivers page: an open starting-grid list, no boxes. Two columns of compact rows (place, car, name, points),
-   split by thin rules; the racer's color is a short stripe at the left of each row. */
-.lt-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
-.lt-grid > li { border-bottom: 1px solid #c9cbd1; }
-.lt-grid > li:nth-child(-n+2) { border-top: 3px solid var(--K); }
-.lt-gr { display: grid; grid-template-columns: 52px 150px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 4px 14px 0; color: var(--K); text-decoration: none; position: relative; height: 100%; box-sizing: border-box; }
-.lt-gr::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 5px; background: var(--c); }
-.lt-gr:hover, .lt-gr:focus-visible { background: rgba(255, 255, 255, .6); }
-.lt-gr:hover .lt-gr__last, .lt-gr:focus-visible .lt-gr__last { text-decoration: underline; }
-.lt-gr__pos { padding-left: 16px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 26px; line-height: 1; }
-.lt-gr__car { height: 64px; display: flex; align-items: flex-end; justify-content: center; }
-.lt-gr__car img { display: block; max-width: 100%; max-height: 64px; width: auto; height: auto; }
-.lt-gr__car--pic { height: 80px; }
-.lt-gr__car--pic img { max-height: 80px; }
-.lt-gr__name { display: grid; gap: 1px; min-width: 0; }
-.lt-gr__first { font-size: 14px; color: #45474d; }
-.lt-gr__last { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 26px; line-height: 1; }
-.lt-gr__role { font-size: 14px; color: #45474d; margin-top: 2px; }
-.lt-gr__pts { text-align: right; font-size: 13px; font-weight: 700; text-transform: uppercase; }
-.lt-gr__pts b { font-family: var(--cond); font-size: 28px; line-height: 1; margin-right: 3px; }
-.lt-gr__pts span { display: block; font-weight: 400; text-transform: none; color: #45474d; margin-top: 2px; }
+/* Drivers page: a racer select screen. Ten face tiles pick who's on stage; the stage shows the racer with their car,
+   full name, car name, bio and catchphrase. Without script every stage shows, one after another. */
+.lt-sel__grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+.lt-sel__tile { font: inherit; display: grid; gap: 6px; justify-items: center; padding: 0; background: none; border: 0; cursor: pointer; color: var(--K); }
+.lt-sel__face { display: block; width: 100%; aspect-ratio: 1; background: var(--c); border: var(--rule); overflow: hidden; }
+.lt-sel__face img { display: block; width: 160%; max-width: none; height: auto; margin: -36% 0 0 -30%; }
+.lt-sel__label { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 16px; line-height: 1.1; text-align: center; }
+.lt-sel__tile[aria-selected="true"] .lt-sel__face { box-shadow: inset 0 0 0 5px var(--Y); }
+.lt-sel__tile[aria-selected="true"] .lt-sel__label { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--Y); text-underline-offset: 4px; }
+.lt-sel__tile:hover .lt-sel__face { box-shadow: inset 0 0 0 3px var(--W); }
+.lt-sel__tile[aria-selected="true"]:hover .lt-sel__face { box-shadow: inset 0 0 0 5px var(--Y); }
+.lt-stagec { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 22px; border: var(--rule); background: var(--W); }
+.lt-stagec + .lt-stagec { margin-top: 18px; }
+.lt-stagec[hidden] { display: none; }
+.lt-stagec__art { position: relative; min-height: 420px; background: var(--c); border-right: var(--rule); overflow: hidden; }
+.lt-stagec__no { position: absolute; right: 14px; top: -24px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 300px; line-height: 1; color: transparent; -webkit-text-stroke: 4px rgba(20, 20, 20, .25); }
+.lt-stagec__who { position: absolute; left: 6%; bottom: 40px; width: 52%; max-width: 300px; height: auto; }
+.lt-stagec__car { position: absolute; right: 5%; bottom: 24px; width: 50%; max-width: 320px; max-height: 210px; object-fit: contain; object-position: bottom; }
+.lt-stagec__text { padding: 32px 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.lt-stagec__meta { margin: 0; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
+.lt-stagec__name { margin: 0; font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(38px, 4.4vw, 60px); line-height: .95; }
+.lt-stagec__car-name { margin: 0; font-size: 17px; font-weight: 700; }
+.lt-stagec__bio { margin: 4px 0 0; font-size: 17px; line-height: 1.55; max-width: 46ch; }
+.lt-stagec__quote { margin: 4px 0 8px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 24px; line-height: 1.15; }
 .lt-alsoh { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
-.lt-grid--also .lt-gr { grid-template-columns: 110px minmax(0, 1fr); padding-left: 8px; }
-.lt-grid--also .lt-gr::before { display: none; }
-/* narrower screens: one column; on phones the car sits under the name */
-@media (max-width: 1000px) {
-  .lt-grid { grid-template-columns: minmax(0, 1fr); }
-  .lt-grid > li:nth-child(2) { border-top: 0; }
+.lt-also { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.lt-alsoc { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; height: 100%; box-sizing: border-box; color: var(--K); text-decoration: none; }
+.lt-alsoc img { width: 88px; height: 88px; object-fit: contain; }
+.lt-alsoc b { display: block; font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: 24px; line-height: 1.05; margin-bottom: 4px; }
+.lt-alsoc:hover b { text-decoration: underline; }
+.lt-alsoc span span { display: block; line-height: 1.5; }
+@media (max-width: 900px) {
+  .lt-sel__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px 8px; }
+  .lt-stagec { grid-template-columns: minmax(0, 1fr); }
+  .lt-stagec__art { min-height: 300px; border-right: 0; border-bottom: var(--rule); }
+  .lt-stagec__no { font-size: 220px; }
+  .lt-stagec__who { width: 46%; bottom: 28px; }
+  .lt-stagec__car { width: 52%; bottom: 18px; max-height: 150px; }
+  .lt-stagec__text { padding: 22px 20px 24px; }
 }
 @media (max-width: 640px) {
-  .lt-gr { grid-template-columns: 36px 92px minmax(0, 1fr) auto; gap: 10px; padding: 10px 2px 10px 0; }
-  .lt-gr::before { top: 12px; bottom: 12px; width: 4px; }
-  .lt-gr__pos { padding-left: 10px; font-size: 18px; }
-  .lt-gr__car { height: 44px; }
-  .lt-gr__car img { max-height: 44px; }
-  .lt-gr__pts { font-size: 11px; }
-  .lt-gr__pts b { font-size: 22px; }
-  .lt-gr__first, .lt-gr__role { font-size: 13px; }
-  .lt-gr__last { font-size: 20px; }
-  .lt-grid--also .lt-gr { grid-template-columns: 72px minmax(0, 1fr); padding-left: 4px; }
-  .lt-grid--also .lt-gr__car--pic { height: 72px; }
-  .lt-grid--also .lt-gr__car--pic img { max-height: 72px; max-width: 72px; }
+  .lt-sel__label { font-size: 13px; }
+  .lt-also { grid-template-columns: minmax(0, 1fr); }
+  .lt-alsoc { grid-template-columns: 72px minmax(0, 1fr); }
+  .lt-alsoc img { width: 72px; height: 72px; }
 }
