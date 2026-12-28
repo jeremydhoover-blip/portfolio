@@ -2,10 +2,8 @@
 import ShipIt from '../../../layouts/ShipIt.astro';
 import Ad from '../../../components/shipit/Ad.astro';
 import { ASSET, BASE, DRIVERS, img, carNo } from '../../../data/shipit';
-import { VOICE } from '../../../data/shipit-voice';
 const SHORT: Record<string, string> = { pingpong: 'Ping & Pong', auto9: 'AUTO-9', murk: 'Murk', sue: 'Sue', pete: 'Pete' };
 const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
-const quote = (id: string) => (VOICE[id]?.catchphrase ?? [])[0]?.replace(/^\w+: /, '');
 ---
 <ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="Drivers | The Ship-It 500" description="Meet every racer in The Ship-It 500, and the car they drive." section="drivers">
   <div class="lt-wrap lt-pagehead">
@@ -27,15 +25,13 @@ const quote = (id: string) => (VOICE[id]?.catchphrase ?? [])[0]?.replace(/^\w+: 
       <section class="lt-stagec" role="tabpanel" id={`p-${d.id}`} aria-labelledby={`t-${d.id}`} data-panel={d.id} style={`--c:${d.color}`}>
         <div class="lt-stagec__art">
           <span class="lt-stagec__no" aria-hidden="true">{carNo(d)}</span>
-          <img class="lt-stagec__who" src={img(d.id, 'smug')} alt="" width="300" height="358" loading={i ? 'lazy' : 'eager'} />
+          <span class="lt-stagec__floor" aria-hidden="true"></span>
           <img class="lt-stagec__car" src={img(d.id, 'car')} alt="" width="320" height="134" loading={i ? 'lazy' : 'eager'} />
         </div>
         <div class="lt-stagec__text">
           <p class="lt-stagec__meta">#{carNo(d)} · {d.role}</p>
           <h3 class="lt-stagec__name">{d.name}</h3>
-          <p class="lt-stagec__car-name">Drives {d.car}</p>
           <p class="lt-stagec__bio">{d.bio}</p>
-          {quote(d.id) && <p class="lt-stagec__quote">“{quote(d.id)}”</p>}
           <a class="lt-btn" href={`${BASE}/drivers/${d.id}/`}>Meet {short(d)}</a>
         </div>
       </section>
