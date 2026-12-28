@@ -569,7 +569,7 @@ button.lt-pl__item:hover { background: var(--zebra); }
 .lt-stagec + .lt-stagec { margin-top: 18px; }
 .lt-stagec[hidden] { display: none; }
 .lt-stagec__art { position: relative; min-height: 400px; background: var(--c); border-right: var(--rule); overflow: hidden; }
-.lt-stagec__no { position: absolute; left: 22px; top: 14px; z-index: 2; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 84px; line-height: 1; color: transparent; -webkit-text-stroke: 3px rgba(20, 20, 20, .35); }
+.lt-stagec__no { position: absolute; left: 22px; top: 14px; z-index: 2; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 84px; line-height: 1; color: var(--K); }
 .lt-stagec__floor { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: rgba(20, 20, 20, .18); }
 .lt-stagec__car { position: absolute; left: 50%; bottom: 30px; width: 90%; max-width: 560px; max-height: 300px; object-fit: contain; object-position: bottom; transform: translateX(-50%); }
 .lt-stagec__text { padding: 32px 36px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }

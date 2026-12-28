@@ -24,12 +24,12 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
     {DRIVERS.map((d, i) => (
       <section class="lt-stagec" role="tabpanel" id={`p-${d.id}`} aria-labelledby={`t-${d.id}`} data-panel={d.id} style={`--c:${d.color}`}>
         <div class="lt-stagec__art">
-          <span class="lt-stagec__no" aria-hidden="true">{carNo(d)}</span>
+          <span class="lt-stagec__no">#{carNo(d)}</span>
           <span class="lt-stagec__floor" aria-hidden="true"></span>
           <img class="lt-stagec__car" src={img(d.id, 'car')} alt="" width="320" height="134" loading={i ? 'lazy' : 'eager'} />
         </div>
         <div class="lt-stagec__text">
-          <p class="lt-stagec__meta">#{carNo(d)} · {d.role}</p>
+          <p class="lt-stagec__meta">{d.role}</p>
           <h3 class="lt-stagec__name">{d.name}</h3>
           <p class="lt-stagec__bio">{d.bio}</p>
           <a class="lt-btn" href={`${BASE}/drivers/${d.id}/`}>Meet {short(d)}</a>
