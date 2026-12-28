@@ -2,7 +2,6 @@
 import ShipIt from '../../../../layouts/ShipIt.astro';
 import DriverHeader from '../../../../components/shipit/DriverHeader.astro';
 import Ad from '../../../../components/shipit/Ad.astro';
-import FullScreen from '../../../../components/shipit/FullScreen.astro';
 import { ASSET, BASE, BY, INTERVIEW_BY, DONE, isOut, DRIVERS, expressionsFor, SEASON, STANDINGS, img, legPts, mostLed, ord, type Driver, carNo } from '../../../../data/shipit';
 import { VOICE } from '../../../../data/shipit-voice';
 const TABS = { stats: 'Stats', results: 'Results', car: 'Car', design: 'Design system', 'all-access': 'All Access' } as const;
@@ -102,10 +101,10 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
     <div class="lt-grid2 lt-grid2--watch">
       <section class="lt-vid" aria-labelledby="h-deb">
         <h2 id="h-deb">All Access: {deb.title}</h2>
+        <p class="lt-vid__sub">{deb.blurb}</p>
         {isOut(deb) ? (
           <>
             <video id="allaccess-vid" controls playsinline preload="metadata" poster={`${ASSET}/video/all-access/${d.id}.jpg`} src={`${ASSET}/video/all-access/${d.id}.mp4`} aria-label={`Lap Tops All Access, interview with ${d.name}. Captions are part of the video.`}></video>
-            <FullScreen target="allaccess-vid" />
           </>
         ) : (
           <div class="lt-debsoon">
@@ -113,7 +112,6 @@ const cap = d.first === 'Ping and' ? 'The twins' : d.name;
             <p><b>Coming soon</b><br />Check back soon for the full interview.</p>
           </div>
         )}
-        <p class="lt-small">{deb.blurb}</p>
       </section>
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-deb-about">
