@@ -554,46 +554,46 @@ button.lt-pl__item:hover { background: var(--zebra); }
   button.lt-pl__item .lt-chip { display: none; }
 }
 
-/* Drivers page: an open starting-grid list, no boxes. Each racer is one row on the page ground: standing, face, name,
-   car and points, split by thin rules, with the racer's color only on the face disc and a short stripe. */
-.lt-grid { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--K); }
+/* Drivers page: an open starting-grid list, no boxes. Two columns of compact rows (place, car, name, points),
+   split by thin rules; the racer's color is a short stripe at the left of each row. */
+.lt-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
 .lt-grid > li { border-bottom: 1px solid #c9cbd1; }
-.lt-gr { display: grid; grid-template-columns: 64px 96px minmax(0, 1fr) minmax(0, 260px) 130px; align-items: center; gap: 20px; padding: 14px 8px 14px 0; color: var(--K); text-decoration: none; position: relative; }
-.lt-gr::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 5px; background: var(--c); }
+.lt-grid > li:nth-child(-n+2) { border-top: 3px solid var(--K); }
+.lt-gr { display: grid; grid-template-columns: 52px 150px minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 4px 14px 0; color: var(--K); text-decoration: none; position: relative; height: 100%; box-sizing: border-box; }
+.lt-gr::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 5px; background: var(--c); }
 .lt-gr:hover, .lt-gr:focus-visible { background: rgba(255, 255, 255, .6); }
 .lt-gr:hover .lt-gr__last, .lt-gr:focus-visible .lt-gr__last { text-decoration: underline; }
-.lt-gr__pos { padding-left: 18px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 30px; line-height: 1; }
-.lt-gr__face { width: 96px; height: 96px; border-radius: 50%; background: var(--c); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
-.lt-gr__face img { width: 112px; height: auto; margin-bottom: -18px; }
-.lt-gr__name { display: grid; gap: 2px; min-width: 0; }
-.lt-gr__first { font-size: 15px; color: #45474d; }
-.lt-gr__last { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 32px; line-height: 1; }
-.lt-gr__role { font-size: 15px; color: #45474d; margin-top: 2px; }
-.lt-gr__car { height: 96px; display: flex; align-items: flex-end; justify-content: flex-end; }
-.lt-gr__car img { display: block; max-width: 100%; max-height: 96px; width: auto; height: auto; }
-.lt-gr__pts { text-align: right; font-size: 14px; font-weight: 700; text-transform: uppercase; }
-.lt-gr__pts b { font-family: var(--cond); font-size: 34px; line-height: 1; margin-right: 4px; }
+.lt-gr__pos { padding-left: 16px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 26px; line-height: 1; }
+.lt-gr__car { height: 64px; display: flex; align-items: flex-end; justify-content: center; }
+.lt-gr__car img { display: block; max-width: 100%; max-height: 64px; width: auto; height: auto; }
+.lt-gr__car--pic { height: 80px; }
+.lt-gr__car--pic img { max-height: 80px; }
+.lt-gr__name { display: grid; gap: 1px; min-width: 0; }
+.lt-gr__first { font-size: 14px; color: #45474d; }
+.lt-gr__last { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 26px; line-height: 1; }
+.lt-gr__role { font-size: 14px; color: #45474d; margin-top: 2px; }
+.lt-gr__pts { text-align: right; font-size: 13px; font-weight: 700; text-transform: uppercase; }
+.lt-gr__pts b { font-family: var(--cond); font-size: 28px; line-height: 1; margin-right: 3px; }
 .lt-gr__pts span { display: block; font-weight: 400; text-transform: none; color: #45474d; margin-top: 2px; }
 .lt-alsoh { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
-.lt-grid--also { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); column-gap: 40px; border-top: 0; }
-.lt-grid--also > li { border-top: 3px solid var(--K); }
-.lt-grid--also .lt-gr { grid-template-columns: 96px minmax(0, 1fr); padding-left: 18px; height: 100%; }
+.lt-grid--also .lt-gr { grid-template-columns: 110px minmax(0, 1fr); padding-left: 8px; }
 .lt-grid--also .lt-gr::before { display: none; }
-.lt-grid--also .lt-gr__last { font-size: 26px; }
-/* phones: the car moves under the name, points stay on the right */
-@media (max-width: 760px) {
-  .lt-gr { grid-template-columns: 40px 64px minmax(0, 1fr) auto; grid-template-areas: "pos face name pts" "pos face car pts"; gap: 4px 12px; padding: 12px 4px 12px 0; }
+/* narrower screens: one column; on phones the car sits under the name */
+@media (max-width: 1000px) {
+  .lt-grid { grid-template-columns: minmax(0, 1fr); }
+  .lt-grid > li:nth-child(2) { border-top: 0; }
+}
+@media (max-width: 640px) {
+  .lt-gr { grid-template-columns: 36px 92px minmax(0, 1fr) auto; gap: 10px; padding: 10px 2px 10px 0; }
   .lt-gr::before { top: 12px; bottom: 12px; width: 4px; }
-  .lt-gr__pos { grid-area: pos; padding-left: 12px; font-size: 20px; }
-  .lt-gr__face { grid-area: face; width: 64px; height: 64px; }
-  .lt-gr__face img { width: 76px; margin-bottom: -12px; }
-  .lt-gr__name { grid-area: name; }
-  .lt-gr__car { grid-area: car; }
-  .lt-gr__car { height: 56px; justify-content: flex-start; }
-  .lt-gr__car img { max-height: 56px; max-width: 150px; }
-  .lt-gr__pts { grid-area: pts; font-size: 12px; }
-  .lt-gr__pts b { font-size: 24px; }
+  .lt-gr__pos { padding-left: 10px; font-size: 18px; }
+  .lt-gr__car { height: 44px; }
+  .lt-gr__car img { max-height: 44px; }
+  .lt-gr__pts { font-size: 11px; }
+  .lt-gr__pts b { font-size: 22px; }
   .lt-gr__first, .lt-gr__role { font-size: 13px; }
-  .lt-gr__last { font-size: 22px; }
-  .lt-grid--also .lt-gr { grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "face name"; padding-left: 4px; }
+  .lt-gr__last { font-size: 20px; }
+  .lt-grid--also .lt-gr { grid-template-columns: 72px minmax(0, 1fr); padding-left: 4px; }
+  .lt-grid--also .lt-gr__car--pic { height: 72px; }
+  .lt-grid--also .lt-gr__car--pic img { max-height: 72px; max-width: 72px; }
 }

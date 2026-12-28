@@ -8,8 +8,7 @@ const [first, last] = NAMES[d.id] ?? [d.first, d.last];
 ---
 <a class="lt-gr" href={`${BASE}/drivers/${id}/`} style={`--c:${d.color}`}>
   <span class="lt-gr__pos">{s ? `P${s.rank}` : 'NC'}</span>
-  <span class="lt-gr__face"><img src={img(id, 'neutral')} alt="" width="120" height="143" loading="lazy" /></span>
-  <span class="lt-gr__name"><span class="lt-gr__first">{first}</span><b class="lt-gr__last">{last}</b><span class="lt-gr__role">#{carNo(d)} · {d.role}</span></span>
   <span class="lt-gr__car"><img src={img(id, 'car')} alt="" width="240" height="100" loading="lazy" /></span>
+  <span class="lt-gr__name"><span class="lt-gr__first">{first}</span><b class="lt-gr__last">{last}</b><span class="lt-gr__role">#{carNo(d)} · {d.role}</span></span>
   <span class="lt-gr__pts">{s ? <><b>{s.pts}</b> pts<span>{s.rank === 1 ? 'Leader' : `${s.behind} behind`}</span></> : <><b>NC</b><span>Never finishes</span></>}</span>
 </a>
