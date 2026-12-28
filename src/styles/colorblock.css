@@ -1207,14 +1207,14 @@ html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y)
   html body.cb-home .pz .pz-film__len { right: 12px; bottom: 12px; font-size: 13px; padding: 5px 8px 4px; }
 }
 /* /film: title, film, how it was made */
-html body.pz-filmpage .pz.pz--film { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: 'h h h h h h h h h h h h' 'M M M M M M M M M M M M' 't t t t t t t t t t t t' 'c1 c1 c1 c1 c2 c2 c2 c2 c3 c3 c3 c3' 'c4 c4 c4 c5 c5 c5 c6 c6 c6 c7 c7 c7' 'c8 c8 c8 c8 c9 c9 c9 c9 c10 c10 c10 c10' 'w w w w w w w w w w w w'; }
+html body.pz-filmpage .pz.pz--film { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: 'h h h h h h h h h h h h' 'M M M M M M M M M M M M' 't t t t t t t t t t t t' 'c1 c1 c1 c1 c2 c2 c2 c2 c3 c3 c3 c3' 'c4 c4 c4 c5 c5 c5 c6 c6 c6 c7 c7 c7' 'c8 c8 c8 c8 c9 c9 c9 c9 c10 c10 c10 c10' 'w w w w w w w w w w w w' 'w1 w1 w1 w1 w1 w1 w2 w2 w2 w2 w2 w2' 'w3 w3 w3 w3 w3 w3 w4 w4 w4 w4 w4 w4' 'w5 w5 w5 w5 w5 w5 w5 w5 w5 w5 w5 w5'; }
 html body.pz-filmpage .pz .pc.pz-filmhead { padding: 70px 84px 56px; }
 html body.pz-filmpage .pz .pz-filmhead__kick { font: 700 15px var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
 html body.pz-filmpage .pz .pz-filmhead__h { font-size: 72px; line-height: 1; }
 html body.pz-filmpage .pz .pz-filmhead__p { font-size: 20px; line-height: 1.5; max-width: 680px; margin-top: 16px; }
 html body.pz-filmpage .pz .pc.pz-filmhow p { font-size: 18px; line-height: 1.6; max-width: 720px; margin-top: 14px; }
 @media (max-width: 900px) {
-  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 's1' 'c1' 'c2' 'c3' 'c4' 's2' 'c5' 'c6' 'c7' 'c8' 'c9' 'c10' 'w'; }
+  html body.pz-filmpage .pz.pz--film { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M' 't' 's1' 'c1' 'c2' 'c3' 'c4' 's2' 'c5' 'c6' 'c7' 'c8' 'c9' 'c10' 'w' 'w1' 'w2' 'w3' 'w4' 'w5'; }
   html body.pz-filmpage .pz .pz-filmhead__h { font-size: 44px; }
   html body.pz-filmpage .pz .pz-filmhead__p { font-size: 17px; }
 }
@@ -1291,3 +1291,13 @@ html body.pz-filmpage .pz .pz-char__about { font-size: 19px; line-height: 1.45; 
   html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c6"], html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c7"] { padding-left: 58px; padding-right: 50px; }
 }
 @media (min-width: 901px) { html body.pz-filmpage .pz .pc.pz-char[style="grid-area:c5"] { padding-right: 80px; } }
+/* /film How I made it (English): a block per step, with frames from the film */
+html body.pz-filmpage .pz .pz-how__p { font: 400 18px/1.5 var(--sans); margin: 16px 0 0 !important; max-width: 760px; }
+html body.pz-filmpage .pz .pz-how__h { font-size: 26px !important; line-height: 1.1 !important; margin: 0 !important; }
+html body.pz-filmpage .pz .pz-how__imgs { margin-top: 22px; display: grid; gap: 14px; }
+html body.pz-filmpage .pz .pz-how__img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid var(--K); box-shadow: 6px 6px 0 var(--K); }
+html body.pz-filmpage .pz .pz-how__cap { font: 400 15px/1.4 var(--sans); margin: 4px 0 0 !important; }
+html body.pz-filmpage .pz .pz-how__back { margin-top: 26px !important; }
+html body.pz-filmpage .pz .pz-how__btn { background: var(--K); color: #fff !important; }
+html body.pz-filmpage .pz .pc.pz-how[data-c="B"], html body.pz-filmpage .pz .pc.pz-how[data-c="R"] { color: #fff; }
+@media (min-width: 901px) { html body.pz-filmpage .pz .pz-how__imgs { grid-template-columns: 1fr 1fr; } html body.pz-filmpage .pz .pz-how__cap { grid-column: 1 / -1; } html body.pz-filmpage .pz .pz-how--one .pz-how__imgs { grid-template-columns: 1fr; } }
