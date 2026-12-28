@@ -508,9 +508,9 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
 
 /* Watch page: one player and an "Up next" playlist, like a streaming site, in the site's own boxes. */
 .lt-stage { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-.lt-stage__play { background: var(--K); color: var(--W); border: var(--rule); padding: 16px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; align-items: end; }
-.lt-stage__play video { width: 100%; aspect-ratio: 9 / 16; object-fit: contain; background: #000; display: block; }
-.lt-now { display: grid; gap: 10px; align-content: end; padding-bottom: 4px; }
+.lt-stage__play { background: var(--K); color: var(--W); border: var(--rule); padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; }
+.lt-stage__play video { width: 100%; aspect-ratio: 9 / 16; max-height: 640px; object-fit: contain; background: #000; display: block; }
+.lt-now { display: grid; gap: 8px; }
 .lt-now__lab { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--Y); }
 .lt-now h2 { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.02; }
 .lt-now p { line-height: 1.5; }
@@ -602,3 +602,6 @@ button.lt-pl__item:hover { background: var(--zebra); }
   .lt-alsoc { grid-template-columns: 72px minmax(0, 1fr); }
   .lt-alsoc img { width: 72px; height: 72px; }
 }
+
+/* Subtitle under a video box title: what the video is about, above the player */
+.lt-vid__sub { margin: -6px 0 4px; font-size: 16px; line-height: 1.5; color: #d6d8dc; }

@@ -2,7 +2,6 @@
 import ShipIt from '../../layouts/ShipIt.astro';
 import Standings from '../../components/shipit/Standings.astro';
 import Poll from '../../components/shipit/Poll.astro';
-import FullScreen from '../../components/shipit/FullScreen.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import Card from '../../components/shipit/Card.astro';
@@ -83,8 +82,8 @@ const deb = INTERVIEWS.filter(isOut)[0];
       <div class="lt-stack">
         <section class="lt-vid" aria-labelledby="h-watch">
           <h2 id="h-watch">Watch: Start Your Engines</h2>
+          <p class="lt-vid__sub">Meet all ten racers and their cars, so you know who to root for.</p>
           <video id="trailer-home" controls playsinline preload="none" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
-          <FullScreen target="trailer-home" />
           <a class="lt-btn lt-btn--y lt-fs" href={`${BASE}/watch/`}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>More videos</a>
         </section>
         {deb && (

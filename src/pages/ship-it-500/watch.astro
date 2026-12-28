@@ -16,7 +16,6 @@ const aa = INTERVIEWS.map((b) => { const d = BY[b.id]; const out = isOut(b); ret
   <div class="lt-wrap lt-sec">
     <div class="lt-stage">
       <section class="lt-stage__play" aria-labelledby="now-title">
-        <video id="watch-player" controls playsinline preload="metadata" poster={trailer.poster} src={trailer.src} aria-label={trailer.title}></video>
         <div class="lt-now">
           <h2 id="now-title">{trailer.title}</h2>
           <p id="now-blurb">{trailer.blurb}</p>
@@ -24,6 +23,7 @@ const aa = INTERVIEWS.map((b) => { const d = BY[b.id]; const out = isOut(b); ret
             <a id="now-link" class="lt-btn lt-btn--light" href="#" hidden>More</a>
           </div>
         </div>
+        <video id="watch-player" controls playsinline preload="metadata" poster={trailer.poster} src={trailer.src} aria-label={trailer.title}></video>
       </section>
       <section class="lt-upnext" id="h-allaccess" aria-labelledby="h-upnext">
         <div class="lt-upnext__head"><h2 id="h-upnext">All episodes</h2></div>
