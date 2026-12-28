@@ -109,11 +109,11 @@ export const VOICE: Record<string, Voice> = {
   murk: {
     personality: 'The Synergy Saboteur. A middle manager who stops the race with meetings.',
     talk: 'Flat, nasal and slow, like he’s reading a slide. Calendar words: quick sync, pre-read, per my last email.',
-    jokes: 'Meeting invites that run long. His sidekick Recurring answers with “Heh-heh-heh. Ding!”',
-    dos: ['Use the same meeting invite card every time he calls a meeting.', 'Every pivot needs a ridiculous reason.'],
+    jokes: 'Meeting invites that run long. His sidekick Recurring answers every one: a bright “Ding!” when Murk books a new meeting, and “Heh-heh-heh” when the meeting repeats.',
+    dos: ['Use the same meeting invite card every time he calls a meeting.', 'Every pivot needs a ridiculous reason.', 'Recurring only says “Ding!” the first time Murk creates a meeting, and only laughs “Heh-heh-heh” when it’s a recurring meeting. Both together means a new meeting that repeats.'],
     donts: ['Play him as a real villain. He’s annoying, not scary.'],
     trailer: ['Before we start the race… let’s schedule a pre-race sync.', 'Recurring: Heh-heh-heh. Ding!'],
     catchphrase: ['An hour, tops.', 'Recurring: Heh-heh-heh. Ding!'],
-    catchNote: 'Recurring’s ding books the next meeting.',
+    catchNote: 'Recurring’s laugh means it repeats, and the ding books it.',
   },
 };
