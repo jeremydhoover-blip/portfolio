@@ -6,8 +6,7 @@ import { FILM, filmBlock } from '../data/film.mjs';
 // Meet the town: each character with something they really say or show in the film (v35):
 // spoken lines from the film's line list, sign and title card text as it appears on screen.
 // Meet the town: picture, name and one line about each character (lines approved by Jeremy, Dec 26)
-// How I made it (English): steps and tools as confirmed against the live film (life-story-video/how-i-made-it/tools-check.md); intro and layout approved by Jeremy, Dec 28
-const he = Astro.url.pathname.startsWith('/he');
+// How I made it (English): steps and tools as confirmed against the live film (life-story-video/how-i-made-it/tools-check.md); intro and layout approved by Jeremy, Dec 28 (Hebrew in src/i18n/he-text.mjs)
 const HOW = [
   { h: 'Stills: Google’s Nano Banana', c: 'Y', p: 'Drew the town and its people as still pictures. The wide shot of Boulder at the start began as one of them. The earliest shots started from GPT Image and Gemini stills. The zoom from Earth uses NASA’s Blue Marble satellite images and terrain data from USGS (3DEP, GMTED2010, SRTM) and NOAA (ETOPO1).', imgs: [['wide-a', 'The wide shot of Boulder as a still picture'], ['wide-b', 'The same shot of Boulder in the finished film']], cap: 'The still, then the same shot in the film.' },
   { h: 'Animation: LTX-2 Fast and MiniMax H3 Max', c: 'R', p: 'LTX-2 Fast from Lightricks made most of the moving shots, like the walk into town and the title writer at his typewriter. MiniMax animated the walk past the shop signs, and its lip sync made the mayor talk.', imgs: [['walk', 'The man in the hoodie walking into town'], ['mayor', 'The mayor talking in his office']], cap: 'The walk into town (LTX-2 Fast) and the mayor (MiniMax lip sync).' },
@@ -67,18 +66,6 @@ const MSHAPE = {
         <p class="pz-char__about">{p.about}</p>
       </figure>
     ))}
-    {he ? (
-      <div class="pc pz-filmhow" data-c="B" data-keep="1" data-dshape="G:r150,-40 r-40,-40 r-40,b-40 r60,b-40|G:r120,-40 r-40,-40 r-40,b-40 r40,b-40" data-mshape={MSHAPE.how} style="grid-area:w">
-        <h2 class="pz-serif pz-it pz-h2">How I made it</h2>
-        <ul class="pz-stack">
-          <li><b>Stills</b> Google’s Nano Banana</li>
-          <li><b>Animation</b> Kling 2.5 Turbo, with MiniMax for lip sync</li>
-          <li><b>Voices</b> ElevenLabs, including a clone of my own voice</li>
-          <li><b>Editing, film look, and sound</b> Claude, with ffmpeg and Python</li>
-        </ul>
-        <p><a class="pz-btn pz-btn--y" href="/">Back to my work</a></p>
-      </div>
-    ) : (
       <Fragment>
         <div class="pc pz-filmhow" data-c="B" data-keep="1" data-panes="0" style="grid-area:w">
           <h2 class="pz-serif pz-it pz-h2">How I made it</h2>
@@ -96,6 +83,5 @@ const MSHAPE = {
           </div>
         ))}
       </Fragment>
-    )}
   </div>
 </Base>
