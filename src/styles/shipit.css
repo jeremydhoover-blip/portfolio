@@ -554,43 +554,43 @@ button.lt-pl__item:hover { background: var(--zebra); }
   button.lt-pl__item .lt-chip { display: none; }
 }
 
-/* Drivers page: a driver grid in the style of real series sites. Standing and points lead; the car number is a background mark. */
-.lt-dts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; align-items: start; }
-.lt-dt { display: flex; flex-direction: column; background: var(--W); border: var(--rule); text-decoration: none; color: var(--K); }
+/* Drivers page: a driver grid in the style of real series sites. One full-color card per racer: standing and points lead,
+   the car number is a background mark, and the name sits on the racer's own color (no white box). */
+.lt-dts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+.lt-dt { position: relative; display: flex; flex-direction: column; height: 100%; background: var(--band); color: var(--ink); border: var(--rule); text-decoration: none; overflow: hidden; }
 .lt-dt:hover .lt-dt__last, .lt-dt:focus-visible .lt-dt__last { text-decoration: underline; }
-.lt-dt__art { position: relative; height: 200px; background: var(--c); border-bottom: var(--rule); display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
-.lt-dt__no { position: absolute; right: 8px; top: -14px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 150px; line-height: 1; color: transparent; -webkit-text-stroke: 3px rgba(255, 255, 255, .55); }
-.lt-dt__pos { position: absolute; left: 0; top: 0; z-index: 2; background: var(--K); color: var(--Y); font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 26px; line-height: 1; padding: 8px 12px 8px 10px; }
-.lt-dt__art img { position: relative; height: 186px; width: auto; }
-.lt-dt__body { display: grid; gap: 2px; padding: 12px 14px 10px; }
-.lt-dt__first { font-size: 15px; color: var(--muted); }
+.lt-dt__art { position: relative; height: 190px; background: var(--c); display: flex; align-items: flex-end; justify-content: center; }
+.lt-dt__no { position: absolute; right: 6px; top: -10px; font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 150px; line-height: 1; color: transparent; -webkit-text-stroke: 3px rgba(20, 20, 20, .3); }
+.lt-dt__pos { position: absolute; left: 0; top: 0; z-index: 2; background: var(--K); color: var(--Y); font-family: var(--cond); font-style: italic; font-weight: 700; font-size: 24px; line-height: 1; padding: 8px 12px 8px 10px; }
+.lt-dt__art img { position: relative; height: 180px; width: auto; }
+.lt-dt__body { display: grid; gap: 2px; padding: 12px 14px 4px; flex: 1; }
+.lt-dt__first { font-size: 15px; }
 .lt-dt__last { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 28px; line-height: 1; }
-.lt-dt__role { font-size: 14px; color: var(--muted); margin-top: 4px; }
-.lt-dt__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-top: 2px solid var(--line); padding: 10px 14px; min-height: 48px; }
+.lt-dt__role { font-size: 14px; margin-top: 4px; }
+.lt-dt__foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 6px 14px 0; border-top: 2px solid currentColor; padding: 8px 0 12px; }
 .lt-dt__pts b { font-family: var(--cond); font-weight: 700; font-size: 28px; line-height: 1; }
 .lt-dt__pts { font-size: 14px; font-weight: 700; text-transform: uppercase; }
-.lt-dt__gap { font-size: 14px; color: var(--muted); }
+.lt-dt__gap { font-size: 14px; }
 .lt-alsoh { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3vw, 34px); margin-bottom: 14px; }
-.lt-also { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; align-items: start; }
-.lt-alsoc { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; align-items: center; background: var(--W); border: var(--rule); padding: 16px; text-decoration: none; color: var(--K); }
+.lt-also { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.lt-alsoc { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 18px; align-items: center; height: 100%; background: var(--W); border: var(--rule); padding: 16px; text-decoration: none; color: var(--K); }
 .lt-alsoc img { width: 110px; height: 110px; object-fit: contain; background: var(--c); border: var(--rule); }
 .lt-alsoc b { display: block; font-family: var(--cond); font-style: italic; text-transform: uppercase; font-size: 24px; line-height: 1.05; margin-bottom: 4px; }
 .lt-alsoc span span { display: block; line-height: 1.5; }
 .lt-alsoc .lt-alsoc__go { margin-top: 8px; font-weight: 700; text-decoration: underline; }
 /* phones: a standings-style list, so all ten fit in a couple of screens */
 @media (max-width: 640px) {
-  .lt-dts { grid-template-columns: minmax(0, 1fr); gap: 0; border: var(--rule); background: var(--W); }
-  .lt-dts li + li { border-top: 2px solid var(--line); }
-  .lt-dt { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; border: 0; }
-  .lt-dt__art { height: 88px; border-bottom: 0; border-right: var(--rule); }
+  .lt-dts { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .lt-dt { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; }
+  .lt-dt__art { height: 100%; min-height: 84px; }
   .lt-dt__no { display: none; }
   .lt-dt__pos { font-size: 16px; padding: 4px 6px; }
-  .lt-dt__art img { height: 82px; }
+  .lt-dt__art img { height: 80px; }
   .lt-dt__body { padding: 8px 10px; }
   .lt-dt__first { font-size: 13px; }
   .lt-dt__last { font-size: 22px; }
   .lt-dt__role { font-size: 13px; margin-top: 2px; }
-  .lt-dt__foot { flex-direction: column; align-items: flex-end; border-top: 0; padding: 8px 12px 8px 0; gap: 2px; }
+  .lt-dt__foot { flex-direction: column; align-items: flex-end; border-top: 0; margin: 0; padding: 8px 12px; gap: 2px; }
   .lt-dt__pts b { font-size: 22px; }
   .lt-dt__gap { font-size: 12px; }
   .lt-alsoc { grid-template-columns: 80px minmax(0, 1fr); gap: 14px; padding: 12px; }
