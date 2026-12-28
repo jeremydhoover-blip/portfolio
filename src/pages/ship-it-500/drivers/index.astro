@@ -7,8 +7,7 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
 ---
 <ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="Drivers | The Ship-It 500" description="Meet every racer in The Ship-It 500, and the car they drive." section="drivers">
   <div class="lt-wrap lt-pagehead">
-    <span class="lt-chip">Season 1</span>
-    <h1 class="lt-h1" style="margin-top:14px">Drivers</h1>
+    <h1 class="lt-h1">Drivers</h1>
     <p class="lt-lede">Nine racers and one villain, each powered by their worst work habit. Pick a racer to meet them and their car.</p>
   </div>
   <div class="lt-wrap lt-sec lt-sel" data-sel>
@@ -59,14 +58,25 @@ const short = (d: (typeof DRIVERS)[number]) => SHORT[d.id] ?? d.first;
       const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
       const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
       const show = (id: string, focus = false) => {
-        tabs.forEach((t) => { const on = t.dataset.id === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+        tabs.forEach((t) => { const on = t.dataset.id === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); if (on && t.parentElement && t.parentElement.scrollWidth > t.parentElement.clientWidth) t.parentElement.scrollTo({ left: t.offsetLeft - t.parentElement.clientWidth / 2 + t.offsetWidth / 2 }); });
         panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
       };
-      root.querySelector('.lt-stages')?.classList.add('is-live');
+      const stages = root.querySelector<HTMLElement>('.lt-stages');
+      const strip = root.querySelector<HTMLElement>('.lt-sel__grid');
+      stages?.classList.add('is-live');
+      const head = document.querySelector<HTMLElement>('header');
+      const setHdr = () => { if (head) document.documentElement.style.setProperty('--lt-hdr', `${head.offsetHeight}px`); };
+      setHdr();
+      addEventListener('resize', setHdr);
       const start = location.hash.slice(1);
       show(tabs.some((t) => t.dataset.id === start) ? start : tabs[0].dataset.id!);
       tabs.forEach((t, i) => {
-        t.addEventListener('click', () => { show(t.dataset.id!); history.replaceState(null, '', `#${t.dataset.id}`); });
+        t.addEventListener('click', () => {
+          show(t.dataset.id!);
+          history.replaceState(null, '', `#${t.dataset.id}`);
+          // On phones the row is pinned: bring the new racer's card back to its start if you had scrolled into the last one
+          if (stages && strip && getComputedStyle(strip).position === 'sticky' && stages.getBoundingClientRect().top < strip.getBoundingClientRect().bottom) stages.scrollIntoView({ block: 'start' });
+        });
         t.addEventListener('keydown', (e) => {
           const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
           if (!step) return;
