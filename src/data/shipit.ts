@@ -225,10 +225,10 @@ export type Interview = { id: string; title: string; blurb: string };
 // Listed in the order they're posted.
 export const INTERVIEWS: Interview[] = [
   { id: 'pete', title: 'Pete on the doors', blurb: 'His car has no way in. Pete has a few notes, and one very minimal ladder.' },
-  { id: 'clara', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show. Mind the wet floor.' },
+  { id: 'clara', title: 'Clara edits the show', blurb: 'Clara came to talk about her car. By the end, she’s edited the whole show.' },
   { id: 'murk', title: 'Murk and Recurring', blurb: 'Murk only needed five minutes. Then Recurring got involved.' },
   { id: 'auto9', title: 'AUTO-9 shows its garage', blurb: 'AUTO-9 gives a tour of its garage. It is very sure this is its garage.' },
-  { id: 'blaze', title: 'Blaze crashes the interview', blurb: 'Blaze crashes on the way in, and again on the way out. Every crash is a learning opportunity.' },
+  { id: 'blaze', title: 'Blaze crashes the interview', blurb: 'Blaze crashes on the way in, and again on the way out.' },
   { id: 'chad', title: 'Chad has an upgrade', blurb: 'Chad has a deal for the Announcer. All he wanted was a look at the car.' },
   { id: 'pat', title: 'Pat has a plan', blurb: 'Pat’s plan for the race fits on one sticky note. Then the roadmap comes out.' },
   { id: 'sue', title: 'Sue keeps it running', blurb: 'Sue built the Legacy Clunker, and only she knows what’s holding it together.' },
