@@ -11,13 +11,13 @@ const { title, description, section = '', share = 'home', shareAlt = 'The Ship-I
 // ?v= forces LinkedIn and other sites to fetch the card again after it changes. Bump it when the cards are re-rendered.
 const shareImg = `https://jeremyhoover.ai${ASSET}/share/${share}.jpg?v=3`;
 const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
-// The header keeps a short menu; the footer lists every section.
+// The garage is the home page, so the logo leads there and the menu doesn't list it. The header keeps a short menu; the footer lists every section.
 const all = [
-  ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`], ['garage', 'Garage', `${BASE}/`],
+  ['home', 'Home', `${BASE}/`], ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`],
   ['stats', 'Stats', `${BASE}/stats/`], ['news', 'News', `${BASE}/news/`],
   ['watch', 'Watch', `${BASE}/watch/`], ['announcer', 'The Announcer', `${BASE}/announcer/`], ['design', 'Design system', `${BASE}/design-system/`],
 ];
-const nav = all.filter(([k]) => ['standings', 'schedule', 'garage', 'news', 'watch'].includes(k));
+const nav = all.filter(([k]) => ['standings', 'schedule', 'news', 'watch'].includes(k));
 ---
 <!doctype html>
 <html lang="en">

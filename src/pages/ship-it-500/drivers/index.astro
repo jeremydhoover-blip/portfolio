@@ -1,9 +1,10 @@
 ---
-// The garage lives on the home page. This page keeps older links and the Drivers share card working.
+// The garage is the home page. This old address keeps its share card and sends visitors there.
 import ShipIt from '../../../layouts/ShipIt.astro';
 import Garage from '../../../components/shipit/Garage.astro';
 ---
-<ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="The Lap Tops Garage | The Ship-It 500" description="Step inside every racer’s garage in The Ship-It 500, and see the car they drive." section="garage">
+<ShipIt share="drivers" shareAlt="All ten Ship-It 500 racers" title="The Lap Tops Garage | The Ship-It 500" description="Step inside every racer’s garage in The Ship-It 500, and see the car they drive.">
+  <script is:inline>location.replace('/ship-it-500/' + (location.hash || '#garage'));</script>
   <div class="lt-wrap lt-pagehead lg-pagehead">
     <h1 class="lt-h1">Meet the drivers</h1>
     <p class="lt-lede">Every racer has a bay in the Lap Tops Garage, so you can see who they really are before you pick a favorite.</p>

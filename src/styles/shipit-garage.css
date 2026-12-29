@@ -193,7 +193,9 @@
 /* the home page around it */
 .lt-intro--garage { display: block; padding-block: 20px 16px; }
 .lt-intro--garage p { margin-top: 6px; }
-.lg-garage + .lg-dialog + .lt-wrap .lt-hero { padding-top: 28px; }
+.lt-first { padding-block: 28px clamp(28px, 4vw, 52px); }
+.lt-first + .lt-sec { padding-top: 0; }
+.lt-sec > .lt-hero { padding-block: 0; }
 @media (min-width: 901px) {
   .lt-split--even { align-items: stretch; }
   .lt-split--even > .lt-stack > :last-child { flex: 1; }
