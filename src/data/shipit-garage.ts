@@ -1,7 +1,9 @@
 // The Lap Tops Garage: where things stand in each racer's bay, and where the camera looks.
 // Units are the All Access garage kit's. A bay picture covers x -460 to 1600 and y 180 to 1880.
-import { ASSET, BY } from './shipit';
+import { ASSET, BASE, BY } from './shipit';
 export const GARAGE = `${ASSET}/garage`;
+// The break room TV, the only one that plays. When an episode comes out, point this at it and replace garage/latest.mp4 (silent, 480 x 330) and latest.jpg.
+export const LATEST = { show: 'Trailer', title: 'Season 1 trailer: Start Your Engines', blurb: 'Meet all ten racers and their cars, so you know who to root for.', src: `${ASSET}/video/trailer`, poster: `${ASSET}/video/poster.jpg`, page: `${BASE}/watch/` };
 export type Cam = [cx: number, cy: number, w: number];
 const CAR: Record<string, Cam> = { pat: [690, 1080, 760], sue: [540, 1250, 1000], pete: [540, 1390, 960], clara: [540, 1400, 800], chad: [545, 1310, 1090], pingpong: [540, 1190, 1090], stella: [560, 1230, 1060], blaze: [490, 1230, 800], auto9: [560, 1400, 860], murk: [540, 1330, 1080] };
 const WALL: Record<string, Cam> = { pat: [540, 770, 1080], sue: [540, 880, 900], pete: [540, 740, 1080], clara: [540, 740, 1080], chad: [540, 720, 1080], pingpong: [540, 1000, 1140], stella: [540, 770, 1080], blaze: [540, 770, 1080], auto9: [540, 800, 1080], murk: [540, 1000, 1080] };
