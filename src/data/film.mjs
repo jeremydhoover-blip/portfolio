@@ -4,7 +4,7 @@
 export const TRAILER = { src: '/film/the-silent-treatment-trailer-en.mp4', length: '1:18' };
 export const FILM = {
   title: 'The Silent Treatment',
-  src: '/film/the-silent-treatment-v9b-en.mp4',
+  src: '/film/the-silent-treatment-v10-en.mp4',
   poster: '/film/the-silent-treatment-poster.jpg',
   og: '/film/the-silent-treatment-og.jpg',
   posterPhone: '/film/the-silent-treatment-poster-phone.jpg',
