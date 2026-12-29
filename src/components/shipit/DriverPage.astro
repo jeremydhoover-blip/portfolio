@@ -42,7 +42,7 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
     <div class="lg-grid">
       <div class="lg-view"><div class="lg-stick">
         <div class="lg-head">
-          <a class="lg-back" href={`${BASE}/#garage`}>Back to the garage</a>
+          <a class="lg-btn lg-back" href={`${BASE}/#bay-${d.id}`}><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M9 1.5L2.5 8L9 14.5M3 8H18.5" fill="none" stroke="currentColor" stroke-width="3" /></svg>Back to garage</a>
           <div class="lg-name"><span class="lg-no" aria-hidden="true">{carNo(d)}</span><div><h1>{d.name}<span class="lt-sr">, car number {carNo(d)}</span></h1><p>{d.role}</p></div>
             <div class="lg-arrows">
               <a href={to(prev.id)} aria-label={`Previous driver, ${short(prev.id)}`}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>

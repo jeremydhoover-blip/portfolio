@@ -13,7 +13,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
     <div class="lg-roof" aria-hidden="true"><div class="lg-sign"><span>LAP TOPS GARAGE</span></div></div>
     <div class="lg-fac">
       {DRIVERS.map((d, i) => (
-        <div class="lg-cell">
+        <div class="lg-cell" id={`bay-${d.id}`}>
           <a class="lg-go" href={`${BASE}/drivers/${d.id}/`} data-go={d.id} aria-label={`Go to ${own(d.id)} garage`}></a>
           <Scene id={d.id} cam={WHOLE} ar={1.426} lazy={i > 5} />
         </div>
@@ -29,7 +29,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
   </div>
   {DRIVERS.map((d, i) => (
     <section class="lg-step" id={`garage-${d.id}`} aria-labelledby={`g-${d.id}`} hidden>
-      <a class="lg-back" href="#garage">Back to the whole garage</a>
+      <a class="lg-btn lg-back" href={`#bay-${d.id}`}><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M9 1.5L2.5 8L9 14.5M3 8H18.5" fill="none" stroke="currentColor" stroke-width="3" /></svg>Back to garage</a>
       <div class="lg-room" style={`--c:${d.id === 'auto9' ? '#5ce1ff' : d.color}`}>
         <Scene id={d.id} cam={FRONT} ar={1.378} lazy />
         <div class="lg-floor"><div class="lg-card">
@@ -59,10 +59,21 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
     steps.forEach((s) => { s.hidden = s !== on; });
     whole.hidden = !!on;
     fac.style.cssText = '';
-    if (on || was) root.scrollIntoView({ block: 'start', behavior: 'instant' });
-    if (on) on.querySelector<HTMLElement>('h3')!.focus({ preventScroll: true });
-    else if (was) root.querySelector<HTMLElement>(`[data-go="${was.id.slice(7)}"]`)?.focus({ preventScroll: true });
+    if (on) {
+      root.scrollIntoView({ block: 'start', behavior: 'instant' });
+      on.querySelector<HTMLElement>('h3')!.focus({ preventScroll: true });
+    } else if (was) {
+      // back out to the bay you were in
+      const go = root.querySelector<HTMLElement>(`[data-go="${was.id.slice(7)}"]`)!;
+      go.parentElement!.scrollIntoView({ block: 'center', behavior: 'instant' });
+      go.focus({ preventScroll: true });
+    }
   };
+  // the yellow highlight follows a mouse or the keyboard, never a finger
+  const touch = (on: boolean) => root.toggleAttribute('data-touch', on);
+  touch(matchMedia('(hover: none)').matches);
+  addEventListener('keydown', () => touch(false));
+  addEventListener('pointerdown', () => touch(true));
   addEventListener('hashchange', () => show());
   show(true);
   root.addEventListener('click', (e) => {
