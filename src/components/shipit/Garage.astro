@@ -1,0 +1,75 @@
+---
+// The Lap Tops Garage: every racer's bay in one building. Tap a bay to step inside, tap a TV to watch All Access.
+import Scene from './Scene.astro';
+import TvDialog from './TvDialog.astro';
+import { ASSET, BASE, BY, DRIVERS, INTERVIEW_BY, carNo, isOut } from '../../data/shipit';
+import { FRONT, GARAGE, WHOLE, own, short } from '../../data/shipit-garage';
+import '../../styles/shipit-garage.css';
+const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIVERS.length].id;
+---
+<div class="lt-wrap lg-garage" id="garage" data-garage>
+  <h2 class="lt-sr">The Lap Tops Garage</h2>
+  <div data-whole>
+    <div class="lg-roof" aria-hidden="true"><div class="lg-sign">LAP TOPS GARAGE</div></div>
+    <div class="lg-fac">
+      {DRIVERS.map((d, i) => (
+        <div class="lg-cell">
+          <a class="lg-go" href={`${BASE}/drivers/${d.id}/`} data-go={d.id} aria-label={`Go to ${own(d.id)} garage`}></a>
+          <Scene id={d.id} cam={WHOLE} ar={1.426} lazy={i > 5} />
+        </div>
+      ))}
+      <div class="lg-side lg-side--l"><img src={`${GARAGE}/vending.webp`} alt="A Synergy Cola machine next to a poster that says Drink more synergy" width="1000" height="701" loading="lazy" /></div>
+      <div class="lg-side lg-side--r"><img src={`${GARAGE}/closet.webp`} alt="The Pivot Closet, stuffed with leftover gear from the Pivot Race: a giant AI Vision windshield, an AI Turbo, boxes marked AI and More AI, and a lawn flamingo" width="1000" height="701" loading="lazy" /></div>
+    </div>
+    <div class="lg-ground"></div>
+  </div>
+  {DRIVERS.map((d, i) => (
+    <section class="lg-step" id={`garage-${d.id}`} aria-labelledby={`g-${d.id}`} hidden>
+      <a class="lg-back" href="#garage">Back to the whole garage</a>
+      <div class="lg-room" style={`--c:${d.id === 'auto9' ? '#5ce1ff' : d.color}`}>
+        <Scene id={d.id} cam={FRONT} ar={1.378} lazy />
+        <div class="lg-floor"><div class="lg-card">
+          <div class="lg-name"><span class="lg-no" aria-hidden="true">{carNo(d)}</span><div><h3 id={`g-${d.id}`} tabindex="-1">{d.name}</h3><p>{d.role}</p></div></div>
+          <p>{d.bio}</p>
+          <div class="lg-acts">
+            {INTERVIEW_BY[d.id] && isOut(INTERVIEW_BY[d.id]) && <a class="lg-btn" href={`${BASE}/drivers/${d.id}/all-access/`} data-tv={d.id} data-title={INTERVIEW_BY[d.id].title} data-blurb={INTERVIEW_BY[d.id].blurb} data-src={`${ASSET}/video/all-access/${d.id}`}>Watch All Access</a>}
+            <a class="lg-btn lg-btn--k" href={`${BASE}/drivers/${d.id}/`}>See full bio</a>
+          </div>
+        </div></div>
+      </div>
+      <div class="lg-next"><a href={`#garage-${near(i, -1)}`}><small>Previous bay</small>{short(near(i, -1))}</a><a href={`#garage-${near(i, 1)}`}><small>Next bay</small>{short(near(i, 1))}</a></div>
+    </section>
+  ))}
+</div>
+<TvDialog />
+<script>
+  const root = document.querySelector<HTMLElement>('[data-garage]')!;
+  const whole = root.querySelector<HTMLElement>('[data-whole]')!, fac = root.querySelector<HTMLElement>('.lg-fac')!;
+  const steps = [...root.querySelectorAll<HTMLElement>('.lg-step')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // The address says which bay you are in, so the back button and shared links work
+  const show = (first = false) => {
+    const on = steps.find((s) => `#${s.id}` === location.hash);
+    if (!on && first) return;
+    const was = steps.find((s) => !s.hidden);
+    steps.forEach((s) => { s.hidden = s !== on; });
+    whole.hidden = !!on;
+    fac.style.cssText = '';
+    if (on || was) root.scrollIntoView({ block: 'start', behavior: 'instant' });
+    if (on) on.querySelector<HTMLElement>('h3')!.focus({ preventScroll: true });
+    else if (was) root.querySelector<HTMLElement>(`[data-go="${was.id.slice(7)}"]`)?.focus({ preventScroll: true });
+  };
+  addEventListener('hashchange', () => show());
+  show(true);
+  root.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLElement>('[data-go]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const go = () => { location.hash = `garage-${a.dataset.go}`; };
+    if (still) return go();
+    // move the whole building until this bay fills the screen, then step inside
+    const f = fac.getBoundingClientRect(), c = a.parentElement!.getBoundingClientRect(), k = f.width / c.width;
+    fac.style.cssText = `z-index:5;transform:translate(${-(c.left - f.left) * k}px,${innerHeight / 2 - f.top - (c.top - f.top + c.height / 2) * k}px) scale(${k})`;
+    setTimeout(go, 480);
+  });
+</script>

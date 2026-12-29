@@ -1,0 +1,24 @@
+---
+// One racer's bay in the Lap Tops Garage, seen through a movable camera, with a 1990s TV that plays their All Access.
+import { ASSET, BASE, BY, INTERVIEW_BY, isOut } from '../../data/shipit';
+import { GARAGE, STAND, camCss, own, type Cam } from '../../data/shipit-garage';
+interface Props { id: string; cam: Cam; ar: number; figures?: boolean; lazy?: boolean }
+const { id, cam, ar, figures = true, lazy = false } = Astro.props;
+const d = BY[id], deb = INTERVIEW_BY[id], out = !!deb && isOut(deb);
+const s = id === 'pingpong' ? 0.9 : 0.97;
+const figs: [string, number][] = id === 'pingpong' ? [['ping', STAND[id]], ['pong', 1262]] : [[id, STAND[id]]];
+const load = lazy ? 'lazy' : 'eager';
+---
+<div class="lg-scene" data-scene={id} style={`aspect-ratio:${ar}`}>
+  <div class:list={['lg-world', { 'is-close': !figures }]} style={`transform:${camCss(cam, ar)}`}>
+    <img class="lg-bay" src={`${GARAGE}/bay_${id}.webp`} alt={`${d.name} in ${own(id)} garage bay, with ${d.car}`} width="2472" height="2040" loading={load} />
+    {figs.map(([f, x]) => <img class="lg-fig" src={`${GARAGE}/fig_${f}.webp`} alt="" width="630" height="1140" loading={load} style={`--x:${x};--y:1590;--s:${s}`} />)}
+    {id === 'murk' && <img class="lg-rec" src={`${GARAGE}/recurring.webp`} alt="" width="288" height="340" loading={load} />}
+    {out && (
+      <a class="lg-tv" href={`${BASE}/drivers/${id}/all-access/`} data-tv={id} data-title={deb.title} data-blurb={deb.blurb} data-src={`${ASSET}/video/all-access/${id}`} aria-label={`Watch ${own(id)} All Access`} tabindex={figures ? undefined : -1}>
+        <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster={`${GARAGE}/loop_${id}.jpg`} src={`${GARAGE}/loop_${id}.mp4`}></video>
+        <img src={`${GARAGE}/tv.webp`} alt="" width="800" height="1400" loading={load} />
+      </a>
+    )}
+  </div>
+</div>

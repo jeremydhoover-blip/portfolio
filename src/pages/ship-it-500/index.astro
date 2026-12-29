@@ -4,11 +4,11 @@ import Standings from '../../components/shipit/Standings.astro';
 import Poll from '../../components/shipit/Poll.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Pres from '../../components/shipit/Pres.astro';
-import Card from '../../components/shipit/Card.astro';
+import Garage from '../../components/shipit/Garage.astro';
 import Sign from '../../components/shipit/Sign.astro';
 import NewsCard from '../../components/shipit/NewsCard.astro';
 import Who from '../../components/shipit/Who.astro';
-import { BASE, ASSET, BY, LAST, NEXT, NEWS, SEASON, STANDINGS, DRIVERS, INTERVIEWS, isOut, img, legPts, mostLed, panel } from '../../data/shipit';
+import { BASE, ASSET, BY, LAST, NEXT, NEWS, SEASON, STANDINGS, INTERVIEWS, isOut, img, legPts, mostLed, panel } from '../../data/shipit';
 
 const lead = NEWS[0];
 const w = BY[lead.art[0]];
@@ -21,16 +21,15 @@ const leaders = [
 const crash = LAST.crash!;
 const deb = INTERVIEWS.filter(isOut)[0];
 ---
-<ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software." section="home">
+<ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software." section="garage">
   <div class="lt-wrap">
-    <div class="lt-intro">
+    <div class="lt-intro lt-intro--garage">
       <h1 class="lt-h1">The Ship-It 500</h1>
       <p>A cartoon race between the people who build software. If you’ve ever sat in a meeting about a meeting, you already know these racers.</p>
-      <div class="lt-intro__btns">
-        <a class="lt-btn" href={`${BASE}/watch/`}>Watch the trailer</a>
-        <a class="lt-btn lt-btn--light" href={`${BASE}/drivers/`}>Meet the racers</a>
-      </div>
     </div>
+  </div>
+  <Garage />
+  <div class="lt-wrap">
     <div class="lt-hero">
       <a class="lt-lead" href={`${BASE}/news/${lead.slug}/`} style={panel(w.color)}>
         <span class="lt-lead__txt">
@@ -60,7 +59,7 @@ const deb = INTERVIEWS.filter(isOut)[0];
   </div>
 
   <div class="lt-wrap lt-sec">
-    <div class="lt-grid2 lt-split">
+    <div class="lt-grid2 lt-split lt-split--even">
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-stand">
           <div class="lt-boxh"><h2 id="h-stand">Standings</h2><a href={`${BASE}/standings/`}>Full standings</a></div>
@@ -92,7 +91,7 @@ const deb = INTERVIEWS.filter(isOut)[0];
             <ul class="lt-deblist"><li><a href={`${BASE}/drivers/${deb.id}/all-access/`}><img src={img(deb.id, 'neutral')} alt="" width="56" height="56" loading="lazy" style={`--c:${BY[deb.id].color}`} /><span><b>{BY[deb.id].name}</b><span class="lt-small lt-muted">{deb.blurb}</span></span><span class="lt-chip">Watch</span></a></li></ul>
           </section>
         )}
-        <section class="lt-box" aria-labelledby="h-crash">
+        <section class="lt-box lt-crash" aria-labelledby="h-crash">
           <div class="lt-boxh"><h2 id="h-crash">Crash of the leg</h2></div>
           <div class="lt-boxb" style="display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center">
             <img src={img(crash[0], 'dizzy')} alt={`${BY[crash[0]].name}, seeing stars after a crash`} width="96" height="128" style={`background:${BY[crash[0]].color};border:3px solid #141414`} />
@@ -100,7 +99,6 @@ const deb = INTERVIEWS.filter(isOut)[0];
           </div>
           <div class="lt-boxb" style="padding-top:0"><Pres what="Crash of the leg" /></div>
         </section>
-        <Ad line={1} />
       </div>
     </div>
   </div>
@@ -119,14 +117,9 @@ const deb = INTERVIEWS.filter(isOut)[0];
     </div>
   </section>
 
-  <section class="lt-wrap lt-sec" aria-labelledby="h-grid">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px"><h2 id="h-grid" class="lt-h1" style="font-size:clamp(30px,4vw,44px)">The grid</h2><a class="lt-link" href={`${BASE}/drivers/`}>All drivers</a></div>
-    <div class="lt-rail">{DRIVERS.map((d) => <Card id={d.id} />)}</div>
-  </section>
-
   <section class="lt-wrap lt-sec" aria-labelledby="h-news">
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px"><h2 id="h-news" class="lt-h1" style="font-size:clamp(30px,4vw,44px)">Latest news</h2><a class="lt-link" href={`${BASE}/news/`}>All news</a></div>
     <div class="lt-newsgrid">{more.slice(0, 3).map((s) => <NewsCard s={s} />)}</div>
   </section>
-  <div class="lt-wrap lt-sec"><Ad kind="lead" line={2} /></div>
+  <div class="lt-wrap lt-sec"><Ad line={1} /></div>
 </ShipIt>
