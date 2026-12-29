@@ -1,0 +1,193 @@
+---
+// A racer's pages, deeper inside their garage bay. The camera looks at a different part of the bay in each section.
+import ShipIt from '../../layouts/ShipIt.astro';
+import Scene from './Scene.astro';
+import TvDialog from './TvDialog.astro';
+import DriverDesign from './DriverDesign.astro';
+import Poll from './Poll.astro';
+import Ad from './Ad.astro';
+import { ASSET, BASE, BY, DONE, DRIVERS, INTERVIEW_BY, NEWS, SEASON, STANDINGS, carNo, isOut, legPts, mostLed, ord, type Driver } from '../../data/shipit';
+import { VOICE } from '../../data/shipit-voice';
+import { CLOSETS } from '../../data/auto9-closets';
+import { CAR_COPY, GARAGE, camFor, own, short } from '../../data/shipit-garage';
+import '../../styles/shipit-garage.css';
+const TABS = [['', 'Bio'], ['stats', 'Stats'], ['results', 'Results'], ['car', 'Car'], ['design', 'Design']];
+interface Props { d: Driver; tab?: string }
+const { d, tab: asked = '' } = Astro.props;
+const watch = asked === 'all-access', tab = watch ? '' : asked;
+const label = watch ? 'All Access' : tab ? TABS.find(([k]) => k === tab)![1] : '';
+const s = SEASON[d.id], deb = INTERVIEW_BY[d.id];
+const at = DRIVERS.findIndex((x) => x.id === d.id);
+const prev = DRIVERS[(at + DRIVERS.length - 1) % DRIVERS.length], next = DRIVERS[(at + 1) % DRIVERS.length];
+const to = (id: string, t = tab) => `${BASE}/drivers/${id}/${t ? `${t}/` : ''}`;
+const rank = (k: 'pts' | 'led' | 'w' | 't5' | 'avg', low = false) => ord(STANDINGS.filter((x) => (low ? (x as any)[k] < (s as any)[k] : (x as any)[k] > (s as any)[k])).length + 1);
+const cp = VOICE[d.id]?.catchphrase;
+const facts = [['Car', d.car], ['Hometown', d.home], ['Crew chief', d.crew], ['Sponsor', d.sponsor], ...(cp ? [['Catchphrase', (d.id === 'pingpong' ? cp : cp.slice(0, 1)).map((l) => `“${l.replace(/^(Ping|Pong): /, '')}”`).join(' ')]] : [])];
+const stories = NEWS.filter((n) => n.drivers.includes(d.id)).slice(0, 3);
+// AUTO-9's Closets gives its All Access joke away, so it appears with that interview
+const closets = d.id === 'auto9' && !!deb && isOut(deb);
+const shape = (x: Driver) => `${x.silhouette}. ${CAR_COPY[x.id].shape}`;
+const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['rear', 'Rear', 'png', ''], ['top', 'From above', 'png', 'wide'], ['cockpit', 'Behind the wheel', 'jpg', 'wide']];
+---
+<ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name}${label ? `: ${label}` : ''} | The Ship-It 500`} description={label ? `${label} for ${d.name}, ${d.role}, in The Ship-It 500.` : `${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`}>
+  <div class="lg-page" data-autotv={watch ? '' : undefined}>
+    <nav class="lg-who" aria-labelledby="h-who">
+      <h2 id="h-who">Visit another driver</h2>
+      <ul>{DRIVERS.map((x) => (
+        <li><a href={to(x.id)} aria-current={x.id === d.id ? 'page' : undefined} style={`--c:${x.color}`} class:list={[{ 'is-two': x.id === 'pingpong' }]}>
+          <span class="lg-who__face">{(x.id === 'pingpong' ? ['ping', 'pong'] : [x.id]).map((f) => <img src={`${GARAGE}/face_${f}.webp`} alt="" width="134" height="200" />)}</span><b>{short(x.id)}</b>
+        </a></li>
+      ))}</ul>
+    </nav>
+    <div class="lg-grid">
+      <div class="lg-view"><div class="lg-stick">
+        <div class="lg-head">
+          <a class="lg-back" href={`${BASE}/#garage`}>Back to the garage</a>
+          <div class="lg-name"><span class="lg-no" aria-hidden="true">{carNo(d)}</span><div><h1>{d.name}<span class="lt-sr">, car number {carNo(d)}</span></h1><p>{d.role}</p></div>
+            <div class="lg-arrows">
+              <a href={to(prev.id)} aria-label={`Previous driver, ${short(prev.id)}`}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+              <a href={to(next.id)} aria-label={`Next driver, ${short(next.id)}`}><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="4"/></svg></a>
+            </div>
+          </div>
+        </div>
+        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} />
+        <script is:inline>
+          // Coming from another section of the same racer, glide the camera from where it was
+          (function () {
+            var w = document.querySelector('.lg-page .lg-world'), id = w.parentNode.dataset.scene, K = 'lt-garage-cam', was = null, now = w.style.transform;
+            try { was = JSON.parse(sessionStorage.getItem(K)); sessionStorage.setItem(K, JSON.stringify([id, now])); } catch (e) {}
+            if (!was || was[0] !== id || was[1] === now || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            w.style.transition = 'none'; w.style.transform = was[1]; w.getBoundingClientRect();
+            requestAnimationFrame(function () { w.style.transition = ''; w.style.transform = now; });
+          })();
+        </script>
+      </div></div>
+      <div class="lg-col">
+        <nav class="lg-tabs" id="tabs" aria-label={`${d.name} sections`}>{TABS.map(([k, l]) => <a href={`${to(d.id, k)}#tabs`} aria-current={k === tab ? 'page' : undefined}>{l}</a>)}</nav>
+        <div class="lg-panel">
+          {watch && deb && isOut(deb) && <noscript><p class="lg-box lg-box__p"><a class="lt-link" href={`${ASSET}/video/all-access/${d.id}.mp4`}>Watch All Access: {deb.title}</a></p></noscript>}
+
+          {tab === '' && (
+            <>
+              <section class="lt-box" aria-labelledby="h-bio">
+                <div class="lt-boxh"><h2 id="h-bio">Bio</h2></div>
+                <div class="lt-boxb lt-prose"><p>{d.bio}</p>
+                  {s && <p>{d.name} {d.id === 'pingpong' ? 'sit' : 'sits'} {ord(s.rank)} in the standings after Leg {DONE.length}, {s.behind ? `${s.behind} ${s.behind === 1 ? 'point' : 'points'} behind the leader` : 'leading the series'}, with {s.w} {s.w === 1 ? 'win' : 'wins'} and {s.led} laps led.</p>}
+                </div>
+              </section>
+              <section class="lt-box" aria-labelledby="h-facts">
+                <div class="lt-boxh"><h2 id="h-facts">Trackside facts</h2></div>
+                <dl class="lt-boxb lg-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              </section>
+              <section class="lt-box" aria-labelledby="h-go">
+                <div class="lt-boxh"><h2 id="h-go">What makes them go</h2></div>
+                <div class="lt-boxb lg-traits"><div><h3>Power</h3><p>{d.power}</p></div><div><h3>Fatal flaw</h3><p>{d.flaw}</p></div><div><h3>{d.sig.label}</h3><p>{d.sig.value} so far this season.</p></div></div>
+              </section>
+              <details class="lt-details"><summary>Season 1 arc, with spoilers</summary><p>{d.arc}</p></details>
+              {d.id === 'murk' && (
+                <section class="lt-box" aria-labelledby="h-side">
+                  <div class="lt-boxh"><h2 id="h-side">Sidekick: Recurring</h2></div>
+                  <div class="lt-boxb lg-side-kick"><img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs" width="100" height="110" /><p>A smug little calendar with legs. It wheezes “heh-heh-heh, ding” and multiplies whenever someone says “let’s set up a follow-up.”</p></div>
+                </section>
+              )}
+              {closets && (
+                <section class="lt-box lt-closets" aria-labelledby="h-closets">
+                  <div class="lt-boxh"><h2 id="h-closets">AUTO-9’s Closets</h2></div>
+                  <div class="lt-boxb"><p style="margin-bottom:20px">Two doors, two closets, zero cars. AUTO-9 explains what’s inside, with total confidence.</p>
+                  {CLOSETS.map((c) => (
+                    <div class="lt-closets__group">
+                      <h3 class="lt-closets__h" style={`--c:${c.color}`}>{c.title}</h3>
+                      <ul class="lt-closets__grid">{c.items.map((it) => (
+                        <li class="lt-closets__item">
+                          <img src={`${ASSET}/video/all-access/auto9-closet-${it.key}.png`} alt={it.alt} width="480" height="480" loading="lazy" />
+                          <div><h4>{it.name}</h4><p>“{it.line}”</p></div>
+                        </li>
+                      ))}</ul>
+                    </div>
+                  ))}</div>
+                </section>
+              )}
+              {stories.length > 0 && (
+                <section class="lt-box" aria-labelledby="h-news">
+                  <div class="lt-boxh"><h2 id="h-news">Latest news</h2><a href={`${BASE}/news/`}>All news</a></div>
+                  <ul class="lt-boxb lg-news">{stories.map((n) => <li><a href={`${BASE}/news/${n.slug}/`}>{n.title}</a></li>)}</ul>
+                </section>
+              )}
+              <Poll id="poll-driver" />
+              <Ad line={d.n} />
+            </>
+          )}
+
+          {tab === 'stats' && (
+            <>
+              {s ? (
+                <>
+                  <section class="lg-score" aria-labelledby="h-st">
+                    <h2 id="h-st">Season 1</h2>
+                    <dl class="lg-digits">{[['Points', s.pts, rank('pts')], ['Behind', s.behind || 'Leader', 'points'], ['Wins', s.w, rank('w')], ['Top 5', s.t5, rank('t5')], ['Laps led', s.led, rank('led')], ['Avg finish', s.avg.toFixed(1), rank('avg', true)], ['Best finish', ord(s.best), 'place'], ['Legs', s.legPts.length, 'started'], ['DNF', s.dnf, 'legs']].map(([k, v, r]) => <div><dt>{k}</dt><dd class:list={[{ 'is-word': v === 'Leader' }]}>{v}</dd><dd class="lg-digits__r">{/^\d/.test(String(r)) ? `${r} in field` : v === 'Leader' ? 'of the series' : r}</dd></div>)}</dl>
+                  </section>
+                  <section class="lg-score" aria-labelledby="h-field" style={`--c:${d.color}`}>
+                    <h2 id="h-field">Points against the field</h2>
+                    {STANDINGS.map((x) => <div class:list={['lg-bar', { 'is-me': x.id === d.id }]}><span>{BY[x.id].name}</span><span><i style={`width:${(x.pts / STANDINGS[0].pts) * 100}%`}></i></span><b>{x.pts}</b></div>)}
+                  </section>
+                </>
+              ) : (
+                <section class="lg-score" aria-labelledby="h-st"><h2 id="h-st">Not classified</h2><p>Murk starts every leg in the #00 van and has never finished one, so he has no classified results. He has called 47 meetings this season, set {DONE.length} traps, and every trap backfired.</p></section>
+              )}
+              <section class="lg-score" aria-labelledby="h-sig"><h2 id="h-sig">{d.sig.label}</h2><dl class="lg-digits lg-digits--one"><div><dt>This season</dt><dd>{d.sig.value}</dd></div></dl></section>
+              <Ad line={d.n + 1} />
+            </>
+          )}
+
+          {tab === 'results' && (
+            <section class="lg-clip" aria-labelledby="h-res"><div class="lg-paper">
+              <h2 id="h-res">{s ? 'Season 1 results' : 'Traps by leg'}</h2>
+              <ul>{DONE.map((l, i) => s
+                ? <li class="lg-leg"><b><a href={`${BASE}/results/leg-${l.n}/`}>Leg {l.n}: {l.title}</a></b><strong>{ord(s.fin[i])}</strong><span>{l.cp}</span><span>{legPts(l, d.id)} points, {l.led![d.id] || 0} laps led{mostLed(l) === d.id ? ' (the most, for 5 bonus points)' : ''}{l.dnf!.includes(d.id) ? ', did not finish' : ''}</span></li>
+                : <li class="lg-leg lg-leg--trap"><b><a href={`${BASE}/results/leg-${l.n}/`}>Leg {l.n}: {l.title}</a></b><span>{l.trap}</span></li>)}</ul>
+              <p class="lg-clip__more"><a class="lt-link" href={`${BASE}/schedule/`}>See the full schedule</a></p>
+            </div></section>
+          )}
+
+          {tab === 'car' && (
+            <>
+              <section class="lt-box" aria-labelledby="h-car">
+                <div class="lt-boxh lg-carh"><span class="lg-carno" aria-hidden="true">{carNo(d)}</span><h2 id="h-car"><span class="lt-sr">Number {carNo(d)}, </span>{d.car}</h2></div>
+                <div class="lt-boxb">
+                  <p class="lg-same"><span>{d.carDesc}</span>{DRIVERS.map((x) => <i aria-hidden="true" data-t={x.carDesc}></i>)}</p>
+                  <dl class="lg-pair">
+                    <div><dt>Shape</dt><dd><p class="lg-same"><span>{shape(d)}</span>{DRIVERS.map((x) => <i aria-hidden="true" data-t={shape(x)}></i>)}</p><img src={`${GARAGE}/sil_${d.id}.webp`} alt={`${d.car} as a black silhouette`} width="640" height="260" /></dd></div>
+                    <div><dt>Sponsor</dt><dd><p class="lg-same"><span>{CAR_COPY[d.id].sponsor}</span>{DRIVERS.map((x) => <i aria-hidden="true" data-t={CAR_COPY[x.id].sponsor}></i>)}</p><img src={`${GARAGE}/logo_${d.id}.webp`} alt={d.sponsor} width="640" height="260" /></dd></div>
+                  </dl>
+                </div>
+              </section>
+              <section class="lt-box" aria-labelledby="h-carviews">
+                <div class="lt-boxh"><h2 id="h-carviews">Every angle</h2></div>
+                <ul class="lt-boxb lg-views">{views.map(([k, l, ext, w]) => <li class={w ? 'is-wide' : undefined}><figure><img src={`${ASSET}/img/${d.id}_${k}.${ext}`} alt={`${d.car}, ${l.toLowerCase()}`} loading="lazy" /><figcaption>{l}</figcaption></figure></li>)}</ul>
+              </section>
+            </>
+          )}
+
+          {tab === 'design' && <DriverDesign d={d} />}
+        </div>
+      </div>
+    </div>
+  </div>
+  <TvDialog />
+  <script is:inline>
+    // Switching sections loads a new page. Keep the visitor where they were: #tabs brings the tab row into view
+    // (works without JavaScript), and this puts it back exactly where it sat on the page they left.
+    (function () {
+      var K = 'lt-tab-y';
+      document.querySelectorAll('.lg-tabs a').forEach(function (a) {
+        a.addEventListener('click', function () { try { sessionStorage.setItem(K, String(window.scrollY)); } catch (e) {} });
+      });
+      var y = null;
+      try { y = sessionStorage.getItem(K); sessionStorage.removeItem(K); } catch (e) {}
+      if (y !== null && location.hash === '#tabs') {
+        var go = function () { window.scrollTo(0, Math.min(+y, document.documentElement.scrollHeight)); };
+        go(); window.addEventListener('load', go, { once: true });
+      }
+    })();
+  </script>
+</ShipIt>

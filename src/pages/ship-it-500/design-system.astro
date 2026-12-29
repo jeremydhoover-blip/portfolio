@@ -1,5 +1,6 @@
 ---
 import ShipIt from '../../layouts/ShipIt.astro';
+import '../../styles/shipit-garage.css';
 import Card from '../../components/shipit/Card.astro';
 import Ad from '../../components/shipit/Ad.astro';
 import Sign from '../../components/shipit/Sign.astro';
@@ -269,7 +270,19 @@ const lines = ['Now with 40% more synergy.', 'Circle back to refreshment.', 'Zer
       <div class="lt-boxh"><h3>Garage props</h3><a href="/ship-it-500/img/garage-props.png">Open full size</a></div>
       <div class="lt-boxb"><img src="/ship-it-500/img/garage-props.png" alt="Garage props: a red Synergy Cola machine, a red tool cart, a blue tool cart, a stack of three tires, an orange cone and a blue drum." width="2520" height="960" loading="lazy" style="width:100%;height:auto" /></div>
     </div>
+    <div class="lg-parts">
+      <div class="lt-box"><div class="lt-boxh"><h3>The garage TV</h3></div><div class="lt-boxb is-tv"><img src="/ship-it-500/garage/tv.webp" alt="A boxy 1990s TV with rabbit-ear antennas and two dials, held up by a metal arm on the garage pillar" width="800" height="1400" loading="lazy" /></div></div>
+      <div class="lt-box"><div class="lt-boxh"><h3>The Synergy Cola corner</h3></div><div class="lt-boxb"><img src="/ship-it-500/garage/vending.webp" alt="A Synergy Cola machine and a blue tool cart under a red poster that says Drink more synergy, now with 40% more synergy" width="1000" height="701" loading="lazy" /></div></div>
+      <div class="lt-box"><div class="lt-boxh"><h3>The Pivot Closet</h3></div><div class="lt-boxb"><img src="/ship-it-500/garage/closet.webp" alt="Shelves of leftover gear from the Pivot Race: a giant AI Vision windshield, an AI-First sign, an AI Turbo, a laptop that says It’s Ping’s fault, skill cartridges, the committee’s three zeros, boxes marked AI and More AI, a rewritten merge sign, a lawn flamingo and a cone" width="1000" height="701" loading="lazy" /></div></div>
+    </div>
+    <div class="lt-box" id="sponsors" style="margin-top:16px;scroll-margin-top:96px">
+      <div class="lt-boxh"><h3>Sponsor logos</h3></div>
+      <ul class="lt-boxb lg-logos">{DRIVERS.map((d) => <li><img src={`/ship-it-500/garage/logo_${d.id}.webp`} alt={d.sponsor} width="640" height="260" loading="lazy" /><span>{d.name}</span></li>)}</ul>
+    </div>
     <ul class="lt-list" style="margin-top:16px">
+      <li><b>The TV:</b> it hangs on the right-hand pillar in every bay, at the same height, and never covers the racer, the car or the set. It plays that racer’s All Access.</li>
+      <li><b>Name signs:</b> black with yellow lettering, at the top of the back wall. Nothing goes under a bay.</li>
+      <li><b>Sponsors:</b> every racer has one made-up sponsor. Murk’s is still under review.</li>
       <li><b>Bays:</b> each racer’s bay carries their name sign, color stripe and car on a turntable. Sue, Stella, and Ping and Pong have a plain tool board until their own sets are made.</li>
       <li><b>Props:</b> the Synergy Cola machine, tool carts, tires, cones and drums are shared by every bay.</li>
     </ul>

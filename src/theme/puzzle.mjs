@@ -226,7 +226,8 @@ function draw(comp) {
       const [A, B] = cut(P, [(p.x0 + p.x1) / 2, mid], tilt), top = cen(A)[1] < cen(B)[1] ? A : B, bot = top === A ? B : A;
       all.push({ idx, q: top, c: 'C', img: pimg, mid: true });
       const [b1, b2] = cut(bot, [p.x0 + (p.x1 - p.x0) * (0.3 + r() * 0.4), (yb + p.y1) / 2], Math.PI / 2 + (r() - 0.5) * 0.9);
-      (b1.length > 2 && b2.length > 2 ? [b1, b2] : [bot]).forEach((q) => all.push({ idx, q, c: null, fam: ['B', 'R', 'Y', 'G'] }));
+      // the switch strip under the picture is one plain dark band
+      if (p.el.querySelector('.pz-tg')) all.push({ idx, q: bot, c: 'K' }); else (b1.length > 2 && b2.length > 2 ? [b1, b2] : [bot]).forEach((q) => all.push({ idx, q, c: null, fam: ['B', 'R', 'Y', 'G'] }));
     } else if (pimg) all.push({ idx, q: P, c: 'C', img: pimg, mid: true });
     else if (zs.length) zoneSplit(P, zs, boxes).forEach(([q, z]) => { const zp = z && (z.el.dataset.panes || (innerWidth <= 900 && z.el.dataset.mpanes));
       if (!zp) return all.push({ idx, q, c: z ? z.c : p.el.dataset.c, img: z && z.el.dataset.img });
@@ -329,6 +330,13 @@ document.querySelectorAll('.pz-agent').forEach((u) => {
 // the film: a click or tap anywhere on the poster plays it right there, with sound; full screen is in the player's own controls
 document.querySelectorAll('[data-film]').forEach((box) => {
   const v = box.querySelector('video'), play = box.querySelector('.pz-film__play');
+  // the switch: same player, same size; picking the other version stops this one and, if the player is on, starts the other from the top
+  document.querySelectorAll('.pz-tg__b').forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    document.querySelectorAll('.pz-tg__b').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const on = box.classList.contains('is-on'); v.pause(); v.src = b.dataset.src; v.load();
+    play.setAttribute('aria-label', play.getAttribute('aria-label').replace(/\(\d+:\d+\)/, '(' + b.dataset.len + ')'));
+    if (on) v.play().catch(() => {}); }));
   play.addEventListener('click', () => { box.classList.add('is-on'); box.closest('.pz').classList.add('pz--filmon'); v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
 });
 })();`;
