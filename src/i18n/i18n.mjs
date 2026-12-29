@@ -8,6 +8,8 @@ import { HE } from './he-text.mjs';
 // English paths that have a Hebrew version. Anything else (case studies, company pages) stays English only.
 export const HE_PAGES = ['/', '/film', '/about'];
 export const HE_FILM = '/film/the-silent-treatment-v9b-he.mp4';
+// the trailer with Hebrew subtitles; empty until it's ready, and then the Hebrew pages show the full film only, with no Trailer / Full film switch
+export const HE_TRAILER = '';
 const TITLES = {
   '/': 'ג׳רמי הובר | מעצב תוכן בכיר ל-AI ולכלים למפתחים',
   '/film': 'טיפול בשתיקה | סרט קצר מאת ג׳רמי הובר',
@@ -105,8 +107,10 @@ export function i18n(document, pathname) {
   });
 
   // the film plays the copy with Hebrew subtitles
+  if (!HE_TRAILER) document.querySelectorAll('.pz-tg').forEach((t) => t.remove());
   document.querySelectorAll('.pz-tg__b[data-v="full"]').forEach((b) => b.setAttribute('data-src', HE_FILM));
-  document.querySelectorAll('video.pz-film__v').forEach((v) => { if (!document.querySelector('.pz-tg__b[data-v="trailer"][aria-pressed="true"]')) v.setAttribute('src', HE_FILM); v.setAttribute('aria-label', 'טיפול בשתיקה, סרט קצר מאת ג׳רמי הובר'); });
+  document.querySelectorAll('.pz-tg__b[data-v="trailer"]').forEach((b) => b.setAttribute('data-src', HE_TRAILER));
+  document.querySelectorAll('video.pz-film__v').forEach((v) => { v.setAttribute('src', document.querySelector('.pz-tg__b[data-v="trailer"][aria-pressed="true"]') ? HE_TRAILER : HE_FILM); v.setAttribute('aria-label', 'טיפול בשתיקה, סרט קצר מאת ג׳רמי הובר'); });
   document.querySelectorAll('.pz-film__play').forEach((b) => b.setAttribute('aria-label', 'הפעלת הסרט טיפול בשתיקה'));
   document.querySelectorAll('[data-pz-copy]').forEach((b) => b.setAttribute('aria-label', 'העתקת הפרומפט לסוכן ה-AI שלכם'));
 
