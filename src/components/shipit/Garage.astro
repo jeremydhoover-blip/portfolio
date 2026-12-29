@@ -3,14 +3,14 @@
 import Scene from './Scene.astro';
 import TvDialog from './TvDialog.astro';
 import { ASSET, BASE, BY, DRIVERS, INTERVIEW_BY, carNo, isOut } from '../../data/shipit';
-import { FRONT, GARAGE, WHOLE, own, short } from '../../data/shipit-garage';
+import { FRONT, GARAGE, LATEST, WHOLE, camCss, own, short } from '../../data/shipit-garage';
 import '../../styles/shipit-garage.css';
 const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIVERS.length].id;
 ---
 <div class="lt-wrap lg-garage" id="garage" data-garage>
   <h2 class="lt-sr">The Lap Tops Garage</h2>
   <div data-whole>
-    <div class="lg-roof" aria-hidden="true"><div class="lg-sign">LAP TOPS GARAGE</div></div>
+    <div class="lg-roof" aria-hidden="true"><div class="lg-sign"><span>LAP TOPS GARAGE</span></div></div>
     <div class="lg-fac">
       {DRIVERS.map((d, i) => (
         <div class="lg-cell">
@@ -18,10 +18,14 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
           <Scene id={d.id} cam={WHOLE} ar={1.426} lazy={i > 5} />
         </div>
       ))}
-      <div class="lg-side lg-side--l"><img src={`${GARAGE}/vending.webp`} alt="The break room: a Synergy Cola machine, a poster that says Drink more synergy, and a table with one chair" width="1000" height="701" loading="lazy" /></div>
+      <div class="lg-side lg-side--l">
+        <div class="lg-scene" style="aspect-ratio:1.426"><img src={`${GARAGE}/breakroom.webp`} alt="The break room: a Synergy Cola machine, a poster that says Drink more synergy, and a table with one chair" width="1000" height="701" loading="lazy" /><div class="lg-world" style={`transform:${camCss(WHOLE, 1.426)}`}><a class="lg-tv" href={LATEST.page} data-tv="latest" data-show={LATEST.show} data-title={LATEST.title} data-blurb={LATEST.blurb} data-src={LATEST.src} data-poster={LATEST.poster} aria-label={`Watch the ${LATEST.title}`}>
+          <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster={`${GARAGE}/latest.jpg`} src={`${GARAGE}/latest.mp4`}></video>
+          <img src={`${GARAGE}/tv.webp`} alt="" width="800" height="1400" loading="lazy" />
+        </a></div></div>
+      </div>
       <div class="lg-side lg-side--r"><img src={`${GARAGE}/closet.webp`} alt="The AI Projects closet: a giant AI Vision windshield leaning on shelves with an AI Turbo, a laptop that blames Ping, the committee’s three zeros and boxes marked AI and More AI, next to a blue drawer cart with a small box of skills" width="1000" height="701" loading="lazy" /></div>
     </div>
-    <div class="lg-ground"></div>
   </div>
   {DRIVERS.map((d, i) => (
     <section class="lg-step" id={`garage-${d.id}`} aria-labelledby={`g-${d.id}`} hidden>
@@ -32,7 +36,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
           <div class="lg-name"><span class="lg-no" aria-hidden="true">{carNo(d)}</span><div><h3 id={`g-${d.id}`} tabindex="-1">{d.name}</h3><p>{d.role}</p></div></div>
           <p>{d.bio}</p>
           <div class="lg-acts">
-            {INTERVIEW_BY[d.id] && isOut(INTERVIEW_BY[d.id]) && <a class="lg-btn" href={`${BASE}/drivers/${d.id}/all-access/`} data-tv={d.id} data-title={INTERVIEW_BY[d.id].title} data-blurb={INTERVIEW_BY[d.id].blurb} data-src={`${ASSET}/video/all-access/${d.id}`}>Watch All Access</a>}
+            {INTERVIEW_BY[d.id] && isOut(INTERVIEW_BY[d.id]) && <a class="lg-btn" href={`${BASE}/drivers/${d.id}/all-access/`} data-tv={d.id} data-show={short(d.id)} data-title={`All Access: ${INTERVIEW_BY[d.id].title}`} data-blurb={INTERVIEW_BY[d.id].blurb} data-src={`${ASSET}/video/all-access/${d.id}`}>Watch All Access</a>}
             <a class="lg-btn lg-btn--k" href={`${BASE}/drivers/${d.id}/`}>See full bio</a>
           </div>
         </div></div>

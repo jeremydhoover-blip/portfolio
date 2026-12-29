@@ -1,17 +1,17 @@
 ---
-// The garage TV, up close. Every [data-tv] link opens here; without scripts it goes to the racer's All Access page.
+// The garage TV, up close. Every [data-tv] link opens here; without scripts it goes to the page with the same video.
 ---
 <dialog class="lg-dialog" data-tvset aria-labelledby="tv-title">
   <div class="lg-big">
     <div class="lg-big__t"><h2 id="tv-title">Lap Tops All Access</h2><button class="lg-big__x" type="button">Close</button><p></p></div>
-    <div class="lg-set"><video controls playsinline preload="none"></video><i class="lg-set__vcr"></i><i class="lg-set__k"></i><i class="lg-set__k"></i><i class="lg-set__led"></i></div>
+    <div class="lg-set"><video controls playsinline preload="none"></video><div class="lg-vcr" aria-hidden="true"><b class="lg-show"></b><span class="lg-power">On</span></div></div>
   </div>
 </dialog>
 <script>
   const dlg = document.querySelector<HTMLDialogElement>('[data-tvset]')!;
   const vid = dlg.querySelector('video')!;
   const clips = [...document.querySelectorAll<HTMLVideoElement>('.lg-tv video')];
-  // Silent clips play on the TVs you can see, unless the visitor asked their device for less motion
+  // The break room TV plays silently while you can see it, unless the visitor asked their device for less motion
   const seen = new Set<HTMLVideoElement>();
   const roll = () => clips.forEach((v) => { if (seen.has(v) && !dlg.open) { v.muted = true; v.play().catch(() => {}); } else v.pause(); });
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -19,11 +19,12 @@
     clips.forEach((v) => io.observe(v));
   }
   const play = (a: HTMLElement) => {
-    dlg.querySelector('h2')!.textContent = `All Access: ${a.dataset.title}`;
+    dlg.querySelector('h2')!.textContent = a.dataset.title!;
+    dlg.querySelector('.lg-show')!.textContent = a.dataset.show!.replace('&', 'and');
     dlg.querySelector('p')!.textContent = a.dataset.blurb!;
-    vid.poster = `${a.dataset.src}.jpg`;
+    vid.poster = a.dataset.poster ?? `${a.dataset.src}.jpg`;
     vid.src = `${a.dataset.src}.mp4`;
-    vid.setAttribute('aria-label', `Lap Tops All Access: ${a.dataset.title}. Captions are part of the video.`);
+    vid.setAttribute('aria-label', `${a.dataset.title}. Captions are part of the video.`);
     dlg.showModal();
     roll();
     vid.play().catch(() => {});
