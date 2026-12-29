@@ -20,7 +20,7 @@ export const HE = {
   "Read case study ↗": "לקייס סטאדי ↖",
   "↗": "↖",
   "My short film": "הסרט הקצר שלי",
-  "The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.": "סיפורו של אדם רגיל בעיירה רגילה לכאורה, שבה כולם יודעים מה המילה הבאה. הם מנומסים, הם בטוחים בעצמם, והם יכולים להמשיך ככה כל היום. יש רק בעיה אחת: אף אחד לא יודע מה הוא אומר.",
+  "The story of a seemingly ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re as polite as they are confident and could go on all day. The only problem is, nobody knows what they’re saying.": "סיפורו של אדם רגיל לכאורה בעיירה רגילה לכאורה, שבה כולם יודעים מה המילה הבאה. הם מנומסים באותה מידה שהם בטוחים בעצמם, ויכולים להמשיך כל היום. הבעיה היחידה היא שאף אחד לא יודע מה הוא אומר.",
   "See the film page ↗": "לעמוד הסרט ↖",
   "Give this to": "תנו את זה",
   "your AI agent": "לסוכן ה-AI שלכם",
