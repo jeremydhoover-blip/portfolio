@@ -26,10 +26,8 @@
 .lg-roof { position: relative; z-index: 2; display: flex; justify-content: center; }
 .lg-roof::before { content: ''; position: absolute; inset: auto 0 0; height: calc(var(--u) * 24); box-sizing: border-box; border: 4px solid var(--INK); border-bottom: 0; background: #c8452f; }
 .lg-roof::after { content: ''; position: absolute; inset: auto -6px calc(var(--u) * 15); height: calc(var(--u) * 8 + 4px); box-sizing: border-box; border: 4px solid var(--INK); background: #e2dfd8; }
-.lg-sign { position: relative; margin-bottom: calc(var(--u) * 35); border: 4px solid var(--INK); border-radius: calc(var(--u) * 6); padding: calc(var(--u) * 4); background: #c8452f; }
-.lg-sign::before, .lg-sign::after { content: ''; position: absolute; top: 100%; left: 14%; width: calc(var(--u) * 9); height: calc(var(--u) * 14); box-sizing: border-box; border: solid var(--INK); border-width: 4px 3px 0; background: #8f8a86; }
-.lg-sign::after { left: auto; right: 14%; }
-.lg-sign span { display: block; border: 3px solid var(--INK); border-radius: calc(var(--u) * 3); padding: calc(var(--u) * 6) calc(var(--u) * 12); background: var(--sun); font: 400 calc(var(--u) * 18)/1 Bungee, var(--cond); color: var(--INK); white-space: nowrap; }
+.lg-sign { position: relative; width: calc(var(--u) * 284); margin-bottom: calc(var(--u) * 21); font-family: Bungee, var(--cond); }
+.lg-sign > svg { display: block; width: 100%; height: auto; }
 .lg-fac { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--u) * 6); padding: 0 calc(var(--u) * 6); background: #8f8a86; border: solid var(--INK); border-width: 4px 4px 0; transform-origin: 0 0; transition: transform .5s cubic-bezier(.5, 0, .6, 1); }
 .lg-cell, .lg-side { position: relative; border: solid var(--INK); border-width: 0 3px; padding: var(--door) calc(var(--u) * 5.5) var(--slab); }
 /* the rolled-up door: the box it rolls into, the last slats, a dark rubber edge and a grip. It runs in a track down each side */
