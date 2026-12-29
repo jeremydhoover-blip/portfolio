@@ -1311,3 +1311,5 @@ html body.cb-home .pz .pz-film__play .pz-film__big { opacity: 1 !important; tran
   html body .pz > .pc.pz-film .pz-tg { margin: 0 8px 10px; }
 }
 @media (min-width: 901px) { html body.cb-home .pz .pz-film__big { left: 51%; width: 96px; height: 96px; } html body.cb-home .pz .pz-film__big svg { width: 48px; height: 48px; margin-left: 7px; } }
+/* trailer share pages (/film/trailer): the title piece, then the player */
+html body.pz-filmpage .pz.pz--trailer { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'h' 'M'; }
