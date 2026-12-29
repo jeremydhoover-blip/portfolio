@@ -10,7 +10,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
 <div class="lt-wrap lg-garage" id="garage" data-garage>
   <h2 class="lt-sr">The Lap Tops Garage</h2>
   <div data-whole>
-    <div class="lg-roof" aria-hidden="true"><div class="lg-sign">LAP TOPS GARAGE</div></div>
+    <div class="lg-roof" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><defs><clipPath id="lg-bow"><path d="M12 84V46Q500 -40 988 46V84Z" /></clipPath></defs><g clip-path="url(#lg-bow)"><path d="M0 0H1000V100H0Z" fill="#c8452f" /><path d="M25 0V100M50 0V100M75 0V100M100 0V100M125 0V100M150 0V100M175 0V100M200 0V100M225 0V100M250 0V100M275 0V100M300 0V100M325 0V100M350 0V100M375 0V100M400 0V100M425 0V100M450 0V100M475 0V100M500 0V100M525 0V100M550 0V100M575 0V100M600 0V100M625 0V100M650 0V100M675 0V100M700 0V100M725 0V100M750 0V100M775 0V100M800 0V100M825 0V100M850 0V100M875 0V100M900 0V100M925 0V100M950 0V100M975 0V100" stroke="#a53522" stroke-width="3" /><path d="M0 48Q500 -38 1000 48" fill="none" stroke="#e8705a" stroke-width="12" /></g><path d="M12 84V46Q500 -40 988 46V84Z" fill="none" stroke="#1d1a2b" stroke-width="4" /><path d="M2 84H998V98H2Z" fill="#cfd2d8" stroke="#1d1a2b" stroke-width="3.5" /></svg><div class="lg-sign">LAP TOPS GARAGE</div></div>
     <div class="lg-fac">
       {DRIVERS.map((d, i) => (
         <div class="lg-cell">
@@ -21,7 +21,11 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
       <div class="lg-side lg-side--l"><img src={`${GARAGE}/vending.webp`} alt="The break room: a Synergy Cola machine, a poster that says Drink more synergy, and a table with one chair" width="1000" height="701" loading="lazy" /></div>
       <div class="lg-side lg-side--r"><img src={`${GARAGE}/closet.webp`} alt="The AI Projects closet: a giant AI Vision windshield leaning on shelves with an AI Turbo, a laptop that blames Ping, the committee’s three zeros and boxes marked AI and More AI, next to a blue drawer cart with a small box of skills" width="1000" height="701" loading="lazy" /></div>
     </div>
-    <div class="lg-ground"></div>
+    <div class="lg-ground" aria-hidden="true">
+      <svg class="lg-ground__m" viewBox="0 0 150 52"><path d="M52 0Q50 26 22 52M98 0Q96 26 72 52" fill="none" stroke="#8d8980" stroke-width="11" stroke-dasharray="5 3" /></svg>
+      <svg class="lg-ground__l" viewBox="0 0 60 52"><rect x="4" y="35" width="50" height="14" rx="6" fill="#35323f" stroke="#1d1a2b" stroke-width="3" /><path d="M14 42h30" stroke="#77738a" stroke-width="3" stroke-dasharray="4 5" /><rect x="7" y="21" width="50" height="14" rx="6" fill="#35323f" stroke="#1d1a2b" stroke-width="3" /><path d="M17 28h30" stroke="#77738a" stroke-width="3" stroke-dasharray="4 5" /><rect x="3" y="7" width="50" height="14" rx="6" fill="#35323f" stroke="#1d1a2b" stroke-width="3" /><path d="M13 14h30" stroke="#77738a" stroke-width="3" stroke-dasharray="4 5" /></svg>
+      <svg class="lg-ground__r" viewBox="0 0 76 52"><path d="M8 46L15 14h6L28 46Z" fill="#ff7a2f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round" /><path d="M12.5 32h11l1.6 7h-14.2Z" fill="#fff" /><rect x="2" y="45" width="32" height="6" rx="2" fill="#ff7a2f" stroke="#1d1a2b" stroke-width="3" /><path d="M46 46L53 14h6L66 46Z" fill="#ff7a2f" stroke="#1d1a2b" stroke-width="3" stroke-linejoin="round" /><path d="M50.5 32h11l1.6 7h-14.2Z" fill="#fff" /><rect x="40" y="45" width="32" height="6" rx="2" fill="#ff7a2f" stroke="#1d1a2b" stroke-width="3" /></svg>
+    </div>
   </div>
   {DRIVERS.map((d, i) => (
     <section class="lg-step" id={`garage-${d.id}`} aria-labelledby={`g-${d.id}`} hidden>
@@ -32,7 +36,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
           <div class="lg-name"><span class="lg-no" aria-hidden="true">{carNo(d)}</span><div><h3 id={`g-${d.id}`} tabindex="-1">{d.name}</h3><p>{d.role}</p></div></div>
           <p>{d.bio}</p>
           <div class="lg-acts">
-            {INTERVIEW_BY[d.id] && isOut(INTERVIEW_BY[d.id]) && <a class="lg-btn" href={`${BASE}/drivers/${d.id}/all-access/`} data-tv={d.id} data-title={INTERVIEW_BY[d.id].title} data-blurb={INTERVIEW_BY[d.id].blurb} data-src={`${ASSET}/video/all-access/${d.id}`}>Watch All Access</a>}
+            {INTERVIEW_BY[d.id] && isOut(INTERVIEW_BY[d.id]) && <a class="lg-btn" href={`${BASE}/drivers/${d.id}/all-access/`} data-tv={d.id} data-tape={short(d.id)} data-title={INTERVIEW_BY[d.id].title} data-blurb={INTERVIEW_BY[d.id].blurb} data-src={`${ASSET}/video/all-access/${d.id}`}>Watch All Access</a>}
             <a class="lg-btn lg-btn--k" href={`${BASE}/drivers/${d.id}/`}>See full bio</a>
           </div>
         </div></div>

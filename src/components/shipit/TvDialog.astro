@@ -4,7 +4,7 @@
 <dialog class="lg-dialog" data-tvset aria-labelledby="tv-title">
   <div class="lg-big">
     <div class="lg-big__t"><h2 id="tv-title">Lap Tops All Access</h2><button class="lg-big__x" type="button">Close</button><p></p></div>
-    <div class="lg-set"><video controls playsinline preload="none"></video><i class="lg-set__vcr"></i><i class="lg-set__k"></i><i class="lg-set__k"></i><i class="lg-set__led"></i></div>
+    <div class="lg-set"><video controls playsinline preload="none"></video><div class="lg-vcr" aria-hidden="true"><span class="lg-tape"><b></b></span><i class="lg-grille"></i><span class="lg-power">On</span></div></div>
   </div>
 </dialog>
 <script>
@@ -20,6 +20,7 @@
   }
   const play = (a: HTMLElement) => {
     dlg.querySelector('h2')!.textContent = `All Access: ${a.dataset.title}`;
+    dlg.querySelector('.lg-tape b')!.textContent = a.dataset.tape!;
     dlg.querySelector('p')!.textContent = a.dataset.blurb!;
     vid.poster = `${a.dataset.src}.jpg`;
     vid.src = `${a.dataset.src}.mp4`;
