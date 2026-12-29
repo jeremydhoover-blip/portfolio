@@ -62,7 +62,8 @@ export function i18n(document, pathname) {
     const t = head.querySelector('title'); if (t) t.textContent = title;
     head.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach((m) => m.setAttribute('content', title));
   }
-  if (path !== '/film') head.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((m) => m.setAttribute('content', DESCRIPTION));
+  // the film page keeps its own description, in Hebrew from he-text.mjs; every other page uses DESCRIPTION
+  head.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach((m) => m.setAttribute('content', path === '/film' ? (HE[(m.getAttribute('content') || '').trim()] ?? m.getAttribute('content')) : DESCRIPTION));
   head.insertAdjacentHTML('beforeend', '<meta property="og:locale" content="he_IL" />');
 
   // headings split over several text nodes first, before the single words in them are swapped one by one
