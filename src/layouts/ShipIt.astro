@@ -13,11 +13,11 @@ const shareImg = `https://jeremyhoover.ai${ASSET}/share/${share}.jpg?v=3`;
 const pageUrl = new URL(Astro.url.pathname, 'https://jeremyhoover.ai').href;
 // The header keeps a short menu; the footer lists every section.
 const all = [
-  ['home', 'Home', `${BASE}/`], ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`],
-  ['drivers', 'Drivers', `${BASE}/drivers/`], ['stats', 'Stats', `${BASE}/stats/`], ['news', 'News', `${BASE}/news/`],
+  ['standings', 'Standings', `${BASE}/standings/`], ['schedule', 'Schedule', `${BASE}/schedule/`], ['garage', 'Garage', `${BASE}/`],
+  ['stats', 'Stats', `${BASE}/stats/`], ['news', 'News', `${BASE}/news/`],
   ['watch', 'Watch', `${BASE}/watch/`], ['announcer', 'The Announcer', `${BASE}/announcer/`], ['design', 'Design system', `${BASE}/design-system/`],
 ];
-const nav = all.filter(([k]) => ['standings', 'schedule', 'drivers', 'news', 'watch'].includes(k));
+const nav = all.filter(([k]) => ['standings', 'schedule', 'garage', 'news', 'watch'].includes(k));
 ---
 <!doctype html>
 <html lang="en">
@@ -46,7 +46,7 @@ const nav = all.filter(([k]) => ['standings', 'schedule', 'drivers', 'news', 'wa
     <link rel="icon" href="/ship-it-500/brand/lap-tops-mark.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=Bungee&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
   </head>
   <body class="lt">
     <a class="lt-skip" href="#main-content">Skip to main content</a>
@@ -73,7 +73,7 @@ const nav = all.filter(([k]) => ['standings', 'schedule', 'drivers', 'news', 'wa
           <p>Written, animated and voiced with AI tools by <a href="/">Jeremy Hoover</a>.</p>
         </div>
         <ul class="lt-foot__links">
-          {all.slice(1).map(([, l, h]) => <li><a href={h}>{l}</a></li>)}
+          {all.map(([, l, h]) => <li><a href={h}>{l}</a></li>)}
         </ul>
       </div>
     </footer>
