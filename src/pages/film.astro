@@ -46,11 +46,11 @@ const MSHAPE = {
   how: 'G:-40,-40 r-40,-40 r-40,t30 -40,t74',
 };
 ---
-<Base title={`${FILM.title}: a short film by Jeremy Hoover`} image={{ src: FILM.og, alt: 'Poster for The Silent Treatment: cartoon Jeremy Hoover walks down an old western main street, with the Flatirons behind him', type: 'image/jpeg' }} description="The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.">
+<Base title={`${FILM.title}: a short film by Jeremy Hoover`} image={{ src: FILM.og, alt: 'Poster for The Silent Treatment: cartoon Jeremy Hoover walks down an old western main street, with the Flatirons behind him', type: 'image/jpeg' }} description="The story of a seemingly ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re as polite as they are confident and could go on all day. The only problem is, nobody knows what they’re saying.">
   <div class="pz pz--film" data-seed="11">
     <div class="pc pz-filmhead" data-c="Y" data-keep="1" data-mshape={MSHAPE.head} style="grid-area:h">
       <h1 class="pz-serif pz-filmhead__h">{FILM.title}</h1>
-      <p class="pz-filmhead__p">The story of an ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re polite, they’re confident, and they could go on all day. There’s just one problem. Nobody knows what they’re saying.</p>
+      <p class="pz-filmhead__p">The story of a seemingly ordinary man in a seemingly ordinary town, where everyone knows the next word. They’re as polite as they are confident and could go on all day. The only problem is, nobody knows what they’re saying.</p>
     </div>
     <Fragment set:html={filmBlock()} />
     <div class="pc pz-townhead" data-c="G" data-keep="1" data-dshape="R:44%,b-40 r-40,t28 r-40,b-40|R:50%,b-40 r-40,t36 r-40,b-40" data-mshape={MSHAPE.town} style="grid-area:t">
