@@ -3,6 +3,8 @@
 // To fix a Hebrew line, change its value here. A key that no longer matches the English page is simply skipped.
 // Colleague and student quotes stay in English on purpose (keep people's words in the language they gave them in).
 export const HE = {
+  'Trailer': 'טריילר',
+  'Full film': 'הסרט המלא',
   "Skip to main content": "דילוג לתוכן הראשי",
   "Content design · AI systems · Developer experience": "עיצוב תוכן · מערכות AI · חוויית מפתחים",
   "Projects": "פרויקטים",

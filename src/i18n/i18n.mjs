@@ -105,7 +105,8 @@ export function i18n(document, pathname) {
   });
 
   // the film plays the copy with Hebrew subtitles
-  document.querySelectorAll('video.pz-film__v').forEach((v) => { v.setAttribute('src', HE_FILM); v.setAttribute('aria-label', 'טיפול בשתיקה, סרט קצר מאת ג׳רמי הובר'); });
+  document.querySelectorAll('.pz-tg__b[data-v="full"]').forEach((b) => b.setAttribute('data-src', HE_FILM));
+  document.querySelectorAll('video.pz-film__v').forEach((v) => { if (!document.querySelector('.pz-tg__b[data-v="trailer"][aria-pressed="true"]')) v.setAttribute('src', HE_FILM); v.setAttribute('aria-label', 'טיפול בשתיקה, סרט קצר מאת ג׳רמי הובר'); });
   document.querySelectorAll('.pz-film__play').forEach((b) => b.setAttribute('aria-label', 'הפעלת הסרט טיפול בשתיקה'));
   document.querySelectorAll('[data-pz-copy]').forEach((b) => b.setAttribute('aria-label', 'העתקת הפרומפט לסוכן ה-AI שלכם'));
 
