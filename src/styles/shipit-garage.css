@@ -41,8 +41,12 @@
 .lg-cell::after, .lg-side::after { content: ''; position: absolute; z-index: 1; left: calc(var(--u) * -6 - 13px); right: calc(var(--u) * -6 - 13px); bottom: 0; height: var(--slab); box-sizing: border-box; pointer-events: none; border: 3px solid var(--INK); background: linear-gradient(#e2dfd8 0 45%, #bdb8ae 0); }
 .lg-cell:nth-child(odd)::after, .lg-side--l::after { border-right: 0; right: -3px; }
 .lg-cell:nth-child(even)::after, .lg-side--r::after { border-left: 0; }
-.lg-cell:hover, .lg-cell:focus-within { outline: 4px solid var(--sun); }
-.lg-go { position: absolute; inset: 0; }
+/* the highlight stays inside the opening: under the door, between the tracks, down to the floor */
+.lg-cell > .lg-scene::after { content: ''; position: absolute; inset: 0; z-index: 2; border: 4px solid var(--sun); box-shadow: inset 0 0 0 2px var(--INK); opacity: 0; pointer-events: none; }
+@media (hover: hover) { .lg-cell:hover > .lg-scene::after { opacity: 1; } }
+.lg-garage:not([data-touch]) .lg-go:focus-visible + .lg-scene::after { opacity: 1; }
+.lg-cell { scroll-margin-top: calc(var(--lg-top) + 60px); }
+.lt .lg-go { position: absolute; inset: 0; outline: 0; }
 /* the bay sits over the link but lets every tap through, except on the TV */
 .lg-cell .lg-scene { pointer-events: none; }
 .lg-cell .lg-tv { pointer-events: auto; }
@@ -61,7 +65,7 @@
 }
 
 /* inside one bay */
-.lg-back { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
+.lt .lg-back { color: var(--K); gap: 9px; width: max-content; margin-bottom: 12px; }
 .lg-room { border: 3px solid var(--INK); background: var(--floor); }
 .lg-floor { padding: 0 10px 12px; }
 .lg-card { background: var(--W); border: var(--rule); padding: 12px 12px 14px; display: grid; gap: 10px; }
