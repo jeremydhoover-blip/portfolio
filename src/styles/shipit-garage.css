@@ -202,7 +202,7 @@
 /* under the screen: whose video it is, on a small digital display, and the power light. Only decoration, so nothing here looks like a button */
 @font-face { font-family: DSEG14; font-weight: 700; font-display: block; src: url('/ship-it-500/fonts/dseg14.woff2') format('woff2'); }
 .lg-vcr { display: flex; align-items: center; gap: 14px; margin: 12px 4px 0; pointer-events: none; }
-.lg-show { flex: 1 1 auto; height: 38px; display: flex; align-items: center; justify-content: center; border: 3px solid var(--INK); border-radius: 4px; background: #12211c; color: #7dffb0; font: 700 16px/1 DSEG14, monospace; text-transform: uppercase; white-space: pre; }
+.lg-show { flex: 1 1 auto; height: 38px; display: flex; align-items: center; justify-content: center; border: 3px solid var(--INK); border-radius: 4px; background: #12211c; color: #7dffb0; font: 700 16px/1 DSEG14, monospace; text-transform: uppercase; white-space: pre; word-spacing: .3em; }
 .lg-power { flex: none; display: flex; align-items: center; gap: 6px; color: #fff; font: 700 13px/1 var(--cond); text-transform: uppercase; }
 .lg-power::before { content: ''; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%; background: #5fd36a; border: 2px solid var(--INK); }
 
