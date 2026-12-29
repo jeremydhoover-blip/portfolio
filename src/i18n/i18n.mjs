@@ -9,7 +9,7 @@ import { HE } from './he-text.mjs';
 export const HE_PAGES = ['/', '/film', '/about'];
 export const HE_FILM = '/film/the-silent-treatment-v10-he.mp4';
 // the trailer with Hebrew subtitles; empty until it's ready, and then the Hebrew pages show the full film only, with no Trailer / Full film switch
-export const HE_TRAILER = '/film/the-silent-treatment-trailer-he.mp4';
+export const HE_TRAILER = '/film/the-silent-treatment-trailer-v10-he.mp4';
 const TITLES = {
   '/': 'ג׳רמי הובר | מעצב תוכן בכיר ל-AI ולכלים למפתחים',
   '/film': 'טיפול בשתיקה | סרט קצר מאת ג׳רמי הובר',
