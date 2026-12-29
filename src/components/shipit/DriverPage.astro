@@ -29,7 +29,7 @@ const closets = d.id === 'auto9' && !!deb && isOut(deb);
 const shape = (x: Driver) => `${x.silhouette}. ${CAR_COPY[x.id].shape}`;
 const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['rear', 'Rear', 'png', ''], ['top', 'From above', 'png', 'wide'], ['cockpit', 'Behind the wheel', 'jpg', 'wide']];
 ---
-<ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name}${label ? `: ${label}` : ''} | The Ship-It 500`} description={label ? `${label} for ${d.name}, ${d.role}, in The Ship-It 500.` : `${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`} section="garage">
+<ShipIt share={`driver-${d.id}`} shareAlt={`${d.name}, ${d.role}, car number ${carNo(d)}`} title={`${d.name}${label ? `: ${label}` : ''} | The Ship-It 500`} description={label ? `${label} for ${d.name}, ${d.role}, in The Ship-It 500.` : `${d.name}, ${d.role}, drives ${d.car} in The Ship-It 500. Bio, season stats, results, car and design system.`}>
   <div class="lg-page" data-autotv={watch ? '' : undefined}>
     <nav class="lg-who" aria-labelledby="h-who">
       <h2 id="h-who">Visit another driver</h2>
