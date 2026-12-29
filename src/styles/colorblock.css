@@ -1191,7 +1191,6 @@ html body.cb-home .pz .pz-film__play { position: absolute; inset: 0; width: 100%
 /* the play sign sits on the empty street, clear of the title and the photo */
 html body.cb-home .pz .pz-film__big { position: absolute; left: 50%; top: 76%; translate: -50% -50%; width: 112px; height: 112px; border-radius: 50%; background: var(--Y); border: 4px solid var(--K); box-shadow: 6px 6px 0 var(--K); display: grid; place-items: center; transition: transform .15s ease, opacity .15s ease; }
 html body.cb-home .pz .pz-film__big svg { width: 56px; height: 56px; margin-left: 8px; }
-html body.cb-home .pz .pz-film__len { position: absolute; right: 44px; bottom: 40px; display: inline-flex; align-items: center; gap: 6px; font: 700 15px/1 var(--sans); background: var(--Y); color: var(--K); border: 3px solid var(--K); padding: 7px 10px 6px; }
 html body.cb-home .pz .pz-film__box.is-on .pz-film__play { display: none; }
 /* desktop: the big play sign shows on hover and keyboard focus; the corner badge always says it's a film */
 @media (hover: hover) and (min-width: 901px) {
@@ -1201,10 +1200,8 @@ html body.cb-home .pz .pz-film__box.is-on .pz-film__play { display: none; }
 html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y); outline-offset: -10px; }
 @media (max-width: 900px) {
   html body.cb-home .pz .pz-film__v { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
-    html body.cb-home .pz .pz-film__len svg { display: none; }
   html body.cb-home .pz .pz-film__big { left: 27%; top: 76%; width: 60px; height: 60px; border-width: 3px; box-shadow: 4px 4px 0 var(--K); }
   html body.cb-home .pz .pz-film__big svg { width: 32px; height: 32px; margin-left: 5px; }
-  html body.cb-home .pz .pz-film__len { right: 12px; bottom: 12px; font-size: 13px; padding: 5px 8px 4px; }
 }
 /* /film: title, film, how it was made */
 html body.pz-filmpage .pz.pz--film { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: 'h h h h h h h h h h h h' 'M M M M M M M M M M M M' 't t t t t t t t t t t t' 'c1 c1 c1 c1 c2 c2 c2 c2 c3 c3 c3 c3' 'c4 c4 c4 c5 c5 c5 c6 c6 c6 c7 c7 c7' 'c8 c8 c8 c8 c9 c9 c9 c9 c10 c10 c10 c10' 'w w w w w w w w w w w w' 'w1 w1 w1 w1 w1 w1 w2 w2 w2 w2 w2 w2' 'w3 w3 w3 w3 w3 w3 w4 w4 w4 w4 w4 w4' 'w5 w5 w5 w5 w5 w5 w5 w5 w5 w5 w5 w5'; }
@@ -1301,3 +1298,16 @@ html body.pz-filmpage .pz .pz-how__back { margin-top: 26px !important; }
 html body.pz-filmpage .pz .pz-how__btn { background: var(--K); color: #fff !important; }
 html body.pz-filmpage .pz .pc.pz-how[data-c="B"], html body.pz-filmpage .pz .pc.pz-how[data-c="R"] { color: #fff; }
 @media (min-width: 901px) { html body.pz-filmpage .pz .pz-how__imgs { grid-template-columns: 1fr 1fr; } html body.pz-filmpage .pz .pz-how__cap { grid-column: 1 / -1; } html body.pz-filmpage .pz .pz-how--one .pz-how__imgs { grid-template-columns: 1fr; } }
+/* Trailer / Full film switch: a dark strip under the picture, same player; the round play button always shows (no time badge on the poster) */
+html body .pz > .pc.pz-film .pz-tg { display: inline-flex; margin: 2px 14px 16px; border: 3px solid var(--C); }
+html body .pz .pz-tg__b { font: 700 15px/1 var(--sans); padding: 10px 14px 9px; border: 0; margin: 0; background: transparent; color: var(--C); cursor: pointer; white-space: nowrap; }
+html body .pz .pz-tg__b + .pz-tg__b { border-inline-start: 3px solid var(--C); }
+html body .pz .pz-tg__b[aria-pressed="true"] { background: var(--Y); color: var(--K); }
+html body .pz .pz-tg__len { font-weight: 500; opacity: .75; margin-inline-start: 4px; }
+html body .pz .pz-tg__b:focus-visible { outline: 3px solid var(--Y); outline-offset: 2px; }
+html body.cb-home .pz .pz-film__play .pz-film__big { opacity: 1 !important; transform: none !important; }
+@media (max-width: 900px) {
+  html body .pz .pz-tg__b { font-size: 14px; padding: 9px 12px 8px; }
+  html body .pz > .pc.pz-film .pz-tg { margin: 0 8px 10px; }
+}
+@media (min-width: 901px) { html body.cb-home .pz .pz-film__big { left: 51%; width: 96px; height: 96px; } html body.cb-home .pz .pz-film__big svg { width: 48px; height: 48px; margin-left: 7px; } }
