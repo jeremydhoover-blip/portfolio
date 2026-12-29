@@ -1,0 +1,147 @@
+---
+import ShipIt from '../../../layouts/ShipIt.astro';
+import { BASE, DRIVERS } from '../../../data/shipit';
+const A = '/ship-it-500/img';
+type Spec = { side: [string, string] | null; dash: [string, string] | null; changes: string[] };
+// Picture stickers: [file in img/stickers, what it is]. Clara's are words on purpose.
+const SPEC: Record<string, Spec> = {
+  pat: { side: ['roadmap', 'Roadmap card'], dash: ['roadmap', 'Roadmap card'], changes: ['A normal car everywhere, with no hood panel on the side.', 'The racer has ears and the headset sits over one of them.'] },
+  sue: { side: ['tape', 'Silver tape'], dash: ['tape', 'Silver tape'], changes: ['Silver tape is her only sticker. The DON’T TOUCH signs are gone from the front and top.'] },
+  pete: { side: null, dash: ['swatch', 'Pink swatch fan'], changes: ['The dark pink opening stops before the back wheel and never overlaps it.', 'No side sticker: there’s no flat panel big enough, so the swatches live on the dash.'] },
+  clara: { side: null, dash: null, changes: ['Her 4 sits up off the bottom edge, and the OK bubble stays fully on the body.', 'The only car whose stickers are words: BE CLEAR, OK and “say what you mean”.'] },
+  chad: { side: ['bell', 'Sales bell'], dash: ['bell', 'Sales bell'], changes: ['The back window slopes down with the back of the limo.', 'The sales bell replaces COMING SOON and ASK ME ABOUT Q4 on the front and back.'] },
+  pingpong: { side: ['cola', 'One cola, two straws'], dash: ['cola', 'One cola, two straws'], changes: ['The cola replaces WORKS ON MY MACHINE on the tailgate.', 'Both twins show their ears.'] },
+  stella: { side: ['chart', 'Rising chart'], dash: ['chart', 'Rising chart'], changes: ['The chart sits on the wing, so the wing no longer says P < 0.05.', 'The screens stay below her sloped top.'] },
+  blaze: { side: null, dash: null, changes: ['One wheel, a jet and handlebars. No dash, so no dash sticker.'] },
+  auto9: { side: ['chip', 'Sparkle chip'], dash: ['chip', 'Sparkle chip'], changes: ['The sparkle chip replaces NO HUMAN REQUIRED on the back.', 'No white line on the dome from the side, front or top.'] },
+  murk: { side: ['calendar', 'Recurring’s calendar'], dash: ['calendar', 'Recurring’s calendar'], changes: ['The calendar replaces PER MY LAST EMAIL on the back.'] },
+};
+const first = 'pete';
+const SHORT: Record<string, string> = { pat: 'Pat', sue: 'Sue', pete: 'Pete', clara: 'Clara', chad: 'Chad', pingpong: 'Ping & Pong', stella: 'Stella', blaze: 'Blaze', auto9: 'AUTO-9', murk: 'Murk' };
+---
+<ShipIt share="design" shareAlt="The Ship-It 500 cars" title="The cars | Design system | The Ship-It 500" description="Every Lap Tops Racing car from every angle: side, front, back, top and cockpit, with its number, sticker and the rules for drawing it." section="design">
+  <div class="lt-wrap lt-pagehead">
+    <a class="lt-chip" href={`${BASE}/design-system/`}>Design system</a>
+    <h1 class="lt-h1" style="margin-top:14px">The cars</h1>
+    <p class="lt-lede">Every car keeps its shape, number and sticker in every shot, so you can spot your racer from any angle.</p>
+  </div>
+
+  <section class="lt-wrap lt-sec" aria-labelledby="h-rules">
+    <div class="lt-box">
+      <div class="lt-boxh"><h2 id="h-rules">Rules for every car</h2></div>
+      <ul class="lt-boxb lt-list lt-list--pad cr-rules">
+        <li>One number and one picture sticker, the same on the side, the dash, the front and the back.</li>
+        <li>Stickers lie flat inside one body panel. Never over a wheel, a window or the cockpit.</li>
+        <li>Pictures, not words. Clara’s are the only stickers with text.</li>
+        <li>The same car in every shot. Wheels, windows and the steering wheel never change between scenes.</li>
+        <li>Nothing covers the steering wheel in a cockpit close-up.</li>
+        <li>Dark shapes keep a gap, so a black tire never runs into a black shirt.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="lt-wrap lt-sec" aria-labelledby="h-pick">
+    <h2 id="h-pick" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">Pick a car</h2>
+    <div class="cr-pick" role="tablist" aria-label="Cars">
+      {DRIVERS.map((d) => (
+        <button type="button" role="tab" id={`cr-t-${d.id}`} aria-controls={`cr-p-${d.id}`} aria-selected={d.id === first ? 'true' : 'false'} tabindex={d.id === first ? 0 : -1} data-car={d.id} style={`--c:${d.color}`}>
+          <img src={`${A}/${d.id}_car.png`} alt="" width="160" height="86" loading="lazy" />
+          <span>#{d.id === 'murk' ? '00' : d.n} {SHORT[d.id]}</span>
+        </button>
+      ))}
+    </div>
+
+    {DRIVERS.map((d) => {
+      const s = SPEC[d.id];
+      const num = d.id === 'murk' ? '00' : String(d.n);
+      return (
+        <div class="lt-box cr-panel" role="tabpanel" id={`cr-p-${d.id}`} aria-labelledby={`cr-t-${d.id}`} hidden={d.id !== first}>
+          <div class="lt-boxh"><h3>{d.car}</h3><a href={`${BASE}/drivers/${d.id}/design/`}>{d.name}’s design tab</a></div>
+          <div class="lt-boxb cr-body">
+            <ul class="cr-views">
+              <li class="cr-wide"><figure><div class="cr-img"><img src={`${A}/${d.id}_car.png`} alt={`${d.car} from the right side`} width="1120" height="600" loading="lazy" /></div><figcaption>Right side</figcaption></figure></li>
+              <li><figure><div class="cr-img"><img src={`${A}/${d.id}_front.png`} alt={`${d.car} from the front`} width="800" height="575" loading="lazy" /></div><figcaption>Front</figcaption></figure></li>
+              <li><figure><div class="cr-img"><img src={`${A}/${d.id}_rear.png`} alt={`${d.car} from behind`} width="800" height="575" loading="lazy" /></div><figcaption>Back</figcaption></figure></li>
+              <li><figure><div class="cr-img"><img src={`${A}/${d.id}_top.png`} alt={`${d.car} from above`} width="1080" height="440" loading="lazy" /></div><figcaption>Top</figcaption></figure></li>
+              <li><figure><div class="cr-img cr-img--dark"><img class="cr-fill" src={`${A}/${d.id}_cockpit.jpg`} alt={`${d.name} behind the wheel`} width="540" height="760" loading="lazy" /></div><figcaption>Cockpit</figcaption></figure></li>
+            </ul>
+            <div class="cr-spec">
+              <dl>
+                <div><dt>Number</dt><dd><span class="cr-num">{num}</span></dd></div>
+                <div><dt>Color</dt><dd><span class="cr-sw" style={`--v:${d.color}`}></span><code>{d.color}</code></dd></div>
+                <div><dt>Side sticker</dt><dd>{s.side ? <><img src={`${A}/stickers/${s.side[0]}.png`} alt="" width="56" height="40" />{s.side[1]}</> : d.id === 'clara' ? 'BE CLEAR and OK' : 'None'}</dd></div>
+                <div><dt>Dash sticker</dt><dd>{s.dash ? <><img src={`${A}/stickers/${s.dash[0]}.png`} alt="" width="56" height="40" />{s.dash[1]}</> : d.id === 'clara' ? '“say what you mean” note' : 'No dash'}</dd></div>
+              </dl>
+              <h4>What’s new</h4>
+              <ul class="lt-list">{s.changes.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </div>
+        </div>
+      );
+    })}
+  </section>
+
+  <section class="lt-wrap lt-sec" aria-labelledby="h-all">
+    <h2 id="h-all" class="lt-h1" style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">All ten together</h2>
+    <div class="cr-sheets">
+      <a class="lt-box" href={`${A}/cars-decals-side.png`}><div class="lt-boxh"><h3>Side views</h3></div><div class="lt-boxb"><img src={`${A}/cars-decals-side.png`} alt="All ten cars in side view with their numbers and picture stickers" width="2200" height="2400" loading="lazy" /></div></a>
+      <a class="lt-box" href={`${A}/cars-decals-turnaround.png`}><div class="lt-boxh"><h3>Front, back and top</h3></div><div class="lt-boxb"><img src={`${A}/cars-decals-turnaround.png`} alt="All ten cars from the front, the back and above" width="2600" height="4600" loading="lazy" /></div></a>
+      <a class="lt-box" href={`${A}/dash-stickers.png`}><div class="lt-boxh"><h3>Dashboards</h3></div><div class="lt-boxb"><img src={`${A}/dash-stickers.png`} alt="All ten cockpits with their dash stickers" width="1800" height="1400" loading="lazy" /></div></a>
+    </div>
+  </section>
+</ShipIt>
+
+<style>
+  .cr-rules { columns: 2; column-gap: 32px; }
+  .cr-pick { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+  .cr-pick button { display: grid; gap: 6px; justify-items: center; padding: 8px 4px 10px; min-height: 44px; background: #fff; border: 3px solid var(--K); cursor: pointer; font-family: var(--cond); font-weight: 700; font-style: italic; text-transform: uppercase; font-size: 15px; color: var(--K); }
+  .cr-pick button img { width: 100%; height: 54px; object-fit: contain; }
+  .cr-pick button[aria-selected='true'] { background: #fff6cc; box-shadow: inset 0 -6px 0 var(--c); }
+  .cr-body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; }
+  .cr-views { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .cr-views figure { margin: 0; }
+  .cr-views figcaption { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 14px; margin-top: 6px; }
+  .cr-img { position: relative; aspect-ratio: 16 / 9; background: #f1f2f4; border: 3px solid var(--K); overflow: hidden; }
+  .cr-img img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; }
+  .cr-wide { grid-column: 1 / -1; }
+  .cr-wide .cr-img { aspect-ratio: 21 / 9; }
+  .cr-img--dark { background: #2a2440; }
+  .cr-img img.cr-fill { inset: 0; width: 100%; height: 100%; object-fit: contain; }
+  .cr-spec dl { margin: 0 0 18px; display: grid; gap: 0; border: 3px solid var(--K); }
+  .cr-spec dl > div { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 10px; padding: 10px 12px; border-top: 2px solid #d6d8dd; }
+  .cr-spec dl > div:first-child { border-top: 0; }
+  .cr-spec dt { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 14px; }
+  .cr-spec dd { margin: 0; display: flex; align-items: center; gap: 10px; }
+  .cr-spec dd img { width: 56px; height: 40px; object-fit: contain; }
+  .cr-num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--K); background: #fff; font-family: var(--cond); font-weight: 700; font-size: 22px; }
+  .cr-sw { width: 28px; height: 28px; border: 3px solid var(--K); background: var(--v); }
+  .cr-spec h4 { font-family: var(--cond); font-style: italic; font-weight: 700; text-transform: uppercase; font-size: 20px; margin-bottom: 8px; }
+  .cr-sheets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .cr-sheets a { text-decoration: none; color: inherit; }
+  .cr-sheets img { width: 100%; height: auto; }
+  @media (max-width: 900px) {
+    .cr-body { grid-template-columns: 1fr; }
+    .cr-pick { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .cr-rules { columns: 1; }
+    .cr-sheets { grid-template-columns: 1fr; }
+    .cr-pick button { font-size: 13px; }
+    .cr-pick button img { height: 36px; }
+  }
+</style>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.cr-pick [role=tab]'));
+  const show = (t: HTMLButtonElement) => {
+    tabs.forEach((b) => { const on = b === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; const p = document.getElementById(b.getAttribute('aria-controls') || ''); if (p) p.hidden = !on; });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const k = e.key; let j = -1;
+      if (k === 'ArrowRight') j = (i + 1) % tabs.length; else if (k === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length; else if (k === 'Home') j = 0; else if (k === 'End') j = tabs.length - 1;
+      if (j >= 0) { e.preventDefault(); tabs[j].focus(); show(tabs[j]); }
+    });
+  });
+</script>
