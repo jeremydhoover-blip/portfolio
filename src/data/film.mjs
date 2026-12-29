@@ -1,7 +1,7 @@
 // The Silent Treatment: the short film on the home page band and on /film.
 // To swap in a new cut, replace the mp4 in public/film (new file name each cut so browsers don't keep the old one) (720p web copy, faststart) and update LENGTH.
 // The trailer: plays in the same player, picked with the Trailer / Full film switch
-export const TRAILER = { src: '/film/the-silent-treatment-trailer-en.mp4', length: '1:18' };
+export const TRAILER = { src: '/film/the-silent-treatment-trailer-v10-en.mp4', length: '1:18' };
 export const FILM = {
   title: 'The Silent Treatment',
   src: '/film/the-silent-treatment-v10-en.mp4',
