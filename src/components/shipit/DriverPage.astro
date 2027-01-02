@@ -50,7 +50,7 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
             </div>
           </div>
         </div>
-        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} spots={TABS.map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
+        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} tab={tab} spots={TABS.map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
         <script is:inline define:vars={{ wide: camCss(FRONT, 1.378), near: NEAR[d.id][tab] ? camCss(NEAR[d.id][tab].cam, 1.378) : '', bio: !tab }}>
           // The Bio tab looks at the racer; arriving from the garage shows the whole bay. "Whole garage" steps back out from any section.
           (function () {

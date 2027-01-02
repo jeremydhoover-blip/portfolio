@@ -11,7 +11,8 @@ export const STAND: Record<string, number> = { pat: -112, sue: -112, pete: -99, 
 export const FRONT: Cam = [575, 975, 1780];
 export const WHOLE: Cam = [570, 1003, 1760];
 // Every racer page section zooms in on its own object in the bay: the racer (Bio), a scoreboard (Stats), a clipboard (Results), the car, and the
-// racer's drawing sheet (Design), on an easel, or pinned to the wall where there's no floor for one. The page opens on the whole bay, where each can be tapped.
+// racer's drawing sheet (Design), on an easel, or pinned to the wall where there's no floor for one. The page opens on the whole bay, where the
+// racer and the car can be tapped. The other three show up only in their own close-up, so the garage never looks busy.
 type Put = [x: number, y: number, scale: number];
 type Spot = [x: number, y: number, w: number, h: number];
 type Props = { board: Put; clip: Put; sheet: Put; pinned?: boolean };
@@ -23,15 +24,15 @@ PROPS.pingpong = { board: [384, 506, 0.7], clip: [-236, 740, 0.84], sheet: [-298
 // top of each racer's hair, and how far the car reaches: x, y, width, height
 const HAIR: Record<string, number> = { murk: 1102, sue: 1041, pete: 1040, pat: 1061, clara: 1093, chad: 1077, blaze: 961, stella: 1086, auto9: 1043 };
 const CARS: Record<string, Spot> = { murk: [140, 1050, 860, 440], sue: [170, 1090, 700, 290], pete: [210, 1290, 680, 170], pat: [470, 1120, 530, 150], clara: [340, 1200, 420, 250], chad: [130, 1180, 920, 180], pingpong: [20, 1050, 1040, 270], stella: [190, 1040, 850, 320], blaze: [270, 1000, 330, 400], auto9: [350, 1250, 470, 230] };
-export const NEAR: Record<string, Record<string, { cam: Cam; spot: Spot; what: string }>> = Object.fromEntries(Object.entries(PROPS).map(([id, { board: [bx, by, b], clip: [kx, ky, k], sheet: [sx, sy, s], pinned }]) => {
+export const NEAR: Record<string, Record<string, { cam: Cam; spot?: Spot; what?: string }>> = Object.fromEntries(Object.entries(PROPS).map(([id, { board: [bx, by, b], clip: [kx, ky, k], sheet: [sx, sy, s] }]) => {
   const top = (HAIR[id] ?? 22) - 22, tall = (1344 - top) / 0.75;
   return [id, {
     ...(top && { '': { cam: [STAND[id], top + tall / 2, tall * 1.378], spot: [STAND[id] - 136, top + 17, 262, 1590 - top], what: 'the racer' } }),
-    stats: { cam: [bx + 223 * b, by + 160 * b, 530 * b], spot: [bx - 4, by - 4, 446 * b + 8, 234 * b + 8], what: 'the scoreboard' },
-    results: { cam: [kx + 118 * k, ky + 212 * k, 630 * k], spot: [kx - 4, ky - 4, 236 * k + 8, 318 * k + 8], what: 'the clipboard' },
+    stats: { cam: [bx + 223 * b, by + 160 * b, 530 * b] },
+    results: { cam: [kx + 118 * k, ky + 212 * k, 630 * k] },
     car: { cam: CAR[id], spot: CARS[id], what: 'the car' },
-    design: { cam: [sx + 192 * s, sy + 242 * s, 716 * s], spot: [sx, sy - 4, 384 * s, (pinned ? 366 : 520) * s], what: pinned ? 'the drawing sheet' : 'the easel' },
-  } as Record<string, { cam: Cam; spot: Spot; what: string }>];
+    design: { cam: [sx + 192 * s, sy + 242 * s, 716 * s] },
+  } as Record<string, { cam: Cam; spot?: Spot; what?: string }>];
 }));
 // Each racer page section looks at a different part of the bay
 export const camFor = (id: string, tab: string): Cam => (tab ? NEAR[id][tab].cam : FRONT);
