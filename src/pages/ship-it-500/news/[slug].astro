@@ -23,8 +23,8 @@ const more = NEWS.filter((n) => n !== s).slice(0, 3);
     </div>
   </section>
   <div class="lt-wrap lt-sec">
-    <div class="lt-grid2">
-      <article class="lt-prose" aria-label={s.title}>
+    <div class="lt-grid2 lt-storygrid">
+      <article class="lt-box lt-prose lt-story" aria-label={s.title}>
         {['', ...s.body].map((p, n) => <>
           {p && <p>{p}</p>}
           {shots(n).map((x) => <figure class="lt-scene"><img src={photo(x)} alt={x.alt} width={x.w} height={x.h} loading={n ? 'lazy' : undefined} /><figcaption>{x.cap}</figcaption></figure>)}

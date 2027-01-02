@@ -11,11 +11,11 @@ const sorted = (k: string, low: boolean) => [...STANDINGS].sort((a: any, b: any)
 const maxLed = Math.max(...STANDINGS.map((s) => s.led));
 ---
 <ShipIt share="stats" shareAlt="Ship-It 500 Season 1 stat leaders" title="Stats | The Ship-It 500" description="Season 1 stat leaders for The Ship-It 500: laps led, wins, top fives, average finish and each racer's signature stat." section="stats">
-  <div class="lt-wrap lt-pagehead">
+  <header class="lt-front"><div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Season 1</span>
     <h1 class="lt-h1" style="margin-top:14px">Stats</h1>
     <p class="lt-lede">Who’s out front, who’s leading laps and who’s quietly falling apart. The numbers don’t lie, even when the racers do.</p>
-  </div>
+  </div></header>
   <div class="lt-wrap lt-sec">
     <div class="lt-leaders">
       {cats.map(([label, k, low]) => { const r = sorted(k, low); const t = r[0]; return (

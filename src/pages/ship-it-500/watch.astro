@@ -9,11 +9,11 @@ const trailer = { id: 'trailer', title: 'Season 1 trailer: Start Your Engines', 
 const aa = INTERVIEWS.map((b) => { const d = BY[b.id]; const out = isOut(b); return { id: b.id, name: d.name, title: `All Access: ${b.title}`, short: b.title, blurb: b.blurb, out, color: d.color, thumb: img(b.id, 'neutral'), src: out ? `${ASSET}/video/all-access/${b.id}.mp4` : '', poster: out ? `${ASSET}/video/all-access/${b.id}.jpg` : '', link: `${BASE}/drivers/${b.id}/`, linkText: `More on ${short(b.id)}` }; });
 ---
 <ShipIt share="watch" shareAlt="Ship-It 500 Season 1 trailer" title="Watch | The Ship-It 500" description="Watch the Ship-It 500 trailer and the racers’ All Access interviews." section="watch">
-  <div class="lt-wrap lt-pagehead">
+  <header class="lt-front"><div class="lt-wrap lt-pagehead">
     <span class="lt-chip">Video</span>
     <h1 class="lt-h1" style="margin-top:14px">Watch</h1>
     <p class="lt-lede">Ten people who build software, one finish line that won’t stop driving away. It’s the most chaotic race in software, and you’ve got a front-row seat.</p>
-  </div>
+  </div></header>
   <div class="lt-wrap lt-sec">
     <div class="lt-stage">
       <section class="lt-stage__play" aria-labelledby="now-title">

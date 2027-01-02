@@ -634,3 +634,56 @@ button.lt-pl__item:hover { background: var(--zebra); }
 /* pictures inside a story, and story labels on cards */
 .lt-prose p + .lt-scene { margin-top: 22px; }
 .lt-news__b .lt-chip { justify-self: start; }
+
+/* Every page fills the screen. The title sits on a red front that runs from edge to edge, like the garage's;
+   the sections below are as wide as the screen on a computer and touch both edges on a phone. */
+.lt-front { background: #c8452f; color: var(--W); border-block: 4px solid var(--K); }
+.lt-front .lt-pagehead { padding-block: 24px 26px; }
+.lt-front :focus-visible { outline-color: var(--W); }
+main > .lt-front + .lt-sec, main > .lt-story-head + .lt-sec { padding-top: 28px; }
+@media (min-width: 901px) { main > .lt-wrap { max-width: none; padding-inline: 28px; } }
+@media (max-width: 900px) {
+  .lt-front .lt-pagehead { padding-block: 18px 20px; }
+  main > .lt-wrap { padding-inline: 0; }
+  main > .lt-wrap.lt-first, main > .lt-front + .lt-sec, main > .lt-story-head + .lt-sec { padding-block: 16px; }
+  main > .lt-wrap.lt-sec { padding-bottom: 16px; }
+  main > .lt-wrap :is(.lt-homegrid, .lt-hero, .lt-stack, .lt-grid2, .lt-stage) { gap: 16px; }
+  main > .lt-wrap .lt-grid2--wide > .lt-stack { grid-template-columns: minmax(0, 1fr); }
+  main > .lt-wrap :is(.lt-box, .lt-vid, .lt-ad, .lt-lead, .lt-legstrip, .lt-stage__play, .lt-upnext) { border-inline: 0; box-shadow: none; }
+  main > .lt-wrap :is(.lt-vid, .lt-stage__play) { padding-inline: 16px; }
+  main > .lt-wrap .lt-table :is(th, td):first-child { padding-left: 16px; }
+  main > .lt-wrap .lt-table :is(th, td):last-child { padding-right: 16px; }
+  main > .lt-wrap > :is(h2, p), main > .lt-wrap > .lt-btns, main > .lt-wrap.lt-btns { padding-inline: 16px; }
+  main > .lt-wrap .lt-stage__ad { margin-top: 16px; }
+  /* cards in rows keep their sides until there is one to a row */
+  main > .lt-wrap :is(.lt-newsgrid, .lt-legs, .lt-leaders, .lt-kv) { padding-inline: 16px; gap: 16px; }
+  main > .lt-wrap :is(.lt-legs, .lt-leaders) > * { border: var(--rule); }
+}
+@media (max-width: 660px) {
+  main > .lt-wrap :is(.lt-newsgrid, .lt-legs, .lt-leaders, .lt-kv) { padding-inline: 0; grid-template-columns: minmax(0, 1fr); }
+  main > .lt-wrap :is(.lt-newsgrid, .lt-legs, .lt-leaders, .lt-kv) > * { border-inline: 0; box-shadow: none; }
+}
+/* an article is one white page with the words at a comfortable width */
+.lt-story { max-width: none; padding: 32px 28px; }
+.lt-story > * { max-width: 760px; margin-inline: auto; }
+@media (min-width: 901px) { .lt-story { font-size: 18px; } }
+@media (max-width: 900px) {
+  .lt-story { padding: 0 16px 20px; }
+  .lt-story > .lt-scene { max-width: none; margin-inline: -16px; }
+  .lt-story .lt-scene img { border-inline: 0; }
+  .lt-story > .lt-scene:first-child img { border-top: 0; }
+  .lt-story .lt-scene figcaption { padding-inline: 16px; }
+}
+/* full rows on a computer: nine stories in threes, ten legs in fives, nine finishers on one line */
+@media (min-width: 901px) { .lt-newsgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1300px) {
+  .lt-legs { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .lt-legstrip__list li { flex-basis: 0; border-bottom: 0; }
+  .lt-legstrip__list li:last-child { border-right: 0; }
+  .lt-legstrip__list a { padding-inline: 10px; }
+}
+/* a table with a sidebar needs the whole width until the screen has room for both */
+@media (min-width: 901px) and (max-width: 1100px) { .lt-grid2:has(.lt-table) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 920px) { main > .lt-wrap .lt-table :is(th, td):has(+ .lt-minor--wide:last-child) { padding-right: 16px; } }
+@media (max-width: 900px) { main > .lt-wrap.lt-stack { gap: 16px; } }
+@media (max-width: 700px) { .lt-table th.l button { text-align: left; } .lt-table td.l:not(:has(.lt-who)):not(.n) { overflow-wrap: anywhere; } }
