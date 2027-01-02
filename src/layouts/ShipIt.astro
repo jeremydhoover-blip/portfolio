@@ -49,6 +49,35 @@ const nav = all.filter(([k]) => ['standings', 'schedule', 'news', 'watch'].inclu
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo+Narrow:ital,wght@0,600;0,700;1,700&family=Bungee&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
   </head>
   <body class="lt">
+{/* Loading screen: the logo, three start lights and "Start your engines...". The logo, lights and words appear together once the racing font is in (at most 1.5 s). Each red light comes on as a real step finishes:
+   the page's HTML, its fonts, then the pictures in the first screen (at most 4 s); green means ready, then it goes straight into the page.
+   It waits 0.5 s before it shows, needs scripts (otherwise it never appears) and always leaves by 8 s. */}
+<script is:inline>document.documentElement.classList.add('lt-on')</script>
+<div id="lt-load" aria-live="polite" role="status"><style is:inline>
+#lt-load{display:none}.lt-on #lt-load{display:flex}#lt-load{position:fixed;inset:0;z-index:9999;background:#1d1a2b;flex-direction:column;align-items:center;justify-content:center;gap:30px;transition:opacity .35s}
+#lt-load.done{opacity:0;pointer-events:none}
+#lt-load img{width:min(70vw,300px);height:auto}
+#lt-load .l{display:flex;gap:14px;padding:14px 18px;background:#141414;border:4px solid #000;border-radius:12px;box-shadow:6px 6px 0 #000}
+#lt-load .l i{width:42px;height:42px;border-radius:50%;background:#3a3447;border:3px solid #000;transition:background .15s,box-shadow .15s}
+#lt-load .l i.on{background:#d63e2c;box-shadow:0 0 18px #d63e2c}
+#lt-load .l.go i{background:#78b13b;box-shadow:0 0 22px #78b13b}
+#lt-load>*{opacity:0;transition:opacity .2s}#lt-load.f>*{opacity:1}#lt-load p{margin:0}#lt-load p{font:400 30px/1.1 Bungee,Impact,sans-serif;color:#f4c21b;text-align:center;text-shadow:3px 3px 0 #000}
+#lt-load p i{font-style:normal;visibility:hidden}#lt-load p.dots i{visibility:visible;animation:ltd 1.6s infinite both}#lt-load p.dots i:nth-of-type(2){animation-delay:.3s}#lt-load p.dots i:nth-of-type(3){animation-delay:.6s}@keyframes ltd{0%,15%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){#lt-load p.dots i{animation:none}}</style><img src="/ship-it-500/brand/lap-tops-logo.svg" alt="Lap Tops Racing" width="365" height="80"><div class="l"><i></i><i></i><i></i></div><p class="dots">Start your engines<i>.</i><i>.</i><i>.</i></p></div>
+<script is:inline>(()=>{
+  // Shows only when the page is slow. Each red light means a real step is done; green means the page is ready.
+  const box=document.getElementById('lt-load'),L=box.querySelectorAll('.l i'),hd=box.querySelector('p'),t0=performance.now(),GAP=800;
+  let shown=false,step=0,last=0;const need=[],T=setTimeout(()=>{shown=true;},500);
+  const light=(n)=>new Promise(r=>{const wait=Math.max(0,last+GAP-performance.now());setTimeout(()=>{if(n<3)L[n].className='on';else box.querySelector('.l').className='l go';last=performance.now();r();},shown?wait:0);});
+  const dom=new Promise(r=>document.readyState!=='loading'?r():document.addEventListener('DOMContentLoaded',r));
+  const fonts=dom.then(()=>document.fonts?document.fonts.ready:0);
+  const pics=dom.then(()=>Promise.race([new Promise(r=>setTimeout(r,4000)),Promise.all([...document.querySelectorAll('img')].filter(i=>i.getBoundingClientRect().top<innerHeight*1.5&&!box.contains(i)).map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})))]));
+  const sh=()=>box.classList.add('f');(document.fonts&&document.fonts.load?document.fonts.load('30px Bungee'):Promise.resolve()).then(sh,sh);setTimeout(sh,1500);
+  const end=()=>{if(box.dataset.gone)return;box.dataset.gone=1;box.classList.add('done');document.documentElement.classList.remove('lt-on');setTimeout(()=>box.remove(),400);};setTimeout(end,8000);
+  (async()=>{await dom;await light(0);await fonts;await light(1);await pics;await light(2);await light(3);
+    if(!shown&&performance.now()-t0<500){clearTimeout(T);box.remove();document.documentElement.classList.remove('lt-on');return;}
+    setTimeout(end,500);})();
+})();</script>
+
     <a class="lt-skip" href="#main-content">Skip to main content</a>
     <header class="lt-head" data-menu="open">
       <div class="lt-wrap lt-head__in">
