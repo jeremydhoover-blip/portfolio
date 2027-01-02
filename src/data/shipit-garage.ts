@@ -11,8 +11,20 @@ const WALL: Record<string, Cam> = { pat: [540, 770, 1080], sue: [540, 880, 900],
 export const STAND: Record<string, number> = { pat: -112, sue: -112, pete: -99, clara: -112, chad: -112, pingpong: -97, stella: -74, blaze: -64, auto9: -120, murk: -112 };
 export const FRONT: Cam = [575, 975, 1780];
 export const WHOLE: Cam = [570, 1003, 1760];
+// Racers whose bay has an object for every section (being tried on Sue first). Each section zooms in on its own object,
+// the racer page opens on the whole bay, and every object can be tapped there. spot: x, y, width, height of the tappable area
+export const NEAR: Record<string, Record<string, { cam: Cam; spot: [number, number, number, number]; what: string }>> = {
+  sue: {
+    '': { cam: [-110, 1236, 600], spot: [-248, 1036, 262, 572], what: 'the racer' },
+    stats: { cam: [345, 706, 530], spot: [118, 542, 454, 242], what: 'the scoreboard' },
+    results: { cam: [794, 754, 630], spot: [672, 538, 244, 326], what: 'the clipboard' },
+    car: { cam: [540, 1250, 1000], spot: [170, 1090, 700, 290], what: 'the car' },
+    design: { cam: [1222, 1370, 716], spot: [1040, 1124, 364, 520], what: 'the easel' },
+  },
+};
 // Each racer page section looks at a different part of the bay
 export const camFor = (id: string, tab: string): Cam => {
+  if (tab && NEAR[id]) return NEAR[id][tab].cam;
   const y = id === 'murk' ? 1200 : Math.max(WALL[id][1], 820);
   return tab === 'car' ? CAR[id] : tab === 'design' ? WALL[id] : tab === 'stats' ? [id === 'murk' ? 330 : 300, y, 660] : tab === 'results' ? [745, y, 660] : FRONT;
 };
