@@ -50,17 +50,20 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
             </div>
           </div>
         </div>
-        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} spots={NEAR[d.id] && TABS.map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
-        {NEAR[d.id] && <script is:inline define:vars={{ wide: camCss(FRONT, 1.378), face: tab ? '' : camCss(NEAR[d.id][''].cam, 1.378) }}>
+        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} spots={TABS.map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
+        <script is:inline define:vars={{ wide: camCss(FRONT, 1.378), near: NEAR[d.id][tab] ? camCss(NEAR[d.id][tab].cam, 1.378) : '', bio: !tab }}>
           // The Bio tab looks at the racer; arriving from the garage shows the whole bay. "Whole garage" steps back out from any section.
           (function () {
             var s = document.querySelector('.lg-page .lg-scene'), w = s.querySelector('.lg-world'), b = s.querySelector('.lg-whole');
             var links = s.querySelectorAll('.lg-spot, .lg-tv');
-            var show = function (on) { b.hidden = on; w.classList.toggle('is-close', !on); links.forEach(function (a) { a.tabIndex = on ? 0 : -1; }); };
-            if (face && location.hash === '#tabs') { w.style.transform = face; show(false); w.classList.remove('is-close'); }
-            b.addEventListener('click', function () { w.style.transform = wide; show(true); try { sessionStorage.setItem('lt-garage-cam', JSON.stringify([s.dataset.scene, wide])); } catch (e) {} });
+            var show = function (on) { b.hidden = on; w.classList.toggle('is-close', !on && !bio); links.forEach(function (a) { a.tabIndex = on ? 0 : -1; }); };
+            var go = function (on) { w.style.transform = on ? wide : near; show(on); try { sessionStorage.setItem('lt-garage-cam', JSON.stringify([s.dataset.scene, w.style.transform])); } catch (e) {} };
+            if (bio && near && location.hash === '#tabs') { w.style.transform = near; show(false); }
+            // tapping the section you're already in zooms back to its object
+            document.addEventListener('click', function (e) { var a = e.target.closest('.lg-tabs a, .lg-spot'); if (near && a && a.pathname === location.pathname) go(false); });
+            b.addEventListener('click', function () { go(true); });
           })();
-        </script>}
+        </script>
         <script is:inline>
           // Coming from another section of the same racer, glide the camera from where it was
           (function () {
