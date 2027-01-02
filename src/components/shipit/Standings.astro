@@ -7,9 +7,9 @@ const cols: [string, string, string?][] = full
   ? [['rank', 'Rank', 'asc'], ['name', 'Driver'], ['pts', 'Pts'], ['behind', 'Behind', 'asc'], ['w', 'Wins'], ['t5', 'Top 5'], ['led', 'Laps led'], ['avg', 'Avg finish', 'asc'], ['dnf', 'DNF', 'asc']]
   : [['rank', 'Rank'], ['name', 'Driver'], ['pts', 'Pts'], ['behind', 'Behind'], ['w', 'Wins']];
 const rows = STANDINGS.slice(0, limit);
-// On phones the full table drops its secondary columns so it fits without scrolling sideways.
+// On phones the table drops its secondary columns so it fits without scrolling sideways, even with the phone's text set larger. The full table drops them on tablets too.
 const minor = new Set(['behind', 't5', 'led', 'dnf']);
-const cx = (k: string, base: string) => [base, full && minor.has(k) ? 'lt-minor' : ''].filter(Boolean).join(' ') || undefined;
+const cx = (k: string, base: string) => [base, minor.has(k) ? `lt-minor${full ? ' lt-minor--wide' : ''}` : ''].filter(Boolean).join(' ') || undefined;
 ---
 <div class="lt-scroll">
   <table class="lt-table" data-sortable={full ? '' : undefined}>
