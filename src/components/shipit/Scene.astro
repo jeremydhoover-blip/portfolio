@@ -2,9 +2,10 @@
 // One racer's bay in the Lap Tops Garage, seen through a movable camera, with a 1990s TV that plays their All Access.
 import { ASSET, BASE, BY, INTERVIEW_BY, isOut } from '../../data/shipit';
 import BayProps from './BayProps.astro';
+import ClosetDoors from './ClosetDoors.astro';
 import { short, GARAGE, STAND, camCss, own, NEAR, type Cam } from '../../data/shipit-garage';
-interface Props { id: string; cam: Cam; ar: number; figures?: boolean; lazy?: boolean; tab?: string; spots?: [key: string, label: string, href: string][] }
-const { id, cam, ar, figures = true, lazy = false, tab, spots } = Astro.props;
+interface Props { id: string; cam: Cam; ar: number; figures?: boolean; lazy?: boolean; doors?: boolean; tab?: string; spots?: [key: string, label: string, href: string][] }
+const { id, cam, ar, figures = true, lazy = false, doors = false, tab, spots } = Astro.props;
 const d = BY[id], deb = INTERVIEW_BY[id], out = !!deb && isOut(deb);
 const s = id === 'pingpong' ? 0.9 : 0.97;
 const figs: [string, number][] = id === 'pingpong' ? [['ping', STAND[id]], ['pong', 1262]] : [[id, STAND[id]]];
@@ -14,6 +15,7 @@ const load = lazy ? 'lazy' : 'eager';
   <div class:list={['lg-world', { 'is-close': !figures }]} style={`transform:${camCss(cam, ar)}`}>
     <img class="lg-bay" src={`${GARAGE}/bay_${id}.webp`} alt={`${d.name} in ${own(id)} garage bay, with ${d.car}`} width="2472" height="2040" loading={load} />
     {tab && tab !== 'car' && <BayProps id={id} tab={tab} />}
+    {doors && id === 'auto9' && <ClosetDoors live={figures} />}
     {figs.map(([f, x]) => <img class="lg-fig" src={`${GARAGE}/fig_${f}.webp`} alt="" width="630" height="1140" loading={load} style={`--x:${x};--y:1590;--s:${s}`} />)}
     {id === 'murk' && <img class="lg-rec" src={`${GARAGE}/recurring.webp`} alt="" width="288" height="340" loading={load} />}
     {out && (
