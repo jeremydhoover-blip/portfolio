@@ -61,7 +61,7 @@ const deb = INTERVIEWS.filter(isOut)[0];
           <p>{lead.dek}</p>
           <span class="lt-link">Read the recap</span>
         </span>
-        <span class="lt-lead__art"><img src={photo(lead.photos[0])} alt={lead.photos[0].alt} width="1600" height="978" loading="lazy" /></span>
+        <span class="lt-lead__art"><img src={photo(lead.photos[0])} alt={lead.photos[0].alt} width={lead.photos[0].w} height={lead.photos[0].h} loading="lazy" /></span>
       </a>
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-top">
