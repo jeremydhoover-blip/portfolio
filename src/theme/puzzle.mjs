@@ -307,7 +307,8 @@ function draw(comp) {
 const comps = [...document.querySelectorAll('.pz')];
 let lastW = 0;
 const run = () => { const w = window.innerWidth; if (w === lastW) return; lastW = w; comps.forEach(draw); };
-(document.fonts ? document.fonts.ready : Promise.resolve()).then(run);
+// once the glass is drawn, the loading screen (src/theme/loader.mjs) can go
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(run).finally(() => document.dispatchEvent(new Event('pz-ready')));
 let tm; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(run, 150); });
 // hover (or keyboard focus): the whole piece, glass and words together, lights up and grows a little.
 // Both scale around the piece's own center, so the glass and the text stay lined up; neighbors don't move.
@@ -337,6 +338,35 @@ document.querySelectorAll('[data-film]').forEach((box) => {
     const on = box.classList.contains('is-on'); v.pause(); v.src = b.dataset.src; v.load();
     play.setAttribute('aria-label', play.getAttribute('aria-label').replace(/\(\d+:\d+\)/, '(' + b.dataset.len + ')'));
     if (on) v.play().catch(() => {}); }));
-  play.addEventListener('click', () => { box.classList.add('is-on'); box.closest('.pz').classList.add('pz--filmon'); v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); });
+  // loading: the poster stays up after the tap; if the film isn't playing within 300 ms, an old-movie 3-2-1 countdown plays in the box
+  // until it does. It comes back the same way if the film stops to load more. Reduced motion: the countdown holds still.
+  let cd = null, tmr = 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = () => { if (cd) return cd;
+    const o = document.createElement('div'); o.className = 'pz-film__cd'; o.setAttribute('aria-hidden', 'true');
+    const cv = document.createElement('canvas'), lab = document.createElement('p'); lab.textContent = box.dataset.loading || 'Loading the film';
+    o.append(cv, lab); box.appendChild(o); const x = cv.getContext('2d'); let t0 = 0;
+    const draw = (now) => { if (!box.classList.contains('is-wait')) { t0 = 0; return; } if (!t0) t0 = now;
+      const q = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1), W = Math.round(q.width * d), H = Math.round(q.height * d);
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const t = (now - t0) / 1000, n = 3 - Math.floor(t % 3), ph = still ? 0 : t % 1, fl = still ? 1 : 0.92 + Math.random() * 0.08, cx = W / 2, cy = H / 2, R = H * 0.38;
+      x.fillStyle = 'rgb(' + Math.round(196 * fl) + ',' + Math.round(178 * fl) + ',' + Math.round(140 * fl) + ')'; x.fillRect(0, 0, W, H);
+      if (ph) { x.fillStyle = 'rgba(60,48,32,.55)'; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, W, -Math.PI / 2, -Math.PI / 2 + ph * 2 * Math.PI); x.closePath(); x.fill(); }
+      x.strokeStyle = '#2b2216'; x.lineWidth = Math.max(2, H / 90); x.beginPath(); x.moveTo(0, cy); x.lineTo(W, cy); x.moveTo(cx, 0); x.lineTo(cx, H); x.stroke();
+      x.lineWidth = Math.max(3, H / 66); [R, R * 0.82].forEach((r) => { x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); });
+      x.fillStyle = '#1c160e'; x.font = '900 ' + Math.round(R * 1.15) + 'px Georgia,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(n, cx, cy + R * 0.06);
+      if (!still) { for (let i = 0; i < 500; i++) { x.fillStyle = 'rgba(' + (Math.random() < 0.5 ? 0 : 255) + ',' + (Math.random() < 0.5 ? 0 : 240) + ',200,' + Math.random() * 0.12 + ')'; x.fillRect(Math.random() * W, Math.random() * H, d * 1.5, d * 1.5); }
+        if (Math.random() < 0.5) { x.strokeStyle = 'rgba(30,22,12,.5)'; x.lineWidth = d; const sx = Math.random() * W; x.beginPath(); x.moveTo(sx, 0); x.lineTo(sx + Math.random() * 6 - 3, H); x.stroke(); } }
+      const g = x.createRadialGradient(cx, cy, H * 0.3, cx, cy, W * 0.62); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      requestAnimationFrame(draw); };
+    cd = { start: () => requestAnimationFrame(draw) }; return cd; };
+  const wait = () => { clearTimeout(tmr); tmr = setTimeout(() => { if (v.paused && !box.classList.contains('is-wait') && !v.dataset.wanted) return; box.classList.add('is-wait'); count().start(); }, 300); };
+  const ready = () => { clearTimeout(tmr); box.classList.remove('is-wait'); };
+  v.addEventListener('playing', () => { v.dataset.wanted = ''; ready(); });
+  v.addEventListener('waiting', () => { if (box.classList.contains('is-on')) wait(); });
+  ['pause', 'error', 'ended'].forEach((e) => v.addEventListener(e, () => { if (e !== 'pause' || !v.dataset.wanted) ready(); }));
+  play.addEventListener('click', () => { box.classList.add('is-on', 'is-starting'); box.closest('.pz').classList.add('pz--filmon'); v.controls = true; v.dataset.wanted = '1'; wait();
+    v.play().catch(() => { v.dataset.wanted = ''; ready(); }); v.focus({ preventScroll: true });
+    v.addEventListener('playing', () => box.classList.remove('is-starting'), { once: true }); });
 });
 })();`;
