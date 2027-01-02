@@ -1,0 +1,47 @@
+---
+// AUTO-9's two closets. Tap a door to open it, tap again to close it. Shut, nothing is drawn: the doors in the bay picture show through.
+// The rooms and the way a door swings are the ones in AUTO-9's All Access (brand/auto9_props.js).
+import { GARAGE } from '../../data/shipit-garage';
+interface Props { live: boolean }
+const { live } = Astro.props;
+const DOORS = [
+  { x: 165.5, flip: 1, room: 1, name: 'Left closet: paper rolls, a rubber duck, spray bottles and a mop' },
+  { x: 915, flip: -1, room: 2, name: 'Right closet: coats, moving boxes, a bucket and a lawn flamingo' },
+];
+---
+<svg class="lg-closets" viewBox="-460 180 2060 1700" aria-hidden="true" focusable="false" stroke="#1d1a2b" stroke-linejoin="round">
+  {DOORS.map((d) => (
+    <g data-closet={d.room} transform={`translate(${d.x} 1310) scale(${d.flip * 0.9} .9)`} visibility="hidden">
+      <image href={`${GARAGE}/auto9_closet_${d.room}.webp`} x="-118" y="-560" width="236" height="560" transform={`scale(${d.flip} 1)`} />
+      <rect x="-118" y="-560" width="236" height="560" fill="none" stroke-width="5" />
+      <path data-leaf stroke-width="6" /><path data-panels fill="#4c788d" stroke-width="4" /><ellipse data-knob fill="#ffd23f" stroke-width="4" ry="12" />
+    </g>
+  ))}
+</svg>
+{DOORS.map((d) => <button class="lg-door" type="button" data-door={d.room} aria-expanded="false" aria-label={d.name} tabindex={live ? undefined : -1} style={`left:${((d.x - 130 + 460) / 20.6).toFixed(3)}%`}></button>)}
+<script>
+  // k: 0 shut, 1 wide open. The door swings toward you, so its free edge grows taller as it comes.
+  const draw = (g: SVGGElement, k: number) => {
+    const a = k * 1.92, x0 = -118, w = 236 * Math.cos(a), grow = Math.sin(a) * 34;
+    const at = (u: number, v: number) => [x0 + w * u, -560 - grow * u + (560 + 2 * grow * u) * v];
+    const box = (u: number, v: number, u2: number, v2: number) => `M${[[u, v], [u2, v], [u2, v2], [u, v2]].map(([p, q]) => at(p, q).map((n) => n.toFixed(1)).join(' ')).join('L')}Z`;
+    const dark = 1 - (a > Math.PI / 2 ? 0.22 : 0.12 * k), leaf = g.querySelector('[data-leaf]')!, knob = g.querySelector('[data-knob]')!, panels = g.querySelector('[data-panels]')!;
+    g.setAttribute('visibility', k ? 'visible' : 'hidden');
+    leaf.setAttribute('d', box(0, 0, 1, 1));
+    leaf.setAttribute('fill', `rgb(${[91, 143, 168].map((c) => Math.round(c * dark)).join()})`);
+    panels.setAttribute('d', Math.abs(w) > 40 ? box(0.16, 0.08, 0.84, 0.44) + box(0.16, 0.54, 0.84, 0.92) : '');
+    const [kx, ky] = at(0.9, 0.5);
+    knob.setAttribute('cx', String(kx)); knob.setAttribute('cy', String(ky)); knob.setAttribute('rx', String(Math.abs(w) > 40 ? 12 * Math.max(0.4, Math.abs(Math.cos(a))) : 0));
+  };
+  document.querySelectorAll<HTMLButtonElement>('.lg-door').forEach((b) => {
+    const g = b.parentElement!.querySelector<SVGGElement>(`[data-closet="${b.dataset.door}"]`)!;
+    let k = 0, run = 0;
+    b.addEventListener('click', () => {
+      const to = b.getAttribute('aria-expanded') === 'true' ? 0 : 1, from = k, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 450;
+      b.setAttribute('aria-expanded', String(!!to));
+      cancelAnimationFrame(run);
+      const step = (t: number) => { const p = Math.max(0, Math.min(1, (t - t0) / ms)); k = from + (to - from) * (1 - (1 - p) ** 3); if (p === 1) k = to; draw(g, k); if (p < 1) run = requestAnimationFrame(step); };
+      run = requestAnimationFrame(step);
+    });
+  });
+</script>

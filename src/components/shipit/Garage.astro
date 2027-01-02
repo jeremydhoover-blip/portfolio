@@ -39,7 +39,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
     <section class="lg-step" id={`garage-${d.id}`} aria-labelledby={`g-${d.id}`} hidden>
       <a class="lg-btn lg-back" href={`#bay-${d.id}`}><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M9 1.5L2.5 8L9 14.5M3 8H18.5" fill="none" stroke="currentColor" stroke-width="3" /></svg>Back to garage</a>
       <div class="lg-room" style={`--c:${d.id === 'auto9' ? '#5ce1ff' : d.color}`}>
-        <Scene id={d.id} cam={FRONT} ar={1.378} lazy />
+        <Scene id={d.id} cam={FRONT} ar={1.378} lazy doors />
         <div class="lg-floor"><div class="lg-card">
           <div class="lg-name"><span class="lg-no" aria-hidden="true">{carNo(d)}</span><div><h3 id={`g-${d.id}`} tabindex="-1">{d.name}</h3><p>{d.role}</p></div></div>
           <p>{d.bio}</p>
