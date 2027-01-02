@@ -34,6 +34,8 @@ export const NEAR: Record<string, Record<string, { cam: Cam; spot?: Spot; what?:
     design: { cam: [sx + 192 * s, sy + 242 * s, 716 * s] },
   } as Record<string, { cam: Cam; spot?: Spot; what?: string }>];
 }));
+// Recurring, on Murk's table, has a close-up and a page of its own. The tap area is bigger than the drawing, so a finger can hit it.
+NEAR.murk.recurring = { cam: [455, 1445, 380], spot: [341, 1296, 228, 228], what: 'the little calendar on the table' };
 // Each racer page section looks at a different part of the bay
 export const camFor = (id: string, tab: string): Cam => (tab ? NEAR[id][tab].cam : FRONT);
 export const camCss = ([cx, cy, w]: Cam, ar: number) => {

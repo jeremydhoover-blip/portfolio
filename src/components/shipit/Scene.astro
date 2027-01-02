@@ -14,10 +14,10 @@ const load = lazy ? 'lazy' : 'eager';
 <div class="lg-scene" data-scene={id} style={`aspect-ratio:${ar}`}>
   <div class:list={['lg-world', { 'is-close': !figures }]} style={`transform:${camCss(cam, ar)}`}>
     <img class="lg-bay" src={`${GARAGE}/bay_${id}.webp`} alt={`${d.name} in ${own(id)} garage bay, with ${d.car}`} width="2472" height="2040" loading={load} />
-    {tab && tab !== 'car' && <BayProps id={id} tab={tab} />}
+    {tab && ['stats', 'results', 'design'].includes(tab) && <BayProps id={id} tab={tab} />}
     {doors && id === 'auto9' && <ClosetDoors live={figures} />}
     {figs.map(([f, x]) => <img class="lg-fig" src={`${GARAGE}/fig_${f}.webp`} alt="" width="630" height="1140" loading={load} style={`--x:${x};--y:1590;--s:${s}`} />)}
-    {id === 'murk' && <img class="lg-rec" src={`${GARAGE}/recurring.webp`} alt="" width="288" height="340" loading={load} />}
+    {id === 'murk' && <img class="lg-rec" src={`${GARAGE}/recurring_close.webp`} alt="" width="864" height="1020" loading={load} />}
     {out && (
       <a class="lg-tv" href={`${BASE}/drivers/${id}/all-access/`} data-tv={id} data-show={short(id)} data-title={`All Access: ${deb.title}`} data-blurb={deb.blurb} data-src={`${ASSET}/video/all-access/${id}`} aria-label={`Watch ${own(id)} All Access`} tabindex={figures ? undefined : -1}>
         <img class="lg-shot" src={`${GARAGE}/still_${id}.webp`} alt="" width="774" height="534" loading={load} />
