@@ -84,6 +84,7 @@ Start a new episode by reading the racer's own page:
 ### Characters
 
 - No arms. Hands are small, plain ovals in the character's skin color, kept close to the body.
+- Both hands show whenever the chest is in the picture, head-and-shoulders shots like the cold open included. A hand goes missing only when something covers it, like the name plate on the player card.
 - The Announcer always shows both hands. One holds the microphone with the red Synergy Cola flag.
 - Everyone's ears show.
 - Pins and badges sit fully on the clothes, and hands never cover them.
