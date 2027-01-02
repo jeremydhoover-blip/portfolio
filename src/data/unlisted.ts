@@ -4,4 +4,4 @@ export const UNLISTED = ['openai', 'gemini', 'anthropic', 'anthropic-web', 'neto
   // Hebrew pages stay out of the sitemap while the wording is a draft
   'he', 'he/film', 'he/about',
   // trailer share pages
-  'film/trailer'];
+  'film/trailer', 'film/trailer-dont-go'];

@@ -32,7 +32,7 @@ const band = (title, color, strip, link) => { const b = el('div', `cb-band cb-ba
 const panel = (cls, ...kids) => { const p = el('section', 'cbp ' + (cls || '')); kids.forEach(k => k && p.appendChild(k)); return p; };
 const inner = (...kids) => { const w = el('div', 'cbp__in'); kids.forEach(k => k && w.appendChild(k)); return w; };
 
-if (path === '/film' || path === '/film/trailer') {
+if (path === '/film' || path === '/film/trailer' || path === '/film/trailer-dont-go') {
   // the film page is built as glass pieces in src/pages/film.astro; it only needs the home page's glass styles and script
   document.body.classList.add('cb-home', 'pz-filmpage');
   const s = document.createElement('script'); s.textContent = PUZZLE_JS; document.body.appendChild(s);
