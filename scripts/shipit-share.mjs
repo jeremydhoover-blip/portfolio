@@ -85,7 +85,7 @@ for (const d of DRIVERS) {
     pre: `<span class="num" style="display:block;margin-bottom:18px">${carNo(d)}</span>`, right: `<div class="art"><img src="${art(d.id, 'smug')}" style="width:370px"></div>` });
 }
 for (const n of NEWS) {
-  const size = n.title.length > 70 ? 'xs' : n.title.length > 40 ? 's' : '';
+  const size = n.title.length > 55 ? 'xs' : n.title.length > 40 ? 's' : '';
   cards[`news-${n.slug}`] = page({ c: BY[n.art[0]].color, ink: BY[n.art[0]].ink, title: n.title, size,
     extra: `<img class="scene" src="${pub(`/ship-it-500/news/${n.slug}.jpg`)}">`, right: '<div style="width:500px"></div>' });
 }

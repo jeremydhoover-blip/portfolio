@@ -6,7 +6,7 @@ import Ad from '../../components/shipit/Ad.astro';
 import Pres from '../../components/shipit/Pres.astro';
 import Garage from '../../components/shipit/Garage.astro';
 import Sign from '../../components/shipit/Sign.astro';
-import { BASE, ASSET, BY, LAST, NEXT, NEWS, SEASON, INTERVIEWS, isOut, img, panel } from '../../data/shipit';
+import { BASE, ASSET, BY, LAST, NEXT, NEWS, INTERVIEWS, isOut, img, panel, photo, thumb } from '../../data/shipit';
 
 const lead = NEWS[0];
 const w = BY[lead.art[0]];
@@ -57,20 +57,20 @@ const deb = INTERVIEWS.filter(isOut)[0];
 
   <div class="lt-wrap lt-sec">
     <div class="lt-hero">
-      <a class="lt-lead" href={`${BASE}/news/${lead.slug}/`} style={panel(w.color)}>
+      <a class="lt-lead lt-lead--pic" href={`${BASE}/news/${lead.slug}/`} style={panel(w.color)}>
         <span class="lt-lead__txt">
           <span class="lt-chip">{lead.kind}</span>
           <h2>{lead.title}</h2>
           <p>{lead.dek}</p>
           <span class="lt-link">Read the recap</span>
         </span>
-        <span class="lt-lead__art"><img src={img(w.id, 'triumph')} alt={`${w.name} celebrating`} width="330" height="440" /></span>
+        <span class="lt-lead__art"><img src={photo(lead.photos[0])} alt={lead.photos[0].alt} width="1600" height="978" loading="lazy" /></span>
       </a>
       <div class="lt-stack">
         <section class="lt-box" aria-labelledby="h-top">
           <div class="lt-boxh"><h2 id="h-top">Top headlines</h2><a href={`${BASE}/news/`}>All news</a></div>
           <ul class="lt-heads">
-            {more.slice(0, 4).map((s) => <li><a href={`${BASE}/news/${s.slug}/`} style={`--c:${BY[s.art[0]].color}`}><img src={img(s.art[0], s.art[1])} alt="" width="56" height="56" loading="lazy" /><span><span>{s.kind}</span><b>{s.title}</b></span></a></li>)}
+            {more.slice(0, 4).map((s) => <li><a href={`${BASE}/news/${s.slug}/`} style={`--c:${BY[s.art[0]].color}`}><img src={thumb(s)} alt="" width="800" height="489" loading="lazy" /><span><span>{s.kind}</span><b>{s.title}</b></span></a></li>)}
           </ul>
         </section>
         <section class="lt-leg lt-leg--next" aria-labelledby="h-next">
