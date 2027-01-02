@@ -233,3 +233,14 @@
 .lg-logos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .lg-logos span { display: block; margin-top: 6px; font-size: 14px; }
 @media (max-width: 900px) { .lg-parts { grid-template-columns: minmax(0, 1fr); } .lg-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Home page under the garage: video, standings, fan poll, then the rest. On computers they pair up, with the poll full width between the pairs. */
+.lt-homegrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+@media (min-width: 1001px) {
+  .lt-homegrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .lt-homegrid__poll { grid-column: 1 / -1; }
+  .lt-homegrid > .lt-vid { display: flex; flex-direction: column; }
+  .lt-homegrid > .lt-vid video { flex: 1 0 0; height: 0; min-height: 520px; max-height: none; }
+  .lt-homegrid > [aria-labelledby="h-deb-home"] { display: grid; grid-template-rows: auto 1fr; }
+  .lt-homegrid .lt-deblist { align-self: center; }
+}
