@@ -112,6 +112,7 @@ export function i18n(document, pathname) {
   document.querySelectorAll('.pz-tg__b[data-v="trailer"]').forEach((b) => b.setAttribute('data-src', HE_TRAILER));
   document.querySelectorAll('video.pz-film__v').forEach((v) => { v.setAttribute('src', document.querySelector('.pz-tg__b[data-v="trailer"][aria-pressed="true"]') ? HE_TRAILER : HE_FILM); v.setAttribute('aria-label', 'טיפול בשתיקה, סרט קצר מאת ג׳רמי הובר'); });
   document.querySelectorAll('.pz-film__play').forEach((b) => b.setAttribute('aria-label', 'הפעלת הסרט טיפול בשתיקה'));
+  document.querySelectorAll('[data-film]').forEach((b) => b.setAttribute('data-loading', 'טוען את הסרט'));
   document.querySelectorAll('[data-pz-copy]').forEach((b) => b.setAttribute('aria-label', 'העתקת הפרומפט לסוכן ה-AI שלכם'));
 
   head.insertAdjacentHTML('beforeend', `<link rel="alternate" hreflang="en" href="${SITE}${path === '/' ? '/' : path + '/'}" /><link rel="alternate" hreflang="he" href="${SITE}${heUrl(path)}${path === '/' ? '' : '/'}" />`);
