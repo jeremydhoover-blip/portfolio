@@ -7,18 +7,16 @@ import { FRONT, GARAGE, LATEST, WHOLE, camCss, own, short } from '../../data/shi
 import '../../styles/shipit-garage.css';
 const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIVERS.length].id;
 ---
-<div class="lt-wrap lg-garage" id="garage" data-garage>
-  <h2 class="lt-sr">The Lap Tops Garage</h2>
-  <div data-whole>
-    <div class="lg-roof" aria-hidden="true"><div class="lg-sign"><svg viewBox="0 0 284 66" xmlns="http://www.w3.org/2000/svg">
-        <path d="M46 44h9v22h-9ZM229 44h9v22h-9Z" fill="#8f8a86" stroke="#1d1a2b" stroke-width="3" />
-        <rect x="2" y="2" width="280" height="49" rx="7" fill="#c8452f" stroke="#1d1a2b" stroke-width="4" />
+<div class="lg-garage" id="garage" data-garage>
+  <div class="lg-front"><div class="lt-wrap lg-front__in"><div class="lg-front__t"><slot /></div><div class="lg-sign"><svg viewBox="8 8 268 37" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
         <rect x="10.5" y="10.5" width="263" height="32" rx="3" fill="#ffc83d" />
         <path d="M13.5 10.5H72V42.5H13.5a3 3 0 0 1-3-3V13.5a3 3 0 0 1 3-3Z" fill="#1d1a2b" />
         <rect x="10.5" y="10.5" width="263" height="32" rx="3" fill="none" stroke="#1d1a2b" stroke-width="3" />
         <svg x="19.5" y="13.5" width="42" height="26" viewBox="0 0 126 78"><g stroke-linejoin="round" stroke-linecap="round"><g stroke="#ffd23f" stroke-width="6"><path d="M4 24h22M10 38h18M2 52h24"/></g><g transform="skewX(-12)" ><g fill="#ffffff" stroke="#ffffff" stroke-width="10"><rect x="38" y="6" width="74" height="48" rx="6"/><path d="M30 58h92l-6 14H24z"/></g><rect x="38" y="6" width="74" height="48" rx="6" fill="#1d1a2b" stroke="#1d1a2b" stroke-width="4"/><rect x="44" y="14" width="60" height="32" fill="#ffffff"/><g fill="#1d1a2b"><rect x="56.0" y="14.0" width="12.0" height="10.7"/><rect x="80.0" y="14.0" width="12.0" height="10.7"/><rect x="44.0" y="24.7" width="12.0" height="10.7"/><rect x="68.0" y="24.7" width="12.0" height="10.7"/><rect x="92.0" y="24.7" width="12.0" height="10.7"/><rect x="56.0" y="35.3" width="12.0" height="10.7"/><rect x="80.0" y="35.3" width="12.0" height="10.7"/></g><path d="M30 58h92l-6 14H24z" fill="#e4432d" stroke="#1d1a2b" stroke-width="4"/><path d="M62 62h26" stroke="#1d1a2b" stroke-width="3"/></g></g></svg>
         <text x="172.75" y="32.9" font-size="18" text-anchor="middle" fill="#1d1a2b">LAP TOPS GARAGE</text>
-      </svg></div></div>
+      </svg></div></div></div>
+  <h2 class="lt-sr">The Lap Tops Garage</h2>
+  <div data-whole>
     <div class="lg-fac">
       {DRIVERS.map((d, i) => (
         <div class="lg-cell" id={`bay-${d.id}`}>
@@ -37,6 +35,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
   </div>
   {DRIVERS.map((d, i) => (
     <section class="lg-step" id={`garage-${d.id}`} aria-labelledby={`g-${d.id}`} hidden>
+      <div class="lt-wrap">
       <a class="lg-btn lg-back" href={`#bay-${d.id}`}><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M9 1.5L2.5 8L9 14.5M3 8H18.5" fill="none" stroke="currentColor" stroke-width="3" /></svg>Back to garage</a>
       <div class="lg-room" style={`--c:${d.id === 'auto9' ? '#5ce1ff' : d.color}`}>
         <Scene id={d.id} cam={FRONT} ar={1.378} lazy doors spots={d.id === 'murk' ? [['recurring', 'Recurring', `${BASE}/drivers/murk/recurring/#tabs`]] : undefined} />
@@ -50,6 +49,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
         </div></div>
       </div>
       <div class="lg-next"><a href={`#garage-${near(i, -1)}`}><small>Previous bay</small>{short(near(i, -1))}</a><a href={`#garage-${near(i, 1)}`}><small>Next bay</small>{short(near(i, 1))}</a></div>
+      </div>
     </section>
   ))}
 </div>
@@ -68,7 +68,7 @@ const near = (i: number, by: number) => DRIVERS[(i + by + DRIVERS.length) % DRIV
     whole.hidden = !!on;
     fac.style.cssText = '';
     if (on) {
-      root.scrollIntoView({ block: 'start', behavior: 'instant' });
+      on.scrollIntoView({ block: 'start', behavior: 'instant' });
       on.querySelector<HTMLElement>('h3')!.focus({ preventScroll: true });
     } else if (was) {
       // back out to the bay you were in
