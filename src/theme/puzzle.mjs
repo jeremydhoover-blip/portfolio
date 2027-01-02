@@ -338,7 +338,7 @@ document.querySelectorAll('[data-film]').forEach((box) => {
     const on = box.classList.contains('is-on'); v.pause(); v.src = b.dataset.src; v.load();
     play.setAttribute('aria-label', play.getAttribute('aria-label').replace(/\(\d+:\d+\)/, '(' + b.dataset.len + ')'));
     if (on) { box.classList.add('is-starting'); v.dataset.wanted = '1'; wait(); v.play().catch(() => { v.dataset.wanted = ''; ready(); }); } }));
-  // loading: the poster stays up after the tap; if the film isn't playing within 300 ms, an old-movie 3-2-1 countdown plays in the box
+  // loading: the poster stays up after the tap; if the film isn't playing within 500 ms, an old-movie 3-2-1 countdown plays in the box
   // and leaves the moment it plays. Only before a film's first start (a tap on play, or picking the other version while it's on):
   // never when it stops to load more, skips, pauses, resumes or replays. Reduced motion: the countdown holds still.
   let cd = null, tmr = 0;
@@ -361,7 +361,7 @@ document.querySelectorAll('[data-film]').forEach((box) => {
       const g = x.createRadialGradient(cx, cy, H * 0.3, cx, cy, W * 0.62); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.6)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
       requestAnimationFrame(draw); };
     cd = { start: () => requestAnimationFrame(draw) }; return cd; };
-  const wait = () => { clearTimeout(tmr); tmr = setTimeout(() => { if (!v.dataset.wanted) return; box.classList.add('is-wait'); count().start(); }, 300); };
+  const wait = () => { clearTimeout(tmr); tmr = setTimeout(() => { if (!v.dataset.wanted) return; box.classList.add('is-wait'); count().start(); }, 500); };
   const ready = () => { clearTimeout(tmr); box.classList.remove('is-wait'); };
   v.addEventListener('playing', () => { v.dataset.wanted = ''; box.classList.remove('is-starting'); ready(); });
   v.addEventListener('error', () => { v.dataset.wanted = ''; ready(); });
