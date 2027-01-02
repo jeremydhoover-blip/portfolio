@@ -9,7 +9,7 @@ import Ad from './Ad.astro';
 import { ASSET, BASE, BY, DONE, DRIVERS, INTERVIEW_BY, NEWS, SEASON, STANDINGS, carNo, isOut, legPts, mostLed, ord, type Driver } from '../../data/shipit';
 import { VOICE } from '../../data/shipit-voice';
 import { CLOSETS } from '../../data/auto9-closets';
-import { CAR_COPY, GARAGE, camFor, own, short } from '../../data/shipit-garage';
+import { CAR_COPY, FRONT, GARAGE, NEAR, camCss, camFor, own, short } from '../../data/shipit-garage';
 import '../../styles/shipit-garage.css';
 const TABS = [['', 'Bio'], ['stats', 'Stats'], ['results', 'Results'], ['car', 'Car'], ['design', 'Design']];
 interface Props { d: Driver; tab?: string }
@@ -50,7 +50,20 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
             </div>
           </div>
         </div>
-        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} />
+        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} spots={TABS.map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
+        <script is:inline define:vars={{ wide: camCss(FRONT, 1.378), near: NEAR[d.id][tab] ? camCss(NEAR[d.id][tab].cam, 1.378) : '', bio: !tab }}>
+          // The Bio tab looks at the racer; arriving from the garage shows the whole bay. "Whole garage" steps back out from any section.
+          (function () {
+            var s = document.querySelector('.lg-page .lg-scene'), w = s.querySelector('.lg-world'), b = s.querySelector('.lg-whole');
+            var links = s.querySelectorAll('.lg-spot, .lg-tv');
+            var show = function (on) { b.hidden = on; w.classList.toggle('is-close', !on && !bio); links.forEach(function (a) { a.tabIndex = on ? 0 : -1; }); };
+            var go = function (on) { w.style.transform = on ? wide : near; show(on); try { sessionStorage.setItem('lt-garage-cam', JSON.stringify([s.dataset.scene, w.style.transform])); } catch (e) {} };
+            if (bio && near && location.hash === '#tabs') { w.style.transform = near; show(false); }
+            // tapping the section you're already in zooms back to its object
+            document.addEventListener('click', function (e) { var a = e.target.closest('.lg-tabs a, .lg-spot'); if (near && a && a.pathname === location.pathname) go(false); });
+            b.addEventListener('click', function () { go(true); });
+          })();
+        </script>
         <script is:inline>
           // Coming from another section of the same racer, glide the camera from where it was
           (function () {
