@@ -15,20 +15,17 @@ const crash = LAST.crash!;
 const deb = INTERVIEWS.filter(isOut)[0];
 ---
 <ShipIt title="The Ship-It 500 | Lap Tops Racing" description="Standings, results, news, video and racer pages for The Ship-It 500, an animated racing series about the people who build software.">
-  <div class="lt-wrap">
-    <div class="lt-intro lt-intro--garage">
-      <h1 class="lt-h1">The Ship-It 500</h1>
-      <p>A cartoon race between the people who build software. If you’ve ever sat in a meeting about a meeting, you already know these racers.</p>
-    </div>
-  </div>
-  <Garage />
-  <div class="lt-wrap lt-first">
+  <Garage>
+    <h1 class="lt-h1">The Ship-It 500</h1>
+    <p>A cartoon race between the people who build software. If you’ve ever sat in a meeting about a meeting, you already know these racers.</p>
+  </Garage>
+  <div class="lt-wrap lt-wide lt-first">
     <div class="lt-homegrid">
       <section class="lt-vid" aria-labelledby="h-watch">
         <h2 id="h-watch">Watch: Start Your Engines</h2>
         <p class="lt-vid__sub">Meet all ten racers and their cars, so you know who to root for.</p>
         <video id="trailer-home" controls playsinline preload="none" poster={`${ASSET}/video/poster.jpg`} src={`${ASSET}/video/trailer.mp4`} aria-label="Season 1 trailer"></video>
-        <a class="lt-btn lt-btn--y lt-fs" href={`${BASE}/watch/`}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>More videos</a>
+        <a class="lt-btn lt-btn--y lt-fs" href={`${BASE}/watch/`}>More videos<svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true" focusable="false"><path d="M11 1.5L17.5 8L11 14.5M17 8H1.5" fill="none" stroke="currentColor" stroke-width="3" /></svg></a>
       </section>
       <section class="lt-box" aria-labelledby="h-stand">
         <div class="lt-boxh"><h2 id="h-stand">Standings</h2><a href={`${BASE}/standings/`}>Full standings</a></div>
@@ -53,9 +50,9 @@ const deb = INTERVIEWS.filter(isOut)[0];
     </div>
   </div>
 
-  <div class="lt-wrap lt-sec"><Ad kind="lead" line={0} /></div>
+  <div class="lt-wrap lt-wide lt-sec"><Ad kind="lead" line={0} /></div>
 
-  <div class="lt-wrap lt-sec">
+  <div class="lt-wrap lt-wide lt-sec">
     <div class="lt-hero">
       <a class="lt-lead lt-lead--pic" href={`${BASE}/news/${lead.slug}/`} style={panel(w.color)}>
         <span class="lt-lead__txt">
@@ -83,5 +80,5 @@ const deb = INTERVIEWS.filter(isOut)[0];
     </div>
   </div>
 
-  <div class="lt-wrap lt-sec"><Ad line={1} /></div>
+  <div class="lt-wrap lt-wide lt-sec"><Ad line={1} /></div>
 </ShipIt>

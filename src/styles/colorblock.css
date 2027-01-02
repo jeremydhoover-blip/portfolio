@@ -1192,6 +1192,13 @@ html body.cb-home .pz .pz-film__play { position: absolute; inset: 0; width: 100%
 html body.cb-home .pz .pz-film__big { position: absolute; left: 50%; top: 76%; translate: -50% -50%; width: 112px; height: 112px; border-radius: 50%; background: var(--Y); border: 4px solid var(--K); box-shadow: 6px 6px 0 var(--K); display: grid; place-items: center; transition: transform .15s ease, opacity .15s ease; }
 html body.cb-home .pz .pz-film__big svg { width: 56px; height: 56px; margin-left: 8px; }
 html body.cb-home .pz .pz-film__box.is-on .pz-film__play { display: none; }
+/* loading: the poster stays until the film really plays; if it takes a moment, an old-movie countdown plays in the box (built by the player script) */
+html body.cb-home .pz .pz-film__box.is-on.is-starting .pz-film__v { opacity: 0; }
+html body.cb-home .pz .pz-film__cd { position: absolute; inset: 14px; display: none; pointer-events: none; overflow: hidden; background: #2b251c; }
+html body.cb-home .pz .pz-film__box.is-wait .pz-film__cd { display: block; animation: pz-cd-in .25s ease-out; }
+@keyframes pz-cd-in { from { opacity: 0; } }
+html body.cb-home .pz .pz-film__cd canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+html body.cb-home .pz .pz-film__cd p { position: absolute; left: 50%; bottom: 5%; translate: -50% 0; margin: 0; padding: 6px 12px; background: var(--K); color: #fff !important; font: 700 15px/1.2 var(--sans); white-space: nowrap; }
 /* desktop: the big play sign shows on hover and keyboard focus; the corner badge always says it's a film */
 @media (hover: hover) and (min-width: 901px) {
   html body.cb-home .pz .pz-film__big { opacity: 0; transform: scale(.85); }
@@ -1200,6 +1207,8 @@ html body.cb-home .pz .pz-film__box.is-on .pz-film__play { display: none; }
 html body.cb-home .pz .pz-film__play:focus-visible { outline: 4px solid var(--Y); outline-offset: -10px; }
 @media (max-width: 900px) {
   html body.cb-home .pz .pz-film__v { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  html body.cb-home .pz .pz-film__cd { inset: 8px; }
+  html body.cb-home .pz .pz-film__cd p { font-size: 13px; padding: 4px 9px; }
   html body.cb-home .pz .pz-film__big { left: 27%; top: 76%; width: 60px; height: 60px; border-width: 3px; box-shadow: 4px 4px 0 var(--K); }
   html body.cb-home .pz .pz-film__big svg { width: 32px; height: 32px; margin-left: 5px; }
 }

@@ -408,6 +408,7 @@ body.lt { margin: 0; background: var(--C); color: var(--K); font: 16px/1.6 var(-
   .lt-table th:first-child button { min-width: 0; padding-left: 5px; }
 }
 @media (max-width: 359px) { .lt-table .lt-who img { display: none; } }
+@media (max-width: 920px) { .lt-table .lt-minor--wide { display: none; } }
 /* hero: text holds the top two thirds; the racer stands large in the bottom right corner */
 @media (min-width: 621px) {
   .lt-lead__art { position: absolute; right: 0; bottom: 0; width: 52%; max-width: 400px; }
