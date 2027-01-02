@@ -226,6 +226,16 @@
 /* the home page around it */
 /* what's below the garage is as wide as the garage */
 @media (min-width: 901px) { .lt-wide { max-width: none; padding-inline: 28px; } }
+@media (max-width: 900px) {
+  .lt-wide { padding-inline: 0; }
+  .lt-wide.lt-first { padding-block: 16px; }
+  .lt-wide.lt-sec { padding-block: 0 16px; }
+  .lt-wide .lt-homegrid, .lt-wide .lt-hero, .lt-wide .lt-stack { gap: 16px; }
+  .lt-wide :is(.lt-box, .lt-vid, .lt-ad, .lt-lead, .lt-leg) { border-inline: 0; box-shadow: none; }
+  .lt-wide .lt-vid { padding-inline: 16px; }
+  .lt-wide .lt-table :is(th, td):first-child { padding-left: 16px; }
+  .lt-wide .lt-table :is(th, td):last-child { padding-right: 16px; }
+}
 .lt-first { padding-block: 28px clamp(28px, 4vw, 52px); }
 .lt-first + .lt-sec { padding-top: 0; }
 .lt-sec > .lt-hero { padding-block: 0; }
