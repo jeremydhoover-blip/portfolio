@@ -36,14 +36,12 @@
 
 /* the whole building */
 .lg-garage { scroll-margin-top: calc(var(--lg-top) + 8px); }
-/* the building is the page: its front runs from one edge of the screen to the other, with the title painted on it and the sign bolted beside it. --u scales the metalwork */
+/* the building is the page: its front runs from one edge of the screen to the other, with the title painted on it. --u scales the metalwork */
 .lg-garage { --u: 1px; --door: calc(var(--u) * 32.5); --slab: calc(var(--u) * 11); overflow-x: clip; }
 .lg-front { position: relative; z-index: 2; background: #c8452f; border-top: calc(var(--u) * 8) solid #e2dfd8; color: var(--W); }
 .lg-front::before { content: ''; position: absolute; inset: 0 0 auto; height: 4px; background: var(--INK); }
-.lg-front__in { display: grid; gap: 16px; padding-block: 18px 18px; }
+.lg-front__in { padding-block: 18px 20px; }
 .lg-front__t p { margin-top: 6px; font-size: 17px; line-height: 1.5; max-width: 56ch; }
-.lg-sign { width: 100%; max-width: 340px; font-family: Bungee, var(--cond); }
-.lg-sign > svg { display: block; width: 100%; height: auto; }
 .lg-step { padding-block: 16px 20px; background: #8f8a86; border-block: 4px solid var(--INK); scroll-margin-top: calc(var(--lg-top) - 96px); }
 .lg-fac { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--u) * 6); background: #8f8a86; border-top: 4px solid var(--INK); transform-origin: 0 0; transition: transform .5s cubic-bezier(.5, 0, .6, 1); }
 .lg-cell, .lg-side { position: relative; border: solid var(--INK); border-width: 0 3px; padding: var(--door) calc(var(--u) * 5.5) var(--slab); }
@@ -69,9 +67,8 @@
 @media (min-width: 900px) {
   .lg-garage { --u: clamp(1.4px, .117vw, 2.2px); }
   .lg-fac { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lg-front__in { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; padding-block: 24px 26px; }
+  .lg-front__in { padding-block: 24px 26px; }
   .lg-front__t p { font-size: 19px; }
-  .lg-sign { width: 400px; max-width: none; }
   .lg-cell:nth-child(10) { order: 2; }
   .lg-side--l { order: 1; }
   .lg-side--r { order: 3; }
@@ -227,6 +224,8 @@
 .lg-power::before { content: ''; width: 13px; height: 13px; box-sizing: border-box; border-radius: 50%; background: #5fd36a; border: 2px solid var(--INK); }
 
 /* the home page around it */
+/* what's below the garage is as wide as the garage */
+@media (min-width: 901px) { .lt-wide { max-width: none; padding-inline: 28px; } }
 .lt-first { padding-block: 28px clamp(28px, 4vw, 52px); }
 .lt-first + .lt-sec { padding-top: 0; }
 .lt-sec > .lt-hero { padding-block: 0; }
