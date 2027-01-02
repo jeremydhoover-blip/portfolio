@@ -161,7 +161,7 @@ export const NEWS: Story[] = [
   { slug: 'clara-wins-requirements', kind: 'Leg 3 recap', leg: 3, art: ['clara', 'triumph'], drivers: ['clara', 'sue', 'pat', 'blaze', 'auto9'],
     title: 'The sign said BRIDGE OUT. Clara Fy read it and won.',
     dek: 'She also wrote it. Pat redrew the bridge seven times, Sue built all seven, and everyone else drove straight at them.',
-    photos: [{ file: 'clara-wins-requirements', w: 1600, h: 978, alt: 'Clara Fy drives past a Bridge Out sign while Pat Roadmap and Sudo Sue wait at the edge of a broken bridge', cap: 'Clara takes the service road. Pat is confident the bridge will be back by Q3.' }],
+    photos: [{ file: 'clara-wins-requirements', w: 1600, h: 1037, alt: 'Blaze Disrupto falls into a canyon where the bridge has collapsed. Pat Roadmap and Sudo Sue roll up to the edge under a Bridge Out sign, while Clara Fy drives by on the service road below', cap: 'Clara takes the service road. Pat is confident the bridge will be back by Q3.' }],
     body: [
       'Clara Fy took her first win of the season at Series A Canyon, and she did it by taking the service road. It was open the whole time. There was a sign.',
       'Leg 3 was supposed to be decided on the bridge. Pat Roadmap kept redrawing the plans while Sudo Sue was building them, and every redraw added a lane. By lap 30 the bridge had seven lanes and no middle. Pat called it the strongest version yet. Sue was asked how long the middle would take. “Two weeks,” she said, and a lane fell off. She finished second.',
@@ -174,7 +174,7 @@ export const NEWS: Story[] = [
     title: 'Leg 4 has forty roads and no signs. AUTO-9 has already picked one.',
     dek: 'Only one of them goes to the finish. AUTO-9 says it has never been more sure, and it has said that before.',
     photos: [
-      { file: 'forty-forks-preview', w: 1600, h: 977, alt: 'AUTO-9 smiles from its silver car in front of dozens of roads that fan out into the desert, with Stella Stats behind it', cap: 'AUTO-9 at the forks. Stella is not ready to call it.' },
+      { file: 'forty-forks-preview', w: 1600, h: 1037, alt: 'AUTO-9 smiles and drives away from the finish truck, which is parked behind it at the end of one of dozens of winding desert roads. Stella Stats looks alarmed', cap: 'AUTO-9 picks a road. The finish is behind it. Stella is not ready to call it.' },
       { file: 'forty-forks-preview-map', w: 1600, h: 1476, after: 2, alt: 'AUTO-9 and the Announcer in its garage, under a map with a long looping red route that misses the X', cap: 'AUTO-9’s last route. The X is where it was going.' },
     ],
     body: [

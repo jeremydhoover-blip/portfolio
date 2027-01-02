@@ -625,7 +625,7 @@ button.lt-pl__item:hover { background: var(--zebra); }
 }
 
 /* home lead story with its picture on top */
-.lt-lead.lt-lead--pic { display: flex; flex-direction: column; min-height: 0; }
+.lt-lead.lt-lead--pic { display: flex; flex-direction: column; min-height: 0; box-shadow: none; }
 .lt-lead--pic .lt-lead__art { position: static; order: -1; width: 100%; max-width: none; border-bottom: var(--rule); }
 .lt-lead--pic .lt-lead__art img { display: block; width: 100%; height: auto; margin: 0; filter: none; }
 .lt-lead--pic .lt-lead__txt { padding: 28px; }

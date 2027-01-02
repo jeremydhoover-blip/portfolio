@@ -5,11 +5,16 @@
 // one big Fraunces headline (no eyebrow, no subtitle), and a yellow footer with the URL in Inter. Text stays inside a safe area
 // so LinkedIn's crop never cuts it.
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const root = resolve(import.meta.dirname, '..');
+// Wide pictures with a sign at the edge have their own crop in scripts/share-art/.
+const sceneFor = (slug) => {
+  const own = resolve(root, `scripts/share-art/${slug}.jpg`);
+  return existsSync(own) ? `data:image/jpeg;base64,${readFileSync(own).toString('base64')}` : pub(`/ship-it-500/news/${slug}.jpg`);
+};
 // Playwright is not a project dependency: use whichever install is on the machine (NODE_PATH or global).
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright');
 const D = await import(pathToFileURL(resolve(root, 'src/data/shipit.ts')).href);
@@ -87,7 +92,7 @@ for (const d of DRIVERS) {
 for (const n of NEWS) {
   const size = n.title.length > 55 ? 'xs' : n.title.length > 40 ? 's' : '';
   cards[`news-${n.slug}`] = page({ c: BY[n.art[0]].color, ink: BY[n.art[0]].ink, title: n.title, size,
-    extra: `<img class="scene" src="${pub(`/ship-it-500/news/${n.slug}.jpg`)}">`, right: '<div style="width:500px"></div>' });
+    extra: `<img class="scene" src="${sceneFor(n.slug)}">`, right: '<div style="width:500px"></div>' });
 }
 for (const l of DONE) {
   const w = l.order[0];
