@@ -15,11 +15,11 @@ const TABS = [['', 'Bio'], ['stats', 'Stats'], ['results', 'Results'], ['car', '
 interface Props { d: Driver; tab?: string }
 const { d, tab: asked = '' } = Astro.props;
 const watch = asked === 'all-access', tab = watch ? '' : asked;
-const label = watch ? 'All Access' : tab ? TABS.find(([k]) => k === tab)![1] : '';
+const label = watch ? 'All Access' : tab === 'recurring' ? 'Recurring' : tab ? TABS.find(([k]) => k === tab)![1] : '';
 const s = SEASON[d.id], deb = INTERVIEW_BY[d.id];
 const at = DRIVERS.findIndex((x) => x.id === d.id);
 const prev = DRIVERS[(at + DRIVERS.length - 1) % DRIVERS.length], next = DRIVERS[(at + 1) % DRIVERS.length];
-const to = (id: string, t = tab) => `${BASE}/drivers/${id}/${t ? `${t}/` : ''}`;
+const to = (id: string, t = tab === 'recurring' ? '' : tab) => `${BASE}/drivers/${id}/${t ? `${t}/` : ''}`;
 const rank = (k: 'pts' | 'led' | 'w' | 't5' | 'avg', low = false) => ord(STANDINGS.filter((x) => (low ? (x as any)[k] < (s as any)[k] : (x as any)[k] > (s as any)[k])).length + 1);
 const cp = VOICE[d.id]?.catchphrase;
 const facts = [['Car', d.car], ['Hometown', d.home], ['Crew chief', d.crew], ['Sponsor', d.sponsor], ...(cp ? [['Catchphrase', (d.id === 'pingpong' ? cp : cp.slice(0, 1)).map((l) => `“${l.replace(/^(Ping|Pong): /, '')}”`).join(' ')]] : [])];
@@ -50,7 +50,7 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
             </div>
           </div>
         </div>
-        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} tab={tab} doors spots={TABS.map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
+        <Scene id={d.id} cam={camFor(d.id, tab)} ar={1.378} figures={!tab} tab={tab} doors spots={[...TABS, ...(d.id === 'murk' ? [['recurring', 'Recurring']] : [])].map(([k, l]) => [k, l, `${to(d.id, k)}#tabs`] as [string, string, string])} />
         <script is:inline define:vars={{ wide: camCss(FRONT, 1.378), near: NEAR[d.id][tab] ? camCss(NEAR[d.id][tab].cam, 1.378) : '', bio: !tab }}>
           // The Bio tab looks at the racer; arriving from the garage shows the whole bay. "Whole garage" steps back out from any section.
           (function () {
@@ -100,7 +100,7 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
               {d.id === 'murk' && (
                 <section class="lt-box" aria-labelledby="h-side">
                   <div class="lt-boxh"><h2 id="h-side">Sidekick: Recurring</h2></div>
-                  <div class="lt-boxb lg-side-kick"><img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs" width="100" height="110" /><p>A smug little calendar with legs. It wheezes “heh-heh-heh, ding” and multiplies whenever someone says “let’s set up a follow-up.”</p></div>
+                  <div class="lt-boxb lg-side-kick"><img src={`${ASSET}/img/recurring.png`} alt="Recurring, a calendar with legs" width="100" height="110" /><p>A smug little calendar with legs. It wheezes “heh-heh-heh, ding” and multiplies whenever someone says “let’s set up a follow-up.” <a class="lt-link" href={`${BASE}/drivers/murk/recurring/#tabs`}>Meet Recurring</a></p></div>
                 </section>
               )}
               {closets && (
@@ -127,6 +127,28 @@ const views = [['car', 'Side', 'png', 'wide'], ['front', 'Front', 'png', ''], ['
                 </section>
               )}
               <Poll id="poll-driver" />
+              <Ad line={d.n} />
+            </>
+          )}
+
+          {tab === 'recurring' && (
+            <>
+              <section class="lt-box" aria-labelledby="h-rec">
+                <div class="lt-boxh"><h2 id="h-rec">Meet Recurring</h2></div>
+                <div class="lt-boxb lt-prose"><p>Recurring is Murk’s sidekick, a smug little calendar with legs. Murk books the meeting, and Recurring makes sure it never ends.</p><p>It multiplies whenever someone says “let’s set up a follow-up.” So please don’t.</p></div>
+              </section>
+              <section class="lt-box" aria-labelledby="h-rsay">
+                <div class="lt-boxh"><h2 id="h-rsay">What the noises mean</h2></div>
+                <div class="lt-boxb"><p>Recurring only makes two, so you’ll always know how bad it is.</p>
+                  <dl class="lg-pair">
+                    <div><dt>“Ding!”</dt><dd>Murk just booked a new meeting.<img src={`${GARAGE}/recurring_ding.webp`} alt="Recurring with its eyes half closed and its mouth open" width="420" height="496" loading="lazy" /></dd></div>
+                    <div><dt>“Heh-heh-heh.”</dt><dd>The meeting repeats.<img src={`${GARAGE}/recurring_laugh.webp`} alt="Recurring laughing with its eyes shut" width="420" height="496" loading="lazy" /></dd></div>
+                  </dl></div>
+              </section>
+              <section class="lt-box" aria-labelledby="h-rfacts">
+                <div class="lt-boxh"><h2 id="h-rfacts">Trackside facts</h2></div>
+                <dl class="lt-boxb lg-facts">{[['Job', 'Murk’s crew chief'], ['Car', d.car], ['Meetings so far', d.sig.value], ['Catchphrase', '“Heh-heh-heh. Ding!”']].map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              </section>
               <Ad line={d.n} />
             </>
           )}

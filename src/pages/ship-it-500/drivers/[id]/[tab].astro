@@ -1,8 +1,9 @@
 ---
+// recurring is Murk's sidekick, reached by tapping it in the garage, so it has no tab.
 // all-access isn't a section anymore: its address opens the racer's page with the garage TV on.
 import DriverPage from '../../../../components/shipit/DriverPage.astro';
 import { DRIVERS, INTERVIEW_BY, type Driver } from '../../../../data/shipit';
-export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
+export function getStaticPaths() { return DRIVERS.flatMap((d) => ['stats', 'results', 'car', 'design', ...(INTERVIEW_BY[d.id] ? ['all-access'] : []), ...(d.id === 'murk' ? ['recurring'] : [])].map((tab) => ({ params: { id: d.id, tab }, props: { d, tab } }))); }
 const { d, tab } = Astro.props as { d: Driver; tab: string };
 ---
 <DriverPage d={d} tab={tab} />
